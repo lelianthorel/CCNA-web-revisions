@@ -2,20 +2,15 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'">
   <title>Quiz CCNA · CCNA Révisions</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Quiz interactif de révision Cisco : correction immédiate, suivi du score et rejeu des questions ratées.">
   <meta name="robots" content="noindex,follow">
   <meta name="theme-color" content="#1657c7">
   <link rel="icon" href="/img/routeur.png" type="image/png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=mwug795c">
-  <script>
-    window.__ROOT__ = "/";
-    (function(){ try { var t = localStorage.getItem("ccna-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch(e){} })();
-  </script>
+  <link rel="stylesheet" href="/css/style.css?v=mx7s8lmd">
+  <script src="/js/theme.js?v=mx7s8lmd"></script>
 </head>
 <body>
   <div id="nav-slot"></div>
@@ -32,7 +27,7 @@
         <h1 id="error-title" style="font-size:1.3rem">Erreur de chargement</h1>
         <p id="error-msg" style="color:var(--text-muted)">Impossible de charger les questions.</p>
         <div style="display:flex;gap:10px;justify-content:center;margin-top:8px">
-          <button class="btn btn--primary" onclick="location.reload()">Réessayer</button>
+          <button class="btn btn--primary" id="btn-reload">Réessayer</button>
           <a class="btn btn--ghost" href="/index.html">Accueil</a>
         </div>
       </div>
@@ -142,10 +137,10 @@
 
   <div id="footer-slot"></div>
 
-  <script src="/js/curriculum.js?v=mwug795c"></script>
-  <script src="/js/icons.js?v=mwug795c"></script>
-  <script src="/js/app.js?v=mwug795c"></script>
-  <script src="/script/quiz.js?v=mwug795c"></script>
+  <script src="/js/curriculum.js?v=mx7s8lmd"></script>
+  <script src="/js/icons.js?v=mx7s8lmd"></script>
+  <script src="/js/app.js?v=mx7s8lmd"></script>
+  <script src="/script/quiz.js?v=mx7s8lmd"></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "af27cfff3d654610957d63cd2315cc37"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
