@@ -10,7 +10,7 @@
   // Panneau de progression globale
   if (doneKeys.length) {
     const totalModules = keys.reduce((s, k) => s + C[k].modules.length, 0);
-    const avg = Math.round(doneKeys.reduce((s, k) => s + (prog[k].best || 0), 0) / doneKeys.length);
+    const avg = Math.round(doneKeys.reduce((s, k) => s + (prog[k]?.best || 0), 0) / doneKeys.length);
     const panel = document.getElementById("progress-panel");
     if (panel) {
       panel.style.display = "";

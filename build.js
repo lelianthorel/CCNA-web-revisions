@@ -20,6 +20,9 @@ for (const k of Object.keys(C)) {
         const a = q.answers || [];
         if (!a.length || a.some(x => !Number.isInteger(x) || x < 0 || x >= (q.choices || []).length))
           console.warn(`⚠ ${k}/${m.id} question ${i} : réponse hors des choix`, a);
+        // Le quiz injecte ces textes en HTML : seule la balise <br> est admise.
+        if ([q.question, ...(q.choices || [])].some(t => /<(?!br\s*\/?>)[a-z\/!?]/i.test(t)))
+          console.warn(`⚠ ${k}/${m.id} question ${i} : balise HTML interdite (seul <br> est admis)`);
         if (q.image && !fs.existsSync(path.join(ROOT, q.image))) console.warn(`⚠ ${k}/${m.id} question ${i} : image absente`, q.image);
         if (q.image && !(q.w && q.h)) console.warn(`⚠ ${k}/${m.id} question ${i} : dimensions w/h manquantes`, q.image);
       });
@@ -33,14 +36,8 @@ const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(
 const trackTotal = k => C[k].modules.reduce((s, m) => s + m.count, 0);
 const grandTotal = Object.keys(C).reduce((s, k) => s + trackTotal(k), 0);
 
-const HEAD_FONTS = `  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">`;
-
-const ANTIFOUC = `  <script>
-    window.__ROOT__ = "/";
-    (function(){ try { var t = localStorage.getItem("ccna-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch(e){} })();
-  </script>`;
+// Seuls nos scripts et la balise Cloudflare s'exécutent : une question piégée dans data/ reste inerte.
+const CSP = `  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'">`;
 
 // Mesure d'audience sans cookie (Cloudflare Web Analytics)
 const CF_ANALYTICS = `  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "af27cfff3d654610957d63cd2315cc37"}'></script><!-- End Cloudflare Web Analytics -->`;
@@ -286,6 +283,7 @@ function page({ lang, title, desc, canonical, ogUrl, ld, body, noindex }) {
 <html lang="${lang}">
 <head>
   <meta charset="UTF-8">
+${CSP}
   <title>${esc(title)}</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${esc(desc)}">
@@ -306,9 +304,8 @@ function page({ lang, title, desc, canonical, ogUrl, ld, body, noindex }) {
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(desc)}">
   <link rel="icon" href="/img/routeur.png" type="image/png">
-${HEAD_FONTS}
   <link rel="stylesheet" href="/css/style.css">
-${ANTIFOUC}
+  <script src="/js/theme.js"></script>
 ${ldBlocks}
 </head>
 <body>

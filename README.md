@@ -10,9 +10,10 @@ Hébergé via GitHub Pages sur https://ccna-revision.fr
 - `quiz/` — moteur de quiz (paramètres `?ccna=…&module=…`)
 - `data/` — questions au format JSON, un fichier par module
 - `img/q/` — images des questions (copies locales, référencées par `data/` avec leurs dimensions `w`/`h`)
-- `css/style.css` — design system (thème clair/sombre ; polices Inter et JetBrains Mono via Google Fonts)
+- `css/style.css` — design system (thème clair/sombre ; polices Inter et JetBrains Mono servies depuis `fonts/`)
 - `js/curriculum.js` — source unique des parcours et modules
 - `js/icons.js` — icônes SVG partagées (navigateur + build Node)
+- `js/theme.js` — thème appliqué avant le premier rendu (fichier séparé : la CSP interdit les scripts en ligne)
 - `js/app.js` — thème, navigation, progression (localStorage)
 - `js/home.js`, `js/course.js` — enrichissement des pages statiques
 - `script/quiz.js` — logique du quiz

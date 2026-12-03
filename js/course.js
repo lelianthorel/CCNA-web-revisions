@@ -16,9 +16,10 @@
     done++;
     const chip = card.querySelector("[data-chip]");
     if (chip) {
-      const ok = p.best >= 80;
+      const best = Math.round(p.best) || 0; // valeur du localStorage : jamais injectée telle quelle
+      const ok = best >= 80;
       chip.className = "chip " + (ok ? "chip--done" : "chip--progress");
-      chip.innerHTML = `${icon(ok ? "check" : "target")} Meilleur ${p.best}%`;
+      chip.innerHTML = `${icon(ok ? "check" : "target")} Meilleur ${best}%`;
     }
   });
   if (done) {

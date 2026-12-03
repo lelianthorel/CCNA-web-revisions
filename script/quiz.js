@@ -60,6 +60,8 @@
     qcard.parentNode.insertBefore(note, qcard);
   }
 
+  $("btn-reload").addEventListener("click", () => location.reload());
+
   // Un module inconnu n'est jamais chargé : son nom vient de l'URL et finirait dans le HTML.
   (meta ? fetch(`/data/${ccna}/${moduleId}.json`) : Promise.reject(new Error("module inconnu")))
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
