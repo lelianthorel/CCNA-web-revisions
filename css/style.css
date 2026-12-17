@@ -322,6 +322,7 @@ svg { width: 1em; height: 1em; vertical-align: middle; flex: none; }
 .qtag { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 13px; padding: 4px 10px; border-radius: 6px; font-size: .74rem; font-weight: 650; background: var(--surface-2); color: var(--text-muted); }
 .qtag svg { width: 13px; height: 13px; }
 .qtext { font-size: 1.14rem; font-weight: 600; margin: 0 0 6px; line-height: 1.5; color: var(--text); }
+.qtext pre { font-family: var(--mono); font-size: .8rem; font-weight: 400; white-space: pre; overflow-x: auto; background: var(--surface-3); padding: 10px 12px; border-radius: 7px; margin: 10px 0 0; }
 .qtext code, .qhint code, .mistake code { font-family: var(--mono); font-size: .88em; background: var(--surface-3); padding: 1px 6px; border-radius: 5px; }
 .qhint { color: var(--text-faint); font-size: .84rem; margin: 8px 0 0; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
 .qhint svg { width: 15px; height: 15px; }

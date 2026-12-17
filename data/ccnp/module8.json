@@ -1,0 +1,1823 @@
+[
+  {
+    "question": "Refer to the exhibit. OSPF AREA 0 between R2-R1. EIGRP 100 between R1-R3. R3 networks: 192.168.8.0/21, 192.168.7.0/24, 192.168.200.0/24, 192.168.15.0/24.<br><br>R1 redistributes EIGRP into OSPF using route-map FROM-&gt;EIGRP which references ACL 10:<br>&nbsp;&nbsp;Standard IP access list 10<br>&nbsp;&nbsp;&nbsp;&nbsp;10 permit 192.168.16.0, wildcard bits 0.0.3.255<br>&nbsp;&nbsp;&nbsp;&nbsp;11 permit 192.168.0.0, wildcard bits 0.0.7.255<br>&nbsp;&nbsp;&nbsp;&nbsp;20 deny any<br><br>R2 cannot access 192.168.7.0/24 and 192.168.15.0/24 subnets. Which configuration resolves the issue?",
+    "choices": [
+      "R1(config)#ip access-list standard 10<br>R1(config-std-nacl)#no 10 permit<br>R1(config-std-nacl)#no 11 permit<br>R1(config-std-nacl)#10 permit 192.168.0.0 0.0.3.255<br>R1(config-std-nacl)#11 permit 192.168.8.0 0.0.3.255",
+      "R1(config)#ip access-list standard 10<br>R1(config-std-nacl)#no 10 permit<br>R1(config-std-nacl)#no 11 permit<br>R1(config-std-nacl)#10 permit 192.168.0.0 0.0.7.255<br>R1(config-std-nacl)#11 permit 192.168.8.0 0.0.3.255",
+      "R1(config)#ip access-list standard 10<br>R1(config-std-nacl)#no 10 permit<br>R1(config-std-nacl)#no 11 permit<br>R1(config-std-nacl)#10 permit 192.168.0.0 0.0.3.255<br>R1(config-std-nacl)#11 permit 192.168.8.0 0.0.7.255",
+      "R1(config)#ip access-list standard 10<br>R1(config-std-nacl)#no 10 permit<br>R1(config-std-nacl)#no 11 permit<br>R1(config-std-nacl)#10 permit 192.168.4.0 0.0.3.255<br>R1(config-std-nacl)#11 permit 192.168.12.0 0.0.3.255"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. A network administrator has developed a Python script on the local Linux machine and is trying to transfer it to the router. However, the transfer fails.<br><br>admin@linux:~$ scp script.py admin@198.51.100.64:script.py<br>Password:<br>Administratively disabled.<br>admin@linux:~$ Connection to 198.51.100.64 closed by remote host.<br><br>Which action resolves this issue?",
+    "choices": [
+      "The SSH service must be enabled with the crypto key generate rsa command",
+      "The Python interpreter must first be enabled with the guestshell enable command",
+      "The SSH access must be allowed on the VTY lines using the transport input ssh command",
+      "The SCP service must be enabled with the ip scp server enable command"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "The network administrator configured CoPP so that all routing protocol traffic toward the router CPU is limited to 1 mbps. All traffic that exceeds this limit must be dropped. The router is running BGP and OSPF. Management traffic for Telnet and SSH must be limited to 500 kbps. No traffic is filtering through CoPP, resulting in high CPU utilization. Which configuration resolves the issue?<br><br>Existing config:<br>access-list 100 permit tcp any any eq 179<br>access-list 100 permit tcp any any range 22 23<br>access-list 100 permit ospf any any<br>class-map CM-ROUTING<br>&nbsp;match access-group 100<br>class-map CM-MGMT<br>&nbsp;match access-group 100<br>policy-map PM-COPP<br>&nbsp;class CM-ROUTING<br>&nbsp;&nbsp;police 1000000 conform-action transmit<br>&nbsp;class CM-MGMT<br>&nbsp;&nbsp;police 500000 conform-action transmit<br>control-plane<br>&nbsp;service-policy output PM-COPP",
+    "choices": [
+      "Option A:<br>no access-list 100<br>access-list 100 permit tcp any any eq 179<br>access-list 100 permit ospf any any<br>access-list 101 permit tcp any any range 22 23<br>class-map CM-MGMT<br>&nbsp;no match access-group 100<br>&nbsp;match access-group 101",
+      "Option B:<br>no access-list 100<br>access-list 100 permit tcp any any eq 179<br>access-list 100 permit ospf any any<br>access-list 101 permit tcp any any range 22 23<br>class-map CM-MGMT<br>&nbsp;no match access-group 100<br>&nbsp;match access-group 101<br>control-plane<br>&nbsp;no service-policy output PM-COPP<br>&nbsp;service-policy input PM-COPP",
+      "Option C:<br>no access-list 100<br>access-list 100 permit tcp any any eq 179<br>access-list 100 permit tcp any any range eq 22<br>access-list 100 permit tcp any any range eq 23<br>access-list 100 permit ospf any any",
+      "Option D:<br>control-plane<br>&nbsp;no service-policy output PM-COPP<br>&nbsp;service-policy input PM-COPP"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What are two functions of MPLS Layer 3 VPNs? (Choose two)",
+    "choices": [
+      "BGP is used for signaling customer VPNv4 routes between PE nodes.",
+      "It is used for transparent point-to-multipoint connectivity between Ethernet links/sites.",
+      "LDP and BGP can be used for Pseudowire signaling.",
+      "A packet with node segment ID is forwarded along with shortest path to destination.",
+      "Customer traffic is encapsulated in a VPN label when it is forwarded in MPLS network."
+    ],
+    "answers": [
+      0,
+      4
+    ]
+  },
+  {
+    "question": "Which MPLS value is combined with the IP prefix to convert to a VPNv4 prefix?",
+    "choices": [
+      "8-byte Route Distinguisher",
+      "16-byte Route Distinguisher",
+      "8-byte Route Target",
+      "16-byte Route Target"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. A CoPP policy is implemented to allow specific control traffic, but the traffic is not matching as expected and is getting unexpected behavior.<br><br>ip access-list extended CoPP-ICMP<br>&nbsp;permit icmp any any echo<br>ip access-list extended CoPP-BGP<br>&nbsp;permit tcp any eq bgp any established<br>ip access-list extended CoPP-EIGRP<br>&nbsp;permit eigrp any host 224.0.0.10<br>Class-map match-all CoPP-CLASS<br>&nbsp;match access-group name CoPP-ICMP<br>&nbsp;match access-group name CoPP-BGP<br>&nbsp;match access-group name CoPP-EIGRP<br><br>Which action resolves the issue?",
+    "choices": [
+      "Use match-any instruction in class-map",
+      "Use default class to match ICMP traffic",
+      "Create a separate class-map against each ACL",
+      "Create a separate class-map for ICMP traffic"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. An OSPF neighbor relationship between R2 and R3 is showing stuck in EXCHANGE/EXSTART state. The neighbor is established between R1 and R2. The network engineer can ping from R2 to R3 and vice versa, but the neighbor is still down.<br><br>R2# show ip ospf neighbor:<br>&nbsp;&nbsp;192.168.99.2  EXCHANGE  Serial0/1<br><br>R3# show ip ospf neighbor:<br>&nbsp;&nbsp;192.168.99.1  EXSTART   Serial0/1<br><br>Topology: R2 (S0/1 192.168.99.1/30) --- R3 (S0/1 192.168.99.2/30)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;R2 (G0/0 10.1.11.1/30) --- R1 (G0/0 10.1.11.2/30)<br><br>Which action resolves the issue?",
+    "choices": [
+      "Match MTU on both router interfaces or ignore MTU",
+      "Restore the Layer 2/Layer 3 connectivity issue in the ISP network",
+      "Administrative \"shut then no shut\" both router interfaces",
+      "Enable OSPF on the interface, which is required"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which list defines the contents of an MPLS label?",
+    "choices": [
+      "20-bit label; 3-bit traffic class; 1-bit bottom stack; 8-bit TTL",
+      "32-bit label; 3-bit flow label; 1-bit bottom stack; 8-bit hop limit",
+      "20-bit label; 3-bit flow label; 1-bit bottom stack; 8-bit hop limit",
+      "32-bit label; 3-bit traffic class; 1-bit bottom stack; 8-bit TTL"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. An engineer is trying to block the route to 192.168.2.2 from the routing table by using the configuration shown. The route is still present in the routing table as an OSPF route. Which action blocks the route?<br><br>Router#show access-lists<br>Standard IP access list 1<br>&nbsp;10 permit 192.168.2.2 (1 match)<br><br>Router#show route-map<br>route-map RM-OSPF-DL, permit, sequence 10<br>&nbsp;&nbsp;Match clauses: ip address (access-lists): 1<br>&nbsp;&nbsp;Set clauses:<br>&nbsp;&nbsp;Policy routing matches: 0 packets, 0 bytes<br><br>Router#show running-config | section ospf<br>router ospf 1<br>&nbsp;network 192.168.1.1 0.0.0.0 area 0<br>&nbsp;network 192.168.12.0 0.0.0.255 area 0<br>&nbsp;distribute-list route-map RM-OSPF-DL in",
+    "choices": [
+      "Add this statement to the route map \"route-map RM-OSPF-DL deny 20\"",
+      "Use a prefix list instead of an access list in the route map",
+      "Change sequence 10 in the route-map command from permit to deny",
+      "Use an extended access list instead of a standard access list"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. A company is evaluating multiple NMS tools. Trending graphs generated by SNMP data appear to have multiple gaps. An engineer noticed the relevant output. What solves the gaps?<br><br>R1#show policy-map control-plane<br>&nbsp;Control Plane<br>&nbsp;&nbsp;Class-map: NMS (match-all)<br>&nbsp;&nbsp;&nbsp;500461 packets, 24038351 bytes<br>&nbsp;&nbsp;&nbsp;5 minute offered rate 1390000 bps, drop rate 0 bps<br>&nbsp;&nbsp;&nbsp;police:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cir 50000 bps, bc 5000 bytes<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;conformed  50444 packets, 24031001 bytes; actions: transmit<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exceeded  990012 packets, 94030134 bytes; actions: drop<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;conformed 4000 bps, exceed 0 bps",
+    "choices": [
+      "Remove the class map NMS from being part of control plane policing",
+      "Remove the exceed-rate command in the class map",
+      "Configure the CIR rate to a lower value that accommodates all the NMS tools",
+      "Separate the NMS class map in multiple class maps based on the specific protocols with appropriate CoPP Actions"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "An engineer failed to run diagnostic commands on devices using Cisco DNA Center. Which action in Cisco DNA Center resolves the issue?",
+    "choices": [
+      "Enable Secure Shell",
+      "Enable Command Runner",
+      "Enable APIs",
+      "Enable CDP"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. Packets from 209.165.200.215 must be sent with IP precedence 1, and packets from 209.165.200.216 must be sent with IP precedence 5. Which action resolves the issue?<br><br>access-list 1 permit 209.165.200.215<br>access-list 2 permit 209.165.200.216<br>interface Ethernet 1<br>&nbsp;ip policy route-map Texas<br>route-map Texas permit 10<br>&nbsp;match ip address 1<br>&nbsp;set ip precedence priority<br>&nbsp;set ip next-hop 209.165.200.217<br>route-map Texas permit 20<br>&nbsp;match ip address 2<br>&nbsp;set ip next-hop 209.165.200.218",
+    "choices": [
+      "set ip precedence immediate in route-map Texas permit 10",
+      "set ip precedence priority in route-map Texas permit 20",
+      "set ip precedence critical in route-map Texas permit 10",
+      "set ip precedence critical in route-map Texas permit 20"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. The AP status from Cisco DNA Center Assurance Dashboard shows physical connectivity issues from access switch interface G1/0/14.<br><br>DNA Center Alert: AP \"AP0081.C424.3CE2\" went down.<br>Status: Open<br>Description: This AP is no longer connected to a WLC. Previously connected to switch BLD0-FL/R9-ACCESS, port GigabitEthernet1/10/14.<br><br>Which command generates the diagnostic data to resolve the physical connectivity issues?",
+    "choices": [
+      "verify cable-diagnostics tdr interface GigabitEthernet1/0/14",
+      "show cable-diagnostics tdr interface GigabitEthernet1/0/14",
+      "test cable-diagnostics tdr interface GigabitEthernet1/0/14",
+      "check cable-diagnostics tdr interface GigabitEthernet1/0/14"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which statement describes the operation of a device in an MPLS L3VPN?",
+    "choices": [
+      "CE routers perform MPLS label switching to forward packets across the provider backbone",
+      "PE routers advertise MPLS transport labels directly to CE routers via LDP",
+      "P routers provide connectivity between PE devices by performing MPLS label switching",
+      "CE routers exchange VPNv4 prefixes with remote PE routers using MP-BGP"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. R1 has a multipoint GRE tunnel interface with multiple EIGRP neighbors, but some neighbors are not receiving all routes. Which action resolves the issue?",
+    "choices": [
+      "Configure EIGRP stub on R1",
+      "Configure next-hop-self on the tunnel interface",
+      "Disable EIGRP split horizon on the tunnel interface",
+      "Enable EIGRP route summarization on the tunnel interface"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "An interface is configured with uRPF strict mode (ip verify unicast source reachable-via rx). Legitimate packets arriving from asymmetric paths are being dropped. Which command resolves the issue without removing uRPF entirely?",
+    "choices": [
+      "ip verify unicast source reachable-via any",
+      "ip verify unicast source reachable-via rx allow-default",
+      "no ip verify unicast source reachable-via rx",
+      "ip verify unicast source reachable-via rx allow-self-ping"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. Cisco DNA Center Assurance shows BGP_ADJCHANGE events for a BGP peer. Routes from neighbor 10.140.212.5 are being repeatedly withdrawn and re-advertised, causing instability. Which configuration resolves the issue?<br><br>router bgp 65001<br>&nbsp;neighbor 10.140.212.5 remote-as 65002",
+    "choices": [
+      "router bgp 65001<br>&nbsp;neighbor 10.140.212.5 route-map Dampening out<br>route-map Dampening permit 10<br>&nbsp;set dampening 15 750 2000 60",
+      "router bgp 65001<br>&nbsp;bgp dampening<br>&nbsp;neighbor 10.140.212.5 soft-reconfiguration inbound",
+      "router bgp 65001<br>&nbsp;neighbor 10.140.212.5 route-map Dampening in<br>route-map Dampening permit 10<br>&nbsp;set dampening 15 750 2000 60",
+      "router bgp 65001<br>&nbsp;neighbor 10.140.212.5 route-map Dampening in<br>route-map Dampening deny 10"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which two features provide MPLS traffic protection by offering an alternate path when a link or node fails? (Choose two.)",
+    "choices": [
+      "IP Loop Free Alternate (LFA)",
+      "BGP Multipath",
+      "MPLS Traffic Engineering (TE) with RSVP",
+      "OSPF Graceful Restart",
+      "MPLS Fast Reroute (FRR)"
+    ],
+    "answers": [
+      0,
+      4
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. An engineer is unable to access privileged EXEC mode on a router. The IP SLA log shows the TACACS server is unreachable. The current config shows:<br><br>aaa new-model<br>aaa authentication login default group tacacs+ local<br>aaa authorization exec default group tacacs+ local<br>tacacs-server host 10.1.1.1<br><br>line vty 0 4<br>&nbsp;login authentication default<br>&nbsp;authorization exec default<br><br>Which additional configuration resolves the privileged EXEC access issue when TACACS is unavailable?",
+    "choices": [
+      "username admin privilege 15 secret Cisco@123",
+      "enable password Cisco@123",
+      "aaa authentication enable default group tacacs+ enable",
+      "aaa authorization exec default group tacacs+ if-authenticated"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. After implementing CoPP, routing protocol neighbors are flapping. The show policy-map control-plane output shows routing protocol traffic being dropped. Which action resolves the issue?<br><br>Service-policy input: CoPP-Policy<br>&nbsp;Class-map: Routing-Protocols (match-all)<br>&nbsp;&nbsp;&nbsp;police:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cir 64000 bps, bc 4000 bytes<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;conformed: transmit<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exceeded: drop",
+    "choices": [
+      "Remove the police statement from the Routing-Protocols class-map",
+      "Set the exceed-action to transmit and apply the service-policy in the input direction",
+      "Increase the CIR to 512000 bps in the Routing-Protocols class-map",
+      "Move the CoPP policy to the output direction"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. AS111 is connected to ISP-1 (AS100) and ISP-2 (AS200). AS1000 customer routes are received through both ISPs.<br><br>AS111 config:<br>router bgp 111<br>&nbsp;neighbor 195.1.1.1 remote-as 100<br>&nbsp;neighbor 195.1.1.1 allowas-in<br>&nbsp;neighbor 195.1.2.2 remote-as 200<br>&nbsp;neighbor 195.1.2.2 allowas-in<br><br>AS111 is receiving its own routes from AS200 causing a loop in the network. Which configuration provides loop prevention?",
+    "choices": [
+      "Option A:<br>router bgp 111<br>&nbsp;neighbor 195.1.1.1 as-override<br>&nbsp;neighbor 195.1.2.2 allowas-in",
+      "Option B:<br>router bgp 111<br>&nbsp;neighbor 195.1.2.2 as-override<br>&nbsp;no neighbor 195.1.1.1 allowas-in",
+      "Option C:<br>router bgp 111<br>&nbsp;neighbor 195.1.1.1 as-override<br>&nbsp;neighbor 195.1.2.2 as-override",
+      "Option D:<br>router bgp 111<br>&nbsp;no neighbor 195.1.1.1 allowas-in<br>&nbsp;no neighbor 195.1.2.2 allowas-in"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. DNA Center Device 360 shows the following syslog for R1:<br><br>DUAL_NBRCHANGE — Jan 11 15:41:03.038: EIGRP-IPv4 88: Neighbor 172.16.33.2 (GigabitEthernet2.10) is down; authentication mode changed<br><br>R1 lost its directly connected EIGRP peer 172.16.33.2 (SW1). Which configuration resolves the issue?",
+    "choices": [
+      "Option A:<br>key chain EIGRP<br>&nbsp;key 1<br>&nbsp;&nbsp;key-string Cisco<br>!<br>interface GigabitEthernet2.10<br>&nbsp;ip authentication mode eigrp 88 md5<br>&nbsp;ip authentication key-chain eigrp 88 EIGRP",
+      "Option B:<br>key chain EIGRP<br>&nbsp;key 1<br>&nbsp;&nbsp;key-string Cisco<br>!<br>interface GigabitEthernet2<br>&nbsp;ip authentication mode eigrp 88 md5<br>&nbsp;ip authentication key-chain eigrp 88 EIGRP",
+      "Option C:<br>key chain EIGRP<br>&nbsp;key 1<br>&nbsp;&nbsp;key-string Cisco<br>!<br>interface GigabitEthernet2.10<br>&nbsp;ip authentication mode eigrp 88 md5<br>&nbsp;ip authentication key-chain eigrp 88 Cisco",
+      "Option D:<br>key chain EIGRP<br>&nbsp;key 1<br>&nbsp;&nbsp;key-string Cisco<br>!<br>interface GigabitEthernet2<br>&nbsp;ip authentication mode eigrp 88 md5<br>&nbsp;ip authentication key-chain eigrp 88 Cisco"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "While working with software images, an engineer observes that Cisco Catalyst Center (formerly DNA Center) cannot upload its software image directly from the device. Why is the image not uploading?",
+    "choices": [
+      "The device has lost connectivity to Cisco Catalyst Center",
+      "The software image for the device is in bundle mode",
+      "The software image for the device is in install mode",
+      "The device must be resynced to Cisco Catalyst Center"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. R1 (198A:0:200C::1/64) is connected via Gi0/0 to R2 (201A:0:205C::1/64).<br><br>Which configuration denies Telnet traffic to router 2 from 198A:0:200C::1/64?",
+    "choices": [
+      "ipv6 access-list Deny_Telnet<br>&nbsp;sequence 10 deny tcp host 198A:0:200C::1/64 host 201A:0:205C::1/64<br>!<br>int Gi0/0<br>&nbsp;ipv6 access-map Deny_Telnet in",
+      "ipv6 access-list Deny_Telnet<br>&nbsp;sequence 10 deny tcp host 198A:0:200C::1/64 host 201A:0:205C::1/64<br>!<br>int Gi0/0<br>&nbsp;ipv6 traffic-filter Deny_Telnet in",
+      "ipv6 access-list Deny_Telnet<br>&nbsp;sequence 10 deny tcp host 198A:0:200C::1/64 host 201A:0:205C::1/64 eq telnet<br>!<br>int Gi0/0<br>&nbsp;ipv6 access-map Deny_Telnet in",
+      "ipv6 access-list Deny_Telnet<br>&nbsp;sequence 10 deny tcp host 198A:0:200C::1/64 host 201A:0:205C::1/64 eq telnet<br>!<br>int Gi0/0<br>&nbsp;ipv6 traffic-filter Deny_Telnet in"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. An engineer troubleshoots connectivity from users at segment 172.16.3.16/28 to the server farm at 192.168.5.16/28. R1 is the OSPF/RIP boundary router. R3 shows 192.168.5.0/24 [120/15] in its routing table. R4 has no route to 192.168.5.0/24.<br><br>R1 config:<br>router ospf 1<br>&nbsp;redistribute rip subnets<br>&nbsp;network 192.168.250.0 0.0.0.255 area 0<br>router rip<br>&nbsp;version 2<br>&nbsp;redistribute ospf 1 metric 15<br>&nbsp;network 172.16.0.0<br><br>Which configuration resolves the issue on router R1?",
+    "choices": [
+      "router ospf 1<br>&nbsp;redistribute rip metric 16",
+      "router rip<br>&nbsp;redistribute ospf 1 metric 14",
+      "router ospf 1<br>&nbsp;redistribute rip metric 14",
+      "router rip<br>&nbsp;redistribute ospf 1 metric 16"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. R1 prefix-lists and route-map:<br><br>ip prefix-list ccnp1 seq 5 permit 10.1.48.0/24 le 24<br>ip prefix-list ccnp2 seq 5 permit 10.1.80.0/24 le 32<br>ip prefix-list ccnp3 seq 5 permit 10.1.64.0/24 le 24<br><br>route-map ospf-to-eigrp permit 10<br>&nbsp;match ip address prefix-list ccnp1<br>&nbsp;set tag 30<br>route-map ospf-to-eigrp permit 20<br>&nbsp;match ip address prefix-list ccnp2<br>&nbsp;set tag 20<br>route-map ospf-to-eigrp permit 30<br>&nbsp;match ip address prefix-list ccnp3<br>&nbsp;set tag 10<br><br>An engineer wanted to set a tag of 30 to route 10.1.80.65/32 but it failed. How is the issue fixed?",
+    "choices": [
+      "Modify route-map ospf-to-eigrp permit 30 and match prefix-list ccnp2.",
+      "Modify route-map ospf-to-eigrp permit 10 and match prefix-list ccnp2.",
+      "Modify prefix-list ccnp3 to add 10.1.64.0/20 le 24",
+      "Modify prefix-list ccnp3 to add 10.1.64.0/20 ge 32"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. The output of \"show tag-switching tdp bindings\" displays several TIB entries with remote bindings showing \"tag: imp-null\".<br><br>What does the imp-null tag represent in the MPLS VPN cloud?",
+    "choices": [
+      "Include the EXP bit",
+      "Exclude the EXP bit",
+      "Impose the label",
+      "Pop the label"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. The current router configuration is:<br><br>enable secret 5 &lt;password&gt;<br>username cisco privilege 15 secret 5 &lt;password&gt;<br>username operator password 7 &lt;password&gt;<br>line vty 0 4<br>&nbsp;session-timeout 240<br>&nbsp;password 7 &lt;password&gt;<br>&nbsp;transport input telnet<br><br>The authentication is not working as desired and the user drops into user-exec mode. Which configuration resolves the issue?",
+    "choices": [
+      "Option A:<br>aaa new-model<br>aaa authentication login default local<br>aaa authorization exec default local<br>!<br>line vty 0 4<br>&nbsp;login authentication default<br>&nbsp;authorization exec default",
+      "Option B:<br>aaa new-model<br>aaa authentication login default local<br>aaa authorization priv default 15<br>!<br>line vty 0 4<br>&nbsp;login authentication default<br>&nbsp;authorization exec priv15",
+      "Option C:<br>aaa new-model<br>aaa authentication login local<br>aaa authorization exec local<br>!<br>line vty 0 4<br>&nbsp;login authentication local<br>&nbsp;authorization exec default",
+      "Option D:<br>aaa new-model<br>aaa authentication common-id default<br>aaa authorization exec default local<br>!<br>line vty 0 4<br>&nbsp;login authentication default<br>&nbsp;authorization exec default"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Network operations report issues with receiving too many external routes, which caused CPU spike on routers with smaller memories. Which action resolves the issue?",
+    "choices": [
+      "Configure the area range command when redistributing on ASBR",
+      "Configure the area range command when redistributing on ABR",
+      "Configure the summary-address command when redistributing on ABR",
+      "Configure the summary-address command when redistributing on ASBR"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. R1 is in the RIP domain advertising 1.0.0.0/24. R2 redistributes between RIP, OSPF Area 0, and EIGRP AS 1. R3 is in both OSPF and EIGRP. R3 is learning the 1.0.0.0/24 route through OSPF instead of EIGRP. Which action causes R3 to choose EIGRP to reach the 1.0.0.0/24 network?",
+    "choices": [
+      "Configure EIGRP administrative distance to 120.",
+      "Configure EIGRP administrative distance to 110.",
+      "Configure OSPF administrative distance to 120.",
+      "Configure OSPF administrative distance to 200."
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. R2 configuration:<br><br>username admin privilege 15 secret 5 &lt;hash&gt;<br>aaa new-model<br>aaa authentication login default group radius group tacacs+ local<br>!<br>radius-server host 192.168.5.10<br>radius-server key 0 P!cX54$VgQ<br><br>A network administrator is troubleshooting an authentication failure issue during login into R2 using a RADIUS server user account. The network administrator can ping the RADIUS server, but the user access by SSH is denied on R2. Which action resolves the issue?",
+    "choices": [
+      "Remove \"local\" from the aaa authentication command.",
+      "Configure the username in RADIUS server database.",
+      "Enable AAA authorization to allow SSH connections.",
+      "Modify the aaa command to replace TACACS+ with RADIUS."
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which protocol must be secured with MD-5 authentication across the MPLS cloud to prevent hackers from introducing bogus routers?",
+    "choices": [
+      "MP-BGP",
+      "LSP",
+      "RSVP",
+      "LDP"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which technique removes the outermost label of an MPLS-tagged packet before the packet is forwarded to an adjacent LER?",
+    "choices": [
+      "label swap",
+      "explicit-null",
+      "label imposition",
+      "PHP"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. Switch configuration:<br><br>line con 0<br>&nbsp;logging synchronous<br>line aux 0<br>line vty 0 4<br>&nbsp;password cisco@123<br>&nbsp;login<br>&nbsp;transport input ssh telnet<br><br>An engineer must block access to the console ports for all corporate remote Cisco devices based on the recent corporate security policy but the security team still can connect through the console port. Which configuration on the console port resolves the issue?",
+    "choices": [
+      "no exec",
+      "transport input telnet",
+      "exec 0 0",
+      "login and password"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What are the two goals of micro BFD sessions? (Choose two)",
+    "choices": [
+      "The high bandwidth member link of a link aggregation group must run BFD.",
+      "Run the BFD session with 3×3 ms hello timer.",
+      "Continuity for each member link of a link aggregation group must be verified.",
+      "Any member link on a link aggregation group must run BFD.",
+      "Each member link of a link aggregation group must run BFD."
+    ],
+    "answers": [
+      2,
+      4
+    ]
+  },
+  {
+    "question": "What is LDP used for in an LSR?",
+    "choices": [
+      "to allow for a system-wide exchange of labels across MPLS network",
+      "to create a database of label bindings that allow for hop-by-hop forwarding",
+      "to communicate the routes known for a specific interface",
+      "to create a label across the PE routers for end-to-end path assignment"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "An engineer creates a Cisco DNA Center cluster with three nodes, but all the services are running on one host node. Which action resolves this issue?",
+    "choices": [
+      "Click system updates, and upgrade to the latest version of Cisco DNA Center.",
+      "Enable service distribution from the Systems 360 page.",
+      "Click the master host node with all the services and select services to be moved to other hosts.",
+      "Restore the link on the switch interface that is connected to a cluster link on the Cisco DNA Center."
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. Router R1 and R2 OSPF configuration:<br><br>Router R1:<br>ip prefix-list filter-area-13 seq 5 deny 10.16.3.0/24<br>ip prefix-list filter-area-13 seq 10 permit 0.0.0.0/0 le 32<br>router ospf 1<br>&nbsp;area 13 filter-list prefix filter-area-34 in<br><br>Router R2:<br>ip prefix-list filter-area-0 seq 5 permit 10.16.1.0/23 le 24<br>ip prefix-list filter-area-0 seq 10 deny 0.0.0.0/0 le 32<br>router ospf 2<br>&nbsp;area 0 filter-list prefix filter-area-0 out<br><br>R1 should receive 10.16.2.0/24 from R2. Which action resolves the issue?",
+    "choices": [
+      "Add prefix-list seq 1 on R1 to permit 10.16.0.0/22.",
+      "Add prefix-list seq 1 on R1 to permit 10.16.2.0/24.",
+      "Modify prefix-list seq 5 on R2 to permit 10.16.0.0/22.",
+      "Modify prefix-list seq 5 on R2 to permit 10.16.0.0/23."
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What are the two benefits of using BFD? (Choose two)",
+    "choices": [
+      "synchronous path determination",
+      "subsecond failure detection",
+      "supports all routing protocols",
+      "supports UDLD failure",
+      "forwarding path failure detection"
+    ],
+    "answers": [
+      1,
+      4
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. Debug output on R1:<br><br>OSPFv3: Rcv hello from 10.1.1.1 area 10 from FastEthernet0/1 FE80::C801:FFF:FE94:1C<br>OSPFv3: Hello from FE80::C801:FFF:FE94:1C with mismatched NSSA option bit<br>OSPFv3: Send hello to FF02::5 area 10 on FastEthernet0/1<br><br>R1 is not forming adjacency on a point-to-point interface. Which action resolves the issue?",
+    "choices": [
+      "The area numbers must be configured the same on each router.",
+      "The no-summary command must be included in the area configuration on R1.",
+      "The no-summary command must be included in the area configuration on R2.",
+      "The area types must be configured the same on each router."
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. R1 configuration has \"ip verify unicast source reachable-via rx\" on Fa0/0 and Fa0/1, and ACL 100 denying ICMP echo-reply. Host A (gateway R2) and Host B (gateway R3) connect through SW1 to R1. Host C connects to R1 Fa0/2. Host A successfully pings host C, but host B fails to ping host C. Which action resolves this issue?",
+    "choices": [
+      "Disable auto-summary in RIP and EIGRP.",
+      "Change the first statement in access list 100 to permit access.",
+      "Redistribute EIGRP 100 into RIP on R1.",
+      "Enable loose mode uRPF."
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. Output of \"show ip ssh\" on R1:<br><br>SSH Disabled - version 1.99<br>%Please create RSA keys to enable SSH (and of at least 768 bits for SSH V2).<br>Authentication timeout: 120 secs; Authentication retries: 3<br>Minimum expected Diffie Hellman key size: 1024 bits<br>IOS Keys in SECSH format (ssh-rsa, base64 encoded): NONE<br><br>An engineer is trying to connect to a device with SSH but cannot connect. The engineer connects by using the console and finds the displayed output when troubleshooting. Which command must be used in configuration mode to enable SSH on the device?",
+    "choices": [
+      "crypto key generate rsa",
+      "ip ssh enable",
+      "no ip ssh disable",
+      "ip ssh version 2"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. An ASBR is configured with:<br>router ospf 1<br>&nbsp;redistribute eigrp 1 subnets route-map EIGRP-&gt;OSPF<br>router eigrp 1<br>&nbsp;network 10.0.106.0 0.0.0.255<br>route-map EIGRP-&gt;OSPF permit 10<br>&nbsp;match ip address WAN_PREFIXES<br>route-map EIGRP-&gt;OSPF permit 20<br>&nbsp;match ip address LOCAL_PREFIXES<br>route-map EIGRP-&gt;OSPF permit 30<br>&nbsp;match ip address VPN_PREFIXES<br>ip prefix-list LOCAL_PREFIXES seq 5 permit 172.16.0.0/12 le 24<br>ip prefix-list VPN_PREFIXES seq 5 permit 192.168.0.0/16 le 24<br>ip prefix-list WAN_PREFIXES seq 5 permit 10.0.0.0/8 le 24<br><br>The network administrator configured redistribution on an ASBR to reach all WAN networks but failed. Which action resolves the issue?",
+    "choices": [
+      "The route map must have the keyword prefix-list to evaluate the prefix list entries",
+      "The OSPF process must have a metric when redistributing prefixes from EIGRP",
+      "The route map EIGRP-&gt;OSPF must have the 10.0.106.0/24 entry to exist in one of the three prefix lists to pass",
+      "EIGRP must redistribute the 10.0.106.0/24 route instead of using the network statement"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. R1-R2 in EIGRP AS 1. R3 in OSPF Area 0, R2 in OSPF+EIGRP. R3 redistributes OSPF 10.10.10.0/24 into EIGRP. R2 EIGRP topology shows:<br>IP-EIGRP (AS 1): Topology entry for 10.10.10.0/24<br>&nbsp;State is Passive, 1 Successor(s)<br>&nbsp;&nbsp;from 10.20.20.3 (FastEthernet0/1)<br>&nbsp;&nbsp;Route is External<br>&nbsp;&nbsp;Originating router is 10.1.1.1<br>R1 config: router eigrp 1 / router-id 10.1.1.1<br><br>R1 has no connectivity to the prefix 10.10.10.0/24. Which action enables receipt of prefixes on R1?",
+    "choices": [
+      "R3 is advertising the 10.20.20.0/24 prefix with a TTL of 1. R3 must set the TTL to 2 for this prefix.",
+      "R1 does not have a neighbor relationship with R2. The EIGRP process should be cleared on R1.",
+      "Duplicate router IDs on R1 and R3. R1 should modify its router ID.",
+      "R1 is not receiving the next-hop IP address of R3. R2 must enable the network 10.20.20.0/24 within EIGRP."
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. Area 0: R1-R2-R3-R4. Area 5: SW1-SW2. Flood sequence shows:<br>1) SW2 originates LSA Seq#N, age 1<br>2) SW1 flushes LSA Seq#N, age 3600 (back to SW2)<br>3) SW2 originates LSA Seq#N+1, age 1<br>4) SW1 flushes LSA Seq#N+1, age 3600<br><br>An error message \"OSPF-4-FLOOD_WAR\" is received on SW2 from SW1. SW2 is repeatedly receiving its own link-state advertisement and SW1 flushes it from the network. Which action resolves the issue?",
+    "choices": [
+      "Change area 5 to a normal area from a nonstub area",
+      "Resolve different subnet mask issue on the link",
+      "Configure Layer 3 port channel on interfaces between switches",
+      "Resolve duplicate IP address issue in the network"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. R1 configuration:<br>ipv6 prefix-list PRE-PEND-PREFIX permit 2001:db8:0:a::/64<br>route-map PRE-PEND permit 10<br>&nbsp;match ipv6 address prefix-list PRE-PEND-PREFIX<br>&nbsp;set as-path prepend 65412<br>router bgp 65412<br>&nbsp;address-family ipv6<br>&nbsp;&nbsp;neighbor 2001:db8:0:20::2 route-map PRE-PEND out<br><br>R1 has a route map configured, which results in a loss of partial IPv6 prefixes for the BGP neighbor, resulting in service degradation. How can the full service be restored?",
+    "choices": [
+      "The neighbor requires a soft reconfiguration, and this will clear the policy without resetting the BGP TCP connection.",
+      "The prefix-list requires all prefixes that R1 is advertising to be added to it, and this will allow additional prefixes to be advertised.",
+      "The route map requires a deny 20 statement without set conditions, and this will allow additional prefixes to be advertised.",
+      "The route map requires a permit 20 statement without set conditions, and this will allow additional prefixes to be advertised."
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. R1 BGP configuration:<br>router bgp 65001<br>&nbsp;bgp router-id 10.100.1.50<br>&nbsp;neighbor R2 peer-group<br>&nbsp;neighbor R4 peer-group<br>&nbsp;neighbor 10.1.1.2 remote-as 65001<br>&nbsp;neighbor 10.1.1.2 peer-group R2<br>&nbsp;neighbor 10.1.1.14 remote-as 65001<br>&nbsp;neighbor 10.1.1.14 peer-group R4<br><br>While troubleshooting a BGP route reflector configuration, an engineer notices that reflected routes are missing from neighboring routers. Which two BGP configurations are needed to resolve the issue? (Choose two)",
+    "choices": [
+      "neighbor 10.1.1.14 route-reflector-client",
+      "neighbor R2 route-reflector-client",
+      "neighbor 10.1.1.2 allowas-in",
+      "neighbor R4 route-reflector-client",
+      "neighbor 10.1.1.2 route-reflector-client"
+    ],
+    "answers": [
+      1,
+      3
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. Interface configurations:<br>R1: interface GigabitEthernet 0/0<br>&nbsp;ip address 10.10.10.10 255.255.255.252<br>&nbsp;ospfv3 1 ipv4 area 0<br>R2: interface GigabitEthernet 0/0<br>&nbsp;ip address 10.10.10.11 255.255.255.252<br>&nbsp;ospfv3 10 ipv4 area 0<br>&nbsp;ospfv3 network broadcast<br><br>An engineer is troubleshooting an OSPF adjacency issue between directly connected routers R1 and R2. Which configuration resolves the issue?",
+    "choices": [
+      "R1(config-if)#ospfv3 network broadcast",
+      "R2(config-if)#ip address 10.10.10.9 255.255.255.252",
+      "R1(config-if)#ospfv3 10 ipv4 area 0",
+      "R2(config-if)#no ospfv3 network broadcast"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What does the PE router convert the IPv4 prefix to within an MPLS VPN?",
+    "choices": [
+      "48-bit route combining the IP and PE router-id",
+      "VPN-IPv4 prefix combined with the 64-bit route distinguisher",
+      "eBGP path association between the PE and CE sessions",
+      "prefix that combines the ASN, PE router-id, and IP prefix"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. R2 is a route reflector, R1 and R3 are route reflector clients. R2 BGP table shows 172.16.25.0/24 via next-hop 209.165.200.225. R3 \"show ip bgp summary\" shows 0 prefixes received from R2. R2 learns the route to 172.16.25.0/24 from R1 but does not advertise it to R3. What is the reason the route is not advertised?",
+    "choices": [
+      "Route reflector setup requires full BGP mesh between the routers",
+      "In route reflector setup only classification prefixes are advertised from one client to another",
+      "In route reflector setup only classful prefixes are advertised to other clients",
+      "R2 does not have a route to the next hop, so R2 does not advertise the prefix to the clients"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. R1 debug output:<br>*Jan 15 19:45:17.027: TPLUS: Queuing AAA Authentication request 20 for processing<br>*Jan 15 19:45:17.031: TPLUS: Using server 172.20.32.1<br>*Jan 15 19:45:17.035: TPLUS(00000014)/0/NB_WAIT/68937BB0: Started 5 sec timeout<br>*Jan 15 19:45:17.035: TPLUS(00000014)/0/NB_WAIT/68937BB0: timed out<br><br>R2 telnet to R1:<br>Trying 192.168.1.1 ... Open<br>% Authorization failed.<br>[Connection to 192.168.1.1 closed by foreign host]<br><br>A network engineer is troubleshooting an AAA authentication issue. When an engineer tries to open a telnet connection to R1 it opens the connection but shows a %Authorization failed error and closes silently. Which action resolves the issue?",
+    "choices": [
+      "Resolve TACACS+ server host IP authentication misconfiguration on the R1 router",
+      "Resolve TACACS+ server reachability from the R1 router",
+      "Configure the TACACS+ server host IP on the R1 router",
+      "Configure authorization commands in the TACACS+ server for the R1 router"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. Cisco DNA Center Compliance Summary shows \"Startup vs Running Configuration: Out Of Sync\". After an engineer updates the configuration on the device, they noticed unexpected behavior. Which command resolves the issue by completely replacing the running configuration with the startup configuration?",
+    "choices": [
+      "configure replace nvram:startup-config",
+      "configure replace nvram:private-config",
+      "copy running-config startup-config",
+      "copy system:running-config nvram:startup-config"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. EIGRP domain (R4, R3, R1, R2); OSPF domain (R5, R6). R1 connects EIGRP to OSPF via 10 Mbps links. R2 connects EIGRP to OSPF via 1 Gbps links. Traffic from 192.168.5.32/28 (OSPF) to 172.16.3.16/28 (EIGRP) is using the slowest links (via R1). An engineer is troubleshooting suboptimal communication. Which configuration resolves the suboptimal routing issue?",
+    "choices": [
+      "R2(config-router)#router ospf 1<br>R2(config-router)#default-metric 10<br>R1(config-router)#router ospf 1<br>R1(config-router)#default-metric 1",
+      "R2(config-router)#router ospf 1<br>R2(config-router)#default-metric 1<br>R1(config-router)#router ospf 1<br>R1(config-router)#default-metric 10",
+      "R2(config-router)#router eigrp 1<br>R2(config-router)#default-metric 1<br>R1(config-router)#router eigrp 1<br>R1(config-router)#default-metric 10",
+      "R2(config-router)#router ospf 1<br>R2(config-router)#default-metric 10<br>R2(config-router)#router ospf 1<br>R1(config-router)#default-metric 10"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. Customer A OSPF Network: R1 in OSPFv2 Area 0 connects to R2 (ABR). R2 connects to R3 in OSPFv2 Area 1. An engineer must ensure that R3 sees only type 1 and 2 LSAs in area 1. Which command must the engineer apply on R2?",
+    "choices": [
+      "area 1 stub nssa",
+      "area 1 nssa no-summary",
+      "area 1 stub no-summary",
+      "area 1 stub"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. R1 configuration:<br>router bgp 200<br>&nbsp;neighbor 192.168.200.6 remote-as 100<br>&nbsp;neighbor 192.168.200.6 update-source Loopback0<br>ip route 192.168.200.6 255.255.255.255 192.168.100.1<br><br>R1#show ip bgp neighbor 192.168.200.6:<br>BGP neighbor is 192.168.200.6, remote AS 100, external link<br>&nbsp;BGP state = Idle<br>&nbsp;remote router ID 0.0.0.0<br>&nbsp;Connections established 0; dropped 0<br>&nbsp;No active TCP connection<br><br>The BGP neighbor is not coming up. Which action resolves the issue?",
+    "choices": [
+      "Configure the ebgp-multihop 2 command on R1 toward the neighbor",
+      "Configure a valid router ID on the neighbor that shows an invalid router ID of 0.0.0.0",
+      "Enable synchronization between the neighbors to bring the neighborship up",
+      "The route map on eBGP sessions must allow the prefixes from the neighbor"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. R2 is in BGP AS65500. R2 BGP config:<br>router bgp 65500<br>&nbsp;neighbor 209.165.201.2 remote-as 65500<br>&nbsp;address-family ipv4<br>&nbsp;&nbsp;bgp redistribute-internal<br>&nbsp;&nbsp;redistribute ospf 1<br>&nbsp;&nbsp;neighbor 209.165.201.2 activate<br><br>R2 routing table shows EIGRP routes as O E2 (redistributed from EIGRP into OSPF on R1). Users in BGP AS65500 cannot access IPv4 resources in the EIGRP AS 100. Which action resolves the issue?",
+    "choices": [
+      "Redistribute OSPF external routes into BGP",
+      "Redistribute internal routes into BGP",
+      "Redistribute EIGRP routes into OSPF",
+      "Redistribute BGP routes into OSPF"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "An OSPF adjacency between two routers is stuck in the EXSTART/EXCHANGE state. Both routers are in the same area and can ping each other successfully. Which issue is the most likely cause?",
+    "choices": [
+      "Duplicate OSPF router IDs exist between the two routers.",
+      "There is an MTU mismatch on the link between the two OSPF routers.",
+      "The OSPF area types are mismatched (one is stub, the other is not).",
+      "The OSPF hello and dead timers are mismatched between the routers."
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "An engineer must configure TACACS+ authentication on a router so that if the TACACS+ server is unreachable, authentication falls back to local credentials. Which two configurations must be applied? (Choose two.)",
+    "choices": [
+      "aaa authentication login VTY group TACACS+ local",
+      "aaa authentication login VTY local group TACACS+",
+      "aaa group server tacacs+ TACACS+<br>&nbsp;server name ISE1",
+      "line vty 0 4<br>&nbsp;login authentication VTY"
+    ],
+    "answers": [
+      0,
+      3
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. Debug output:<br>Nov 30 19:19:29.595: IP: tableid=0, s=172.17.132.95 (GigabitEthernet0/0), d=192.168.1.1 (FastEthernet0/0), routed via RIB<br>Nov 30 19:19:29.595: IP: s=172.17.132.95, d=192.168.1.1, len 92, rcvd 3<br>[repeated many times within the same second]<br><br>Users are experiencing slow response times from critical application servers. The engineer determined there is a DoS attack on GigabitEthernet0/0. Which action must the engineer take to resolve the issue?",
+    "choices": [
+      "Configure an access group on GigabitEthernet0/0 to block traffic from 192.168.1.1.",
+      "Configure QoS on FastEthernet0/0 to restrict bandwidth usage for 172.17.132.95 and 192.168.1.1.",
+      "Restrict CoPP traffic on the management interface from 172.17.132.95 and 192.168.1.1.",
+      "Configure an access group on GigabitEthernet0/0 to block traffic from 172.17.132.95."
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. R1 config:<br>interface Loopback0  ip address 100.1.1.1 255.255.255.255<br>interface Loopback10  ip address 10.100.1.10 255.255.255.255<br>interface Loopback20  ip address 10.100.1.20 255.255.255.255<br>interface Loopback30  ip address 10.100.1.30 255.255.255.255<br>interface Loopback40  ip address 10.100.1.40 255.255.255.253<br>interface Loopback50  ip address 10.100.1.50 255.255.255.255<br>interface FastEthernet0/0  ip summary-address eigrp 100 10.100.1.0 255.255.255.0 5 leak-map LOOPBACK50<br>router eigrp 100  network 10.1.1.0 0.0.0.3  network 10.1.1.12 0.0.0.3  no auto-summary<br>ip prefix-list LOOPBACK50 seq 5 permit 10.100.1.50/32<br>route-map LOOPBACK50 permit 10  match ip address prefix-list LOOPBACK50<br><br>An engineer configured summarization for the R1 loopback addresses and failed. Which action permits the successful advertisement of the R1 loopback addresses?",
+    "choices": [
+      "Configure EIGRP 100 with a network statement for loopback 0 and configure and redistribute the static route for loopback 50.",
+      "Configure EIGRP 100 with a network statement for loopback 0 and redistribute the connected route for loopback 50.",
+      "Configure EIGRP 100 with a network statement for loopback 0 and remove the leak map for loopback 50.",
+      "Configure a 100.1.1.1 permit statement in the prefix list LOOPBACK50 and redistribute the connected route for loopback 50."
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. R1 config:<br>aaa new-model<br>tacacs server ISE1<br>&nbsp;address ipv4 192.168.1.5<br>&nbsp;key Cisco123<br>aaa group server tacacs+ TAC-SERV<br>&nbsp;server name ISE1<br>aaa authentication login telnet group TAC-SERV<br><br>ISE is configured with IP 192.168.1.5 and a network device pointing to R1 (192.168.1.1) with shared secret Cisco123. The administrator cannot authenticate to R1 based on ISE. Which configuration fixes the issue?",
+    "choices": [
+      "tacacs-server host 192.168.1.5 key Cisco123",
+      "ip tacacs-server host 192.168.1.5 key Cisco123",
+      "line vty 0 4<br>&nbsp;login authentication TAC-SERV",
+      "line vty 0 4<br>&nbsp;login authentication telnet"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. Show radius server details:<br>Global RADIUS shared secret: *******<br>Retransmission count: 5 / Timeout: 10<br>myradius.network.users.com: auth port 1814, acct port 1813<br>10.1.1.1: auth port 1814, acct port 1813, RADIUS shared secret: ******<br>10.2.2.3: auth port 1814, acct port 1813, RADIUS shared secret: *******<br><br>AAA server 10.1.1.1 is configured with the default authentication and accounting settings on the server, but the switch cannot communicate with the server. Which action resolves this issue?",
+    "choices": [
+      "Correct the timeout value.",
+      "Match the authentication port.",
+      "Correct the shared secret.",
+      "Match the accounting port."
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "A network engineer configured an IPv6 ACL named ACL-BLOCK on a router but traffic is not being filtered on interface GigabitEthernet0/0. The ACL is syntactically correct and matches the intended traffic. Which action would fix the issue?",
+    "choices": [
+      "Apply the ACL to the VTY lines using ipv6 access-class ACL-BLOCK in.",
+      "Apply the ACL to the interface using ipv6 traffic-filter ACL-BLOCK in under interface GigabitEthernet0/0.",
+      "Apply the ACL to the interface using ip access-group ACL-BLOCK in under interface GigabitEthernet0/0.",
+      "Apply the ACL to the VTY lines using ipv6 traffic-filter ACL-BLOCK in under line vty."
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "A network engineer must configure the router HTTP server so that the NOC team authenticates via AAA and the server is limited to 3 simultaneous connections. Which combination of commands must be configured?",
+    "choices": [
+      "ip http authentication local<br>ip http max-connections 3",
+      "ip http authentication aaa<br>ip http max-connections 3",
+      "ip http authentication aaa<br>ip http server",
+      "ip http authentication local<br>ip http server"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which Layer 3 VPN attribute installs customer routes in the VRF?",
+    "choices": [
+      "RD (Route Distinguisher)",
+      "RT (Route Target)",
+      "Extended community",
+      "MPLS label"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. Debug output:<br>username: USER55 / password: ****<br>Aug 26 12:39:23.813: TPLUS: Queuing AAA Authentication request 4950<br>Aug 26 12:39:23.813: TPLUS: Authentication continue packet generated for 4950<br>Aug 26 12:39:23.813: TPLUS(00001356)/0/WRITE/3A72C8D0: Started 5 sec timeout<br>...<br>Aug 26 12:40:01.241: TAC+: Using previously set server 192.168.1.3<br>Aug 26 12:40:01.249: TAC+: Opened TCP/IP handle 0x3BE31D1C to 192.168.1.3/49<br>Aug 26 12:40:01.250: TAC+: 192.168.1.3 (3653537180) AUTHOR/START queued<br>Aug 26 12:40:01.449: TAC+: (3653537180) AUTHOR/START processed<br>Aug 26 12:40:01.449: TAC+: (-641430116): received author response status = FAIL<br><br>A network administrator logs into the router using TACACS+ username and password credentials, but the administrator cannot run any privileged commands. Which action resolves the issue?",
+    "choices": [
+      "Configure TACACS+ synchronization with the Active Directory admin group.",
+      "Configure the username from a local database.",
+      "Configure full access for the username from TACACS+ server.",
+      "Configure an authorized IP address for this user to access this router."
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. R1 config:<br>router ospfv3 1<br>&nbsp;router-id 10.1.1.1<br>&nbsp;address-family ipv4 unicast<br>&nbsp;&nbsp;passive-interface Loopback0<br>&nbsp;address-family ipv6 unicast<br>&nbsp;&nbsp;passive-interface Loopback0<br>interface Loopback0<br>&nbsp;ip address 10.1.1.1 255.255.255.255<br>&nbsp;ipv6 address 2001:DB8::1/64<br>&nbsp;ospfv3 10 ipv4 area 10<br>&nbsp;ospfv3 10 ipv6 area 0<br>interface GigabitEthernet2<br>&nbsp;ip address 10.10.10.1 255.255.255.0<br>&nbsp;ipv6 enable<br>&nbsp;ospfv3 10 ipv4 area 10<br>&nbsp;ospfv3 10 ipv6 area 0<br><br>An administrator must configure the router with OSPF for IPv4 and IPv6 networks under a single process. The OSPF adjacencies are not established and did not meet the requirement. Which action resolves the issue?",
+    "choices": [
+      "Replace OSPF process 10 on the interfaces with OSPF process 1 for the IPv4 address, and remove process 10 from the global configuration.",
+      "Replace OSPF process 10 on the interfaces with OSPF process 1, and remove process 10 from the global configuration.",
+      "Replace OSPF process 10 on the interfaces with OSPF process 1, and configure an additional router ID with IPv6 address.",
+      "Replace OSPF process 10 on the interfaces with OSPF process 1 for the IPv6 address, and remove process 10 from the global configuration."
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "A network engineer is troubleshooting a DMVPN Phase 2 network with EIGRP. Spoke routers can communicate with the hub but cannot communicate directly with each other. The hub has the following configuration on the tunnel interface:<br>interface Tunnel0<br>&nbsp;ip address 10.0.0.1 255.255.255.0<br>&nbsp;tunnel mode gre multipoint<br>&nbsp;ip nhrp map multicast dynamic<br>&nbsp;ip nhrp network-id 1<br>&nbsp;no ip split-horizon eigrp 100<br><br>Which action resolves the spoke-to-spoke communication issue if the \"no ip split-horizon eigrp 100\" command is missing?",
+    "choices": [
+      "Enable NHRP redirect on the hub tunnel interface.",
+      "Configure static NHRP mappings on all spoke routers.",
+      "Change DMVPN to Phase 3 to allow spoke-to-spoke communication.",
+      "Add \"no ip split-horizon eigrp 100\" on the hub tunnel interface."
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "An engineer must configure an MPLS L3VPN hub-and-spoke topology where all spoke-to-spoke traffic must pass through the hub site. Which configuration ensures this requirement is met?",
+    "choices": [
+      "Configure the same route target import and export on all VRFs (hub and spokes).",
+      "Configure the hub VRF to import all spoke route targets and configure the same export RT on hub and spokes.",
+      "Configure different route target import and export values between the hub VRF and spoke VRFs.",
+      "Configure MPLS TE tunnels from each spoke to the hub to force traffic through the hub."
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. An engineer applied an IPv6 inbound filter on R1. The interface flapped between R1 and R2 and clearing the BGP session did not restore it. The IPv6 ACL on R1 includes: permit tcp host 2001:DB8::2 eq bgp host 2001:DB8::1, permit tcp host 2001:DB8::2 host 2001:DB8::1 eq bgp, deny ipv6 2001:DB8::/32 any, permit ipv6 any. Pings from R1 to R2 fail. Which action must the engineer take to restore the BGP session from R2 to R1?",
+    "choices": [
+      "Apply the IPv6 traffic filter in the outbound direction on the interface.",
+      "ICMPv6 must be permitted by the IPv6 traffic filter.",
+      "Enable the BGP session, which went down when the session was cleared.",
+      "Swap the source and destination IP addresses in the IPv6 traffic filter."
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. Cisco DNA Center displays \"Excessive time lag between Cisco DNA Center and device SW1.ap.com\". The description states the time has drifted too far apart and DNA Center cannot process device data accurately if the difference is more than 3 minutes. Which action resolves the issue?",
+    "choices": [
+      "Establish connectivity between the NTP server and the switch.",
+      "Configure the local time on the SW1 device.",
+      "Configure the local time on Cisco DNA Center.",
+      "Establish connectivity between the NTP server and Cisco DNA Center."
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. An engineer tried to access the Cisco WS-C6513 core switch via SecureCRT but received the error: \"The client has disconnected from the server. Reason: Protocol version mismatch. Required protocol version is 2.0. Received version was 3os-cisco-1.25.\" Which protocol resolves the issue?",
+    "choices": [
+      "SNMP version 2",
+      "SCP version 2",
+      "HTTP version 2",
+      "SSH version 2"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. An engineer is troubleshooting OSPF neighbors that are stuck in the EXSTART state as seen in Cisco DNA Center. Which action resolves the issue?",
+    "choices": [
+      "Configure matching OSPF hello and dead timers on both interfaces.",
+      "Configure the same OSPF network type on both interfaces.",
+      "Configure OSPF authentication on both interfaces.",
+      "Configure matching MTU values on the interfaces."
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. EIGRP is configured over a DMVPN Phase 2 network. Spoke routers can reach the hub (R1) but cannot reach each other directly. Which action resolves the issue?",
+    "choices": [
+      "Configure no ip split-horizon eigrp 10 on the tunnel interface of R1.",
+      "Configure no ip split-horizon eigrp 10 on the tunnel interfaces of all spoke routers.",
+      "Configure ip summary-address eigrp 10 on the hub tunnel interface.",
+      "Configure EIGRP stub on all spoke routers."
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which IP precedence value does BFD use to prioritize traffic within an infrastructure device?",
+    "choices": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. A customer reports that networks in the 10.0.1.0/24 space do not appear in the RIP database. The show ip rip database output shows 10.0.0.0/8 auto-summary. What action resolves the issue?",
+    "choices": [
+      "Remove ACL on R1 blocking 10.0.1.0/24 network.",
+      "Permit 10.0.1.0/24 address in the ACL.",
+      "Configure 10.0.1.0/24 network under RIP.",
+      "Remove summarization of 10.0.0.0/8."
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. A router has Loopback6 (10.1.7.6) and Loopback7 (10.1.7.7) both up. The BGP table shows 10.1.7.7/32 but the 10.1.7.6/32 route is missing. Which action adds the 10.1.7.6/32 route to the BGP table?",
+    "choices": [
+      "Add the network 10.1.7.6 mask 255.255.255.255 command.",
+      "Add the network 10.1.7.6 mask 255.255.255.255 backdoor command.",
+      "Add a static route for the 10.1.7.6/32 network.",
+      "Add summary-address 10.1.7.6 255.255.255.0."
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. An engineer configured SSH on a router with a domain name and RSA keys but cannot SSH to the device. The VTY line configuration shows \"transport input telnet\". Which action resolves the issue?",
+    "choices": [
+      "Configure ip ssh version 2 on the router.",
+      "Configure login local on the VTY lines.",
+      "Configure transport input ssh on the VTY lines.",
+      "Configure a new RSA key with a larger modulus."
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which statement describes the LDP session establishment process in an MPLS network?",
+    "choices": [
+      "LDP peers establish a UDP session to exchange label bindings.",
+      "LDP peers use OSPF to discover neighbors and exchange label information.",
+      "Peer routers establish an LDP session and maintain it by exchanging messages.",
+      "LDP peers use IS-IS hellos to form a neighbor relationship."
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. An engineer configures PBR with IP SLA tracking. Route-map entries use set ip next-hop verify-availability with track objects. Track 190 is in a down state and track 200 is in an up state. Traffic matching the policy is sent to 209.165.202.131 via track 200. Which statement about this behavior is correct?",
+    "choices": [
+      "Traffic is sent to the next-hop associated with track 200 because track 190 is down.",
+      "Traffic is sent to the next-hop associated with track 190 because it has a lower number.",
+      "Traffic is dropped because the primary track is down.",
+      "Traffic is sent to the default gateway because PBR fails open."
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. An engineer can establish a Telnet connection to R3 but the session immediately drops. The VTY configuration on R3 includes \"no exec\". Which action resolves the issue?",
+    "choices": [
+      "Remove the no exec command from the VTY lines on R3.",
+      "Configure transport input telnet on the VTY lines of R3.",
+      "Configure login local on the VTY lines of R3.",
+      "Configure exec-timeout 0 0 on the VTY lines of R3."
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. An engineer configures OSPFv3 in a hub-and-spoke topology. Spoke routers cannot form OSPFv3 adjacencies with the hub. The interfaces between spokes and the hub do not have IPv6 addresses configured. Which action resolves the issue?",
+    "choices": [
+      "Configure OSPFv3 process ID on the hub router.",
+      "Configure IPv6 addresses on the interfaces between the hub and spokes.",
+      "Configure IPv6 enable on the hub tunnel interface.",
+      "Configure OSPFv3 area ID on the spoke interfaces."
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which protocol does MPLS use to support traffic engineering?",
+    "choices": [
+      "OSPF-TE",
+      "LDP",
+      "BGP",
+      "RSVP"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "A network engineer must ensure that BGP traffic avoids using a high-delay ISP link if a second ISP link is available. Which BGP attribute should be configured to achieve this?",
+    "choices": [
+      "MED",
+      "AS-path prepending",
+      "LOCAL_PREF",
+      "Weight"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Users report that they cannot browse the internet on Saturday afternoons. A time-range called NO_Internet is configured with \"periodic weekend 9:00 to 17:00\" and applied to an ACL that denies HTTP and HTTPS traffic. The administrator also wants to block internet access from 17:00 to 23:59 on weekends. Which configuration resolves this?",
+    "choices": [
+      "Change the time-range to periodic daily 9:00 to 23:59",
+      "Remove the time-range and use an extended ACL with always-on deny",
+      "Change the periodic range to weekend 0:00 to 23:59",
+      "Add periodic weekend 17:00 to 23:59 to the time-range NO_Internet"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "R1 peers with ISP-A and ISP-B. The engineer must configure R1 to prefer ISP-A for all traffic and fail over to ISP-B only when ISP-A is unavailable. Which configuration achieves this?",
+    "choices": [
+      "Configure HSRP between ISP-A and ISP-B interfaces on R1",
+      "Configure a default route to ISP-A with AD 1 and a default route to ISP-B with AD 1",
+      "Configure a default route to ISP-A with AD 1 and a default route to ISP-B with AD 222",
+      "Configure BGP weight on ISP-A routes to prefer them over ISP-B"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. Bangkok router uses ECMP for traffic forwarding. The engineer must configure PBR so that Telnet traffic (TCP port 23) from 192.168.3.0/24 and 192.168.4.0/24 uses the HongKong path (next-hop 172.18.1.2) via interface Ethernet0/3. Which configuration achieves this?",
+    "choices": [
+      "Create an ACL matching all traffic, apply route-map with set next-hop 172.18.1.2 outbound on Ethernet0/3",
+      "Create ACL matching tcp eq 23 from 192.168.3.0/24 and 192.168.4.0/24, route-map match ip address and set ip next-hop 172.18.1.2, apply ip policy route-map inbound on the incoming interface",
+      "Create static routes for 192.168.3.0/24 and 192.168.4.0/24 pointing to 172.18.1.2",
+      "Configure BGP LOCAL_PREF to prefer HongKong path for Telnet traffic"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "An engineer runs \"show archive log config all\" and notices that passwords are visible in plain text in the configuration log. Which configuration resolves this issue?",
+    "choices": [
+      "Configure service password-encryption globally",
+      "Configure hidekeys under archive log config mode",
+      "Configure no archive log config",
+      "Configure logging buffered 65536"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. R1 OSPF neighbor is not receiving Type 5 external LSAs for 132.108.2.0/24 and 132.108.3.0/24. A redistribute command with a route-map references access-list 1. The access-list currently has separate permit entries for each /24. Which single ACL entry matches both subnets using a summary wildcard mask?",
+    "choices": [
+      "access-list 1 permit 132.108.0.0 0.0.3.255",
+      "access-list 1 permit 132.108.2.0 0.0.1.255",
+      "access-list 1 permit 132.108.0.0 0.0.0.255",
+      "access-list 1 permit 132.108.3.0 0.0.2.255"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "An engineer configures SNMP traps for uRPF (Unicast Reverse Path Forwarding) drops. The requirement is to trigger a trap when drops exceed 48000 per minute. The trap is not firing. Which configuration resolves the issue?",
+    "choices": [
+      "ip verify unicast notification threshold 48000",
+      "ip verify unicast notification threshold 800",
+      "ip verify unicast source reachable-via rx",
+      "snmp-server enable traps ip verify"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. An engineer configures PBR so that when the network 10.100.100.0/24 is withdrawn from the routing table, traffic is redirected to 10.1.1.1. When 10.100.100.0/24 is present in the routing table, traffic should use normal routing. Which PBR set command achieves this behavior?",
+    "choices": [
+      "set ip next-hop 10.1.1.1",
+      "set ip next-hop verify-availability 10.1.1.1",
+      "set ip default next-hop 10.1.1.1",
+      "set interface Null0"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. Remote branch routers learn their default route via OSPF from the hub router. The hub router has a static default route configured but remote routers do not receive it via OSPF. Which configuration resolves the issue?",
+    "choices": [
+      "ip route 0.0.0.0 0.0.0.0 Null0 under the remote routers",
+      "area 0 range 0.0.0.0 0.0.0.0 under router ospf",
+      "default-information originate under router ospf on the hub router",
+      "redistribute static subnets under router ospf"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "An engineer is troubleshooting a router via SSH. Syslog messages are flooding the terminal and making it difficult to enter commands. Which command stops the syslog messages from appearing on the SSH session?",
+    "choices": [
+      "terminal no monitor",
+      "no logging console",
+      "logging buffered 65536",
+      "no logging on"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. The forwarding table shows that prefixes from the 172.16.0.0/16 network use next-hop 10.2.2.2 instead of the expected 10.1.1.1. Route-map RED permit 10 matches these prefixes and sets next-hop 10.1.1.1, and contains a \"continue 20\" statement. Route-map RED permit 20 sets next-hop 10.2.2.2. Which action resolves the issue?",
+    "choices": [
+      "Remove the continue 20 statement from route-map RED permit 10",
+      "Remove match ip address prefix-list 1 from route-map RED permit 10",
+      "Add the continue statement in route-map RED permit 10 instead of continue 20",
+      "Add set ip next-hop 10.1.1.1 in route-map RED permit 20"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. A CoPP (Control Plane Policing) policy is applied to protect the router control plane. IGP routing protocol traffic (OSPF, EIGRP) is being dropped by the CoPP policy during periods of high traffic. Which police action ensures IGP traffic is never dropped?",
+    "choices": [
+      "police rate 1000000 bps conform-action transmit exceed-action transmit",
+      "police rate 1000000 bps conform-action transmit exceed-action drop",
+      "police rate 8000000 bps conform-action drop exceed-action drop",
+      "priority level 1"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "An engineer needs to add millisecond-precision timestamps to syslog messages and display them in local time. Which command achieves this?",
+    "choices": [
+      "service timestamps log datetime",
+      "service timestamps log uptime",
+      "service timestamps log datetime msec",
+      "service timestamps log datetime localtime msec"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. An EIGRP summarization is configured that inadvertently includes routes with prefix lengths shorter than /24. The engineer wants to summarize only prefixes with a length of /24 or longer. Which configuration correctly filters to include only /24 and longer prefixes?",
+    "choices": [
+      "ip prefix-list FILTER permit 0.0.0.0/0 le 24",
+      "ip prefix-list FILTER permit 0.0.0.0/0 ge 24",
+      "ip prefix-list FILTER permit 0.0.0.0/0 le 32 ge 24",
+      "ip prefix-list FILTER deny 0.0.0.0/0 le 23"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. Traffic from the Bangkok router destined for a specific network must be redirected to R2 at 172.20.40.1 instead of using the routing table. A route-map named \"test\" is already configured with the correct match and set ip next-hop 172.20.40.1 statements. Which configuration applies the PBR policy correctly?",
+    "choices": [
+      "Apply ip policy route-map test on interface Gi0/0 in the outbound direction",
+      "Apply ip policy route-map test on interface Gi0/1 where user traffic enters",
+      "Apply ip policy route-map test under router ospf",
+      "Apply ip policy route-map test on interface Gi0/1 in the outbound direction"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "A network engineer notices that syslog messages on the router display UTC timestamps, but the NOC requires local timezone timestamps for correlation with local events. The NTP is correctly synchronized. Which command resolves this?",
+    "choices": [
+      "clock timezone EST -5",
+      "service timestamps log datetime msec",
+      "ntp update-calendar",
+      "service timestamps log datetime localtime"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. Two OSPF routers are stuck in the EXSTART state and cannot form a full adjacency. The show ip ospf neighbor output shows the neighbor oscillating between EXSTART and DOWN. Both interfaces are in area 0. Which action resolves the issue?",
+    "choices": [
+      "Configure matching OSPF hello and dead timers on both routers",
+      "Configure matching MTU on both interfaces or add ip ospf mtu-ignore",
+      "Configure the same OSPF process ID on both routers",
+      "Configure OSPF authentication on both routers"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. Two eBGP routers need to peer using their loopback interfaces for redundancy. The BGP session is not establishing. Which two configurations are required on each router? (Choose two.)",
+    "choices": [
+      "neighbor X update-source Loopback0",
+      "neighbor X next-hop-self",
+      "neighbor X password cisco",
+      "neighbor X ebgp-multihop 2"
+    ],
+    "answers": [
+      0,
+      3
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. An NMS station at 10.221.10.11 cannot poll the router via SNMP. The router is configured with \"snmp-server community PUBLIC ro 20\". Access-list 20 is configured but the NMS IP is not included. Which command resolves the issue?",
+    "choices": [
+      "access-list 20 permit any",
+      "access-list 20 permit 10.221.0.0 0.0.255.255",
+      "access-list 20 permit 10.221.10.11",
+      "no snmp-server community PUBLIC ro 20"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "A network engineer needs to implement a failure detection mechanism between two routers that provides very fast convergence with minimal impact on router CPU and network bandwidth. Which technology best meets these requirements?",
+    "choices": [
+      "Reduce OSPF hello interval to 1 second and dead interval to 3 seconds",
+      "Configure IP SLA with ICMP echo probes every 500ms",
+      "Enable EIGRP fast-hello packets on all interfaces",
+      "Configure BFD with short detection timers"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. An engineer configures \"redistribute static\" under router OSPF but static routes for classless subnets (e.g. 10.1.1.0/28) do not appear in the OSPF database. Which action resolves the issue?",
+    "choices": [
+      "redistribute static metric 100 metric-type 1",
+      "redistribute static connected subnets",
+      "Add the subnets keyword: redistribute static subnets",
+      "redistribute static always"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. A router has local user accounts configured but engineers cannot log in even though the correct username and password are entered. AAA is enabled. Which command resolves the authentication issue?",
+    "choices": [
+      "aaa authentication login default group tacacs+ local",
+      "aaa authentication login default local",
+      "aaa authentication login default enable",
+      "no aaa new-model"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. The Rome router is not advertising its connected networks to EIGRP neighbors. The EIGRP process is running on Rome but the networks are not appearing in neighbor routing tables. Which action resolves the issue?",
+    "choices": [
+      "Add Rome as an EIGRP stub router",
+      "Configure passive-interface default on Rome and activate required interfaces",
+      "Add the correct network statement on Rome to include its interface IP addresses",
+      "Configure auto-summary under EIGRP on Rome"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. A GRE tunnel is configured between two routers. After configuration, the tunnel interface goes down and up repeatedly and routes over the tunnel are unstable. The tunnel destination IP is only reachable through the GRE tunnel itself. Which action resolves the issue?",
+    "choices": [
+      "Change the tunnel mode to ip gre multipoint",
+      "Add keepalive to the tunnel interface",
+      "Configure a static route for the tunnel destination via the physical interface",
+      "Increase the tunnel MTU to 1476"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. An NMS station needs to poll routers R3 and R4 via SNMP and receive SNMP traps from them. Security ACLs on R3 and R4 currently block SNMP traffic. Which two changes allow both SNMP polling and trap reception? (Choose two.)",
+    "choices": [
+      "Add ACL entries on R3 and R4 to permit UDP port 161 from the NMS",
+      "Add ACL entries on R3 and R4 to permit TCP port 161 from the NMS",
+      "Add ACL entries on R3 and R4 to permit UDP port 162 to the NMS",
+      "Add ACL entries on R3 and R4 to permit TCP port 162 to the NMS"
+    ],
+    "answers": [
+      0,
+      2
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. Users on the guest wireless network cannot resolve hostnames. All other internet traffic works. The guest VLAN has an ACL applied. Which ACL entry resolves the issue?",
+    "choices": [
+      "permit udp guest-subnet any eq 53",
+      "permit tcp guest-subnet any eq 80",
+      "permit ip guest-subnet any",
+      "permit udp any guest-subnet eq 53"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. An EtherChannel between two switches is configured on both sides with \"channel-group 1 mode passive\". The EtherChannel is not forming. Which change resolves the issue?",
+    "choices": [
+      "Change both sides to mode on",
+      "Change both sides to mode desirable",
+      "Change one side to mode active",
+      "Configure spanning-tree portfast on the channel group"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. R1 connects to two ISPs: ISP-1 via 192.168.1.1 and ISP-2 via 192.168.2.2. Routes received from ISP-2 are currently preferred. The engineer wants to make ISP-1 the preferred path by making ISP-2 routes appear less preferred using AS path prepending. Which configuration achieves this?",
+    "choices": [
+      "route-map SETAS permit 10 / set as-path prepend 100 / neighbor 192.168.1.1 route-map SETAS in",
+      "route-map SETAS permit 10 / set as-path prepend 200 / neighbor 192.168.2.2 route-map SETAS out",
+      "route-map SETAS permit 10 / set as-path prepend 100 / neighbor 192.168.2.2 route-map SETAS out",
+      "route-map SETAS permit 10 / set as-path prepend 200 / neighbor 192.168.2.2 route-map SETAS in"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. An OSPF network has multiple areas. Area 1 contains many /24 networks in the 10.1.0.0/16 range. The engineer wants to reduce the number of Type 3 LSAs flooding from Area 1 into Area 0 by summarizing them into a single prefix. Which configuration achieves this?",
+    "choices": [
+      "Configure summary-address 10.1.0.0 255.255.0.0 on the ASBR",
+      "Configure area 1 range 10.1.0.0 255.255.0.0 on the ABR",
+      "Configure ip summary-address eigrp 1 10.1.0.0 255.255.0.0 on the ABR",
+      "Configure area 1 stub on all routers in Area 1"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "A router must send all syslog messages (including debugging) to an external syslog server at 10.0.1.3 using UDP on the standard syslog port. Which configuration achieves this?",
+    "choices": [
+      "logging 10.0.1.3",
+      "logging host 10.0.1.3 transport tcp port 514",
+      "logging host 10.0.1.3 transport udp port 514 and logging trap 7",
+      "logging host 10.0.1.3 and logging on"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. A BGP prefix is flapping — appearing and withdrawing repeatedly in the BGP table. This instability is propagating to other BGP peers and causing unnecessary routing updates. Which feature suppresses the unstable route while allowing stable routes to continue?",
+    "choices": [
+      "BGP graceful restart",
+      "BGP soft reconfiguration",
+      "BGP community no-advertise",
+      "IP Event Dampening (BGP route dampening)"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "An engineer is running debug commands on a router. The debug output shows no timestamps, making it difficult to correlate events with actual time. Which command adds local-time millisecond timestamps to debug messages?",
+    "choices": [
+      "service timestamps debug uptime",
+      "service timestamps log datetime localtime msec",
+      "service timestamps debug datetime msec",
+      "service timestamps debug datetime localtime msec"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. An NMS cannot perform SNMP write operations on a router. The current config shows: \"snmp-server community ciscotest 1\" and \"access-list 1 permit 10.0.0.0 0.0.0.255\". The NMS is on the 10.0.1.0/24 operations subnet. Which two changes enable write access from the NMS? (Choose two.)",
+    "choices": [
+      "Change the SNMP version to v3",
+      "Configure snmp-server community ciscotest rw 2 with a new ACL",
+      "Add access-list 1 permit 192.168.1.0 0.0.0.255",
+      "Modify access-list 1 to permit the operations subnet 10.0.1.0 0.0.0.255",
+      "Configure snmp-server community ciscotest rw 1"
+    ],
+    "answers": [
+      3,
+      4
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. The Bangkok router must redirect specific traffic from the LAN to a different next-hop at 172.19.1.2 instead of using the routing table. Interface e0/2 is the LAN-facing interface where user traffic enters. A route-map with the correct match and set ip next-hop 172.19.1.2 statements is already created. Which configuration correctly applies PBR?",
+    "choices": [
+      "interface e0/0 / ip policy route-map REDIRECT",
+      "interface e0/2 / ip policy route-map REDIRECT",
+      "router ospf 1 / ip policy route-map REDIRECT",
+      "interface e0/0 / ip policy route-map REDIRECT out"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. A BGP route reflector (RR) needs to reflect routes to multiple clients. All clients share the same update policies. Currently each client is configured individually with \"neighbor X route-reflector-client\". The engineer wants to simplify the configuration. Which approach achieves this?",
+    "choices": [
+      "Configure confederation instead of route reflection",
+      "Use \"bgp cluster-id\" to merge all clients into one cluster",
+      "Assign all route reflector clients to a peer-group with route-reflector-client configured on the group",
+      "Configure all clients as non-client peers"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. PC-2 failed to establish a Telnet connection to the terminal server. The IPv6 access-list \"Default_Access\" on Gateway-Router contains: sequence 10 permit www from PC-1, sequence 20 deny tcp any to terminal-server eq telnet, sequence 30 permit tcp from PC-2 to terminal-server eq telnet, sequence 40 permit ipv6 subnet any. Which configuration resolves the issue?",
+    "choices": [
+      "ipv6 access-list Default_Access / no sequence 20 / sequence 5 permit tcp host 2018:DB1:A:B::2 host 2018:DB1:A:C::1 eq telnet",
+      "ipv6 access-list Default_Access / permit tcp host 2018:DB1:A:B::2 host 2018:DB1:A:C::1 eq telnet",
+      "ipv6 access-list Default_Access / sequence 15 permit tcp host 2018:DB1:A:B::2 host 2018:DB1:A:C::1 eq telnet",
+      "ipv6 access-list Default_Access / sequence 25 permit tcp host 2018:DB1:A:B::2 host 2018:DB1:A:C::1 eq telnet"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. An engineer is reviewing logs on R2 which show an OSPF error: \"%OSPF-4-ERRRCV: Received invalid packet: mismatched area ID from backbone area from 10.101.1.1, GigabitEthernet0/0\". The engineer needs log messages to include the local device time. Which solution ensures that messages have local device time mentioned?",
+    "choices": [
+      "service timestamps debug datetime",
+      "service timestamps debug uptime",
+      "service timestamps log uptime",
+      "service timestamps log datetime"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "An engineer must confirm whether a router configured as a DHCP server is receiving DHCP requests. Which debug output confirms that the router received DHCP requests?",
+    "choices": [
+      "00:18:49: IP: s=0.0.0.0 (Ethernet2/0), d=255.255.255.255, len 604, rcvd 2",
+      "00:18:48: UDP: sent src=0.0.0.0(68), dst=255.255.255.255(67), length=333",
+      "00:18:49: UDP: src=68, dst=67 00:18:49: IP: s=0.0.0.0 (Ethernet2/0), d=255.255.255.255, len 604, rcvd 2",
+      "00:18:49: UDP: src=67, dst=68 00:18:49: UDP: sent src=0.0.0.0(67), dst=255.255.255.255(68), length=333"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. An engineer configures R1 to ensure that user A always sends traffic through the R1-R2 link to connect ISP-1 GW 192.168.20.1. User B must connect to ISP-2 GW 172.16.10.1 through the R1-R3 link. Route-map PBR-Nexthop is already configured with the correct match and set statements. Which configuration must be applied to meet these requirements?",
+    "choices": [
+      "R1(config)#int Ethernet 2/1 / R1(config-if)#ip policy route-map PBR-Nexthop / R1(config-if)#int Ethernet 2/2 / R1(config-if)#ip policy route-map PBR-Nexthop",
+      "R1(config-if)#ip route 192.168.20.1 255.255.255.255 10.0.0.2 / R1(config-if)#ip route 172.16.10.1 255.255.255.255 10.0.0.6",
+      "R3(config)#router ospf 100 / R3(config-router)#redistribute eigrp 65001 route-map PBR-Nexthop",
+      "R2(config)#int FastEthernet 0/0 / R2(config-if)#ip policy route-map PBR-Nexthop / R3(config)#int FastEthernet 0/0 / R3(config-if)#ip policy route-map PBR-Nexthop"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. The engineer is reviewing the logs on the DENVER router and notices that this error message repeats constantly: \"% TCP-6-BADAUTH: No MD5 digest from 10.40.1.1(27174) to 10.40.1.2(179) tableid-0\". Which action resolves the issue?",
+    "choices": [
+      "Configure OSPF link authentication on the router with IP address 10.40.1.1",
+      "Configure BGP authentication on the router with IP address 10.40.1.2",
+      "Configure BGP authentication on the router with IP address 10.40.1.1",
+      "Configure NTP authentication on the router with IP address 10.40.1.1"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. An IPv6 ACL named \"FILTER\" is applied on an interface. Traffic that should be permitted is being denied. The ACL has sequence 30 with a deny statement that is incorrectly blocking the required traffic. Which action corrects the ACL?",
+    "choices": [
+      "Delete and recreate the entire IPv6 ACL",
+      "Add a new permit statement at the end of the ACL",
+      "Change the deny in sequence 30 to permit using sequence number editing",
+      "Apply the ACL in the opposite direction"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. A router is configured with \"service timestamps log datetime\" but the syslog messages still show UTC time instead of local time. NTP is synchronized. Which change corrects the timestamp timezone display?",
+    "choices": [
+      "Configure ntp update-calendar",
+      "Configure clock timezone to set the correct offset",
+      "Configure service timestamps log uptime",
+      "Add the localtime keyword: service timestamps log datetime localtime"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. Mutual redistribution is configured between OSPF and EIGRP. Routes redistributed from OSPF into EIGRP are being redistributed back into OSPF, causing routing loops and suboptimal paths. Which solution prevents the redistribution loop?",
+    "choices": [
+      "Use route tags: tag OSPF-sourced routes when redistributing into EIGRP, then deny those tags when redistributing from EIGRP back into OSPF",
+      "Configure route filtering with a prefix-list to deny all routes on the EIGRP-to-OSPF redistribution",
+      "Remove the redistribution from EIGRP into OSPF",
+      "Use administrative distance to prefer OSPF routes over redistributed EIGRP routes"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. Two OSPF routers are neighbors but are stuck in the EXSTART state. The show ip ospf interface output shows different IP MTU values on the two connecting interfaces. Which action resolves the adjacency issue?",
+    "choices": [
+      "Match the OSPF hello and dead intervals on both routers",
+      "Configure the same OSPF area on both interfaces",
+      "Add ip ospf mtu-ignore on one or both interfaces",
+      "Configure OSPF network type point-to-point on both interfaces"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. A router uses TACACS+ for authentication. When the TACACS+ server is unreachable, engineers cannot log in even though local accounts are configured. Which AAA command provides a permanent fallback to local authentication when TACACS+ is unavailable?",
+    "choices": [
+      "aaa authentication login default group tacacs+",
+      "aaa authentication login default local group tacacs+",
+      "aaa authentication login default group tacacs+ local",
+      "aaa authentication login default group tacacs+ none"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "An engineer is troubleshooting via SSH while debug commands are running. The debug output keeps interrupting typed commands, making the CLI unusable. The engineer needs to see the debug messages but also needs to type commands without interruption. Which command resolves this?",
+    "choices": [
+      "terminal monitor",
+      "no debug all",
+      "logging synchronous",
+      "terminal no monitor"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. A network engineer cannot remote access R3 using Telnet from switch S1. The ping to 10.0.0.1 succeeds (100%) but Telnet connects and immediately drops with \"[Connection to 10.0.0.1 closed by foreign host]\". R3 VTY config: password cisco, login, no exec, transport input all. Which action resolves the issue?",
+    "choices": [
+      "Allow the inbound connection via the exec command on R3.",
+      "Allow to use the ssh -l admin 10.0.0.1 command on the switch.",
+      "Add the transport input telnet command on R3.",
+      "Add the login admin command on the switch R3."
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which characteristic is representative of a hub-and-spoke topology between PE routers in a Layer 3 MPLS VPN network?",
+    "choices": [
+      "Each PE router uses a different RD to identify all branches.",
+      "The PE routers use different RDs for each VRF to import and export M-BGP prefixes.",
+      "The PE routers use different RTs to import and export M-BGP prefixes.",
+      "The PE routers are configured with multiple VRFs for all branches."
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. An engineer is troubleshooting BGP on a device but discovers that the clock on the device does not correspond to the time stamp of the log entries. The log shows *Jun 28 14:41:57 but the device clock shows 15:42:00.506 CET. Which action ensures consistency between the two times?",
+    "choices": [
+      "Make sure that the clock on the device is synchronized with an NTP server.",
+      "Configure the service timestamps log uptime command in global configuration mode.",
+      "Configure the logging clock synchronize command in global configuration mode.",
+      "Configure the service timestamps log datetime localtime command in global configuration mode."
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. The Customer Edge router (AS 64555) wants to use ISP-1 (AS 100, 192.168.1.1) as the preferred ISP for all external routes and ISP-2 (AS 200, 192.168.2.2) as a backup. After applying route-map SETAS with \"set as-path prepend 111\" inbound on neighbor 192.168.2.2, all backup routes have disappeared from the BGP table. Which set of configurations resolves the issue?",
+    "choices": [
+      "route-map SETAS<br>&nbsp;set as-path prepend 111<br>!<br>router bgp 64555<br>&nbsp;neighbor 192.168.1.1 remote-as 100<br>&nbsp;neighbor 192.168.2.2 remote-as 200<br>&nbsp;neighbor 192.168.2.2 route-map SETAS out",
+      "route-map SETAS<br>&nbsp;set as-path prepend 111<br>!<br>router bgp 64555<br>&nbsp;neighbor 192.168.2.2 remote-as 100<br>&nbsp;neighbor 192.168.1.1 remote-as 200<br>&nbsp;neighbor 192.168.1.1 route-map SETAS in",
+      "route-map SETAS<br>&nbsp;set as-path prepend 200<br>!<br>router bgp 64555<br>&nbsp;neighbor 192.168.1.1 remote-as 100<br>&nbsp;neighbor 192.168.2.2 remote-as 200<br>&nbsp;neighbor 192.168.2.2 route-map SETAS out",
+      "route-map SETAS<br>&nbsp;set as-path prepend 200<br>!<br>router bgp 64555<br>&nbsp;neighbor 192.168.1.1 remote-as 100<br>&nbsp;neighbor 192.168.2.2 remote-as 200<br>&nbsp;neighbor 192.168.2.2 route-map SETAS in"
+    ],
+    "answers": [
+      3
+    ],
+    "image": "/img/q/ccnp-e198.svg",
+    "w": 420,
+    "h": 310
+  },
+  {
+    "question": "Refer to the exhibit. R4 config: service timestamps debug uptime / service timestamps log datetime msec / clock timezone EET 2 0. An engineer is troubleshooting an issue using the debug ip packet command and notices that no time stamps are shown on R4 to establish the event time. Which configuration resolves this issue by showing time stamps regardless of the time zone in R4 logs?<pre>R4\nservice timestamps debug uptime\nservice timestamps log datetime msec\n!\nclock timezone EET 2 0\nend\n\nR4#show clock\n*02:26:57.608 EET Sun Nov 15 2020\n\nR4#debug ip packet\nIP packet debugging is on\n2d21h:IP: s=10.2.2.1 (Ethernet0/1), d=224.0.0.5, len 80, input feature\n2d21h:IP: s=10.2.2.1 (Ethernet0/1), rcvd 0</pre>",
+    "choices": [
+      "service timestamps debug datetime msec show-timezone",
+      "service timestamps log datetime localtime msec",
+      "service timestamps log datetime msec show-timezone",
+      "service timestamps debug datetime localtime msec"
+    ],
+    "answers": [
+      3
+    ],
+    "image": "/img/q/ccnp-e199.svg",
+    "w": 380,
+    "h": 72
+  },
+  {
+    "question": "Refer to the exhibit. RR config: router bgp 100 / neighbor IBGP peer-group / neighbor IBGP route-reflector-client / neighbor 10.1.1.1 remote-as 100 / neighbor 10.1.2.2 remote-as 100 / neighbor 10.1.3.3 remote-as 100. The network administrator configured the network to establish connectivity between all devices and notices that the ASBRs (ASBR1, ASBR2, ASBR3) do not have routes for each other. Which set of configurations resolves this issue?",
+    "choices": [
+      "router bgp 100<br>&nbsp;neighbor 10.1.1.1 next-hop-self<br>&nbsp;neighbor 10.1.2.2 next-hop-self<br>&nbsp;neighbor 10.1.3.3 next-hop-self",
+      "router bgp 100<br>&nbsp;neighbor IBGP next-hop-self.",
+      "router bgp 100<br>&nbsp;neighbor 10.1.1.1 peer-group IBGP<br>&nbsp;neighbor 10.1.2.2 peer-group IBGP<br>&nbsp;neighbor 10.1.3.3 peer-group IBGP.",
+      "router bgp 100<br>&nbsp;neighbor IBGP update-source Loopback0"
+    ],
+    "answers": [
+      2
+    ],
+    "image": "/img/q/ccnp-e200.svg",
+    "w": 380,
+    "h": 235
+  },
+  {
+    "question": "Refer to the exhibit. The engineer is reviewing the logs on the DENVER router (10.40.1.2) and notices that this error message repeats constantly: \"% TCP-6-BADAUTH: No MD5 digest from 10.40.1.1 (27174) to 10.40.1.2(179) tableid-0\". Which action resolves the issue?",
+    "choices": [
+      "Configure OSPF link authentication on the router with IP address 10.40.1.1.",
+      "Configure BGP authentication on the router with IP address 10.40.1.2.",
+      "Configure BGP authentication on the router with IP address 10.40.1.1.",
+      "Configure NTP authentication on the router with IP address 10.40.1.1."
+    ],
+    "answers": [
+      2
+    ],
+    "image": "/img/q/ccnp-e201.svg",
+    "w": 380,
+    "h": 218
+  },
+  {
+    "question": "Refer to the exhibit. An engineer configures two ASBRs, 10.4.17.6 and 10.4.15.5, in an OSPF network to redistribute routes from EIGRP. However, both ASBRs show the EIGRP routes as equal costs even though the next-hop router 10.4.17.6 is closer to R1. How should the network traffic to the EIGRP prefixes be sent via 10.4.17.6?<pre>R1#show ip route ospf\n     10.0.0.0/8 is variably subnetted\n\nO E2   10.4.9.0  [110/200] via 10.4.17.6, 00:06:43, FastEthernet0/0\n                 [110/200] via 10.4.15.5, 00:06:43, FastEthernet0/1\n\nO IA   10.4.27.0 [110/2]   via 10.4.15.5, 00:06:44, FastEthernet0/1\n\nO E2   10.4.49.0 [110/200] via 10.4.17.6, 00:06:43, FastEthernet0/0\n\nASBRs redistributing EIGRP into OSPF:\n  ASBR 10.4.17.6 — closer to R1 (lower internal cost)\n  ASBR 10.4.15.5 — farther from R1 (higher internal cost)\nBoth show metric 200 (E2 fixed metric ignores internal cost)</pre>",
+    "choices": [
+      "The ASBR 10.4.17.6 should assign a tag to match and assign a lower metric on R1.",
+      "The redistributed prefixes should be advertised as Type 1.",
+      "The administrative distance should be raised to 120 from the ASBR 10.4.15.5.",
+      "The administrative distance should be raised to 120 from the ASBR 10.4.17.6."
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. R1 has reachability to the prefixes of R2 and R3 via OSPF. However, R1 cannot establish BGP peering with R2 and R3. R1 config: router bgp 65100 / neighbor 172.16.1.2 remote-as 65100 / neighbor 172.16.1.3 remote-as 65100 / neighbor 172.16.1.2 route-reflector-client / neighbor 172.16.1.3 route-reflector-client. BGP summary shows both neighbors as \"never Idle\". Which configuration resolves the issue?<pre>R1#show run | sec bgp\nrouter bgp 65100\n bgp log-neighbor-changes\n neighbor 172.16.1.2 remote-as 65100\n neighbor 172.16.1.3 remote-as 65100\n neighbor 172.16.1.2 route-reflector-client\n neighbor 172.16.1.3 route-reflector-client\n\nR1#show ip bgp summary\nBGP router identifier 172.16.1.1, local AS 65100\nNeighbor    MsgRcvd MsgSent  Up/Down  State/PfxRcd\n172.16.1.2        0       0  never    Idle\n172.16.1.3        0       0  never    Idle</pre>",
+    "choices": [
+      "router bgp 65100<br>&nbsp;neighbor 172.16.1.2 next-hop-self<br>&nbsp;neighbor 172.16.1.3 next-hop-self",
+      "router bgp 65100<br>&nbsp;neighbor 172.16.1.2 activate<br>&nbsp;neighbor 172.16.1.3 activate",
+      "router bgp 65100<br>&nbsp;neighbor 172.16.1.2 soft-reconfiguration inbound<br>&nbsp;neighbor 172.16.1.3 soft-reconfiguration inbound",
+      "router bgp 65100<br>&nbsp;neighbor 172.16.1.2 update-source Loopback0<br>&nbsp;neighbor 172.16.1.3 update-source Loopback0"
+    ],
+    "answers": [
+      3
+    ],
+    "image": "/img/q/ccnp-e205.svg",
+    "w": 380,
+    "h": 200
+  },
+  {
+    "question": "Refer to the exhibit. BGP and EIGRP are mutually redistributed on R3, and EIGRP and OSPF are mutually redistributed on R1. Users report packet loss and interruption of service to applications hosted on the 10.1.1.0/24 prefix. An engineer tested the link from R3 to R4 with no packet loss present but has noticed frequent routing changes on R3 when running the debug ip route command. Which action stabilizes the service?",
+    "choices": [
+      "Tag the 10.1.1.0/24 prefix and deny the prefix from being redistributed into OSPF on R1.",
+      "Repeat the test from R4 using ICMP ping on the local 10.1.1.0/24 prefix, and fix any Layer 2 errors on the host or switch side of the subnet.",
+      "Place an OSPF distribute-list outbound on R3 to block the 10.1.1.0/24 prefix from being advertised back to R3.",
+      "Reduce frequent OSPF SPF calculations on R3 that cause a high CPU and packet loss on traffic traversing R3."
+    ],
+    "answers": [
+      0
+    ],
+    "image": "/img/q/ccnp-e202.svg",
+    "w": 380,
+    "h": 295
+  },
+  {
+    "question": "Refer to the exhibit. Which configuration advertises more specific routes to R1 without sending a BGP summary route?<pre>R1#sh ip route\n\nC    192.168.10.0/24 is directly connected, Serial1/0\n     172.16.0.0/16 is variably subnetted, 5 subnets, 2 masks\nC      172.16.160.0/19 is directly connected, Loopback1\nC      172.16.128.0/19 is directly connected, Loopback0\nC      172.16.224.0/19 is directly connected, Loopback3\nC      172.16.192.0/19 is directly connected, Loopback2\nB      172.16.0.0/16 is a summary, 00:01:27, Null0</pre>",
+    "choices": [
+      "R1#configure terminal<br>R1(config)#router BGP 100<br>R1(config-router)#auto-summary",
+      "R1#configure terminal<br>R1(config)#router BGP 100<br>R1(config-router)#no auto-summary",
+      "R2#configure terminal<br>R2(config)#router BGP 100<br>R2(config-router)#auto-summary",
+      "R2#configure terminal<br>R2(config)#router BGP 100<br>R2(config-router)#no auto-summary"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. R1 should receive 10.16.2.0/24 from R2. Which action resolves the issue?<pre>Router R1:\nip prefix-list filter-area-13 seq 5 deny 10.16.3.0/24\nip prefix-list filter-area-13 seq 10 permit 0.0.0.0/0 le 32\n!\nrouter ospf 1\n area 13 filter-list prefix filter-area-13 in\n\nRouter R2:\nip prefix-list filter-area-0 seq 5 permit 10.16.1.0/23 le 24\nip prefix-list filter-area-0 seq 10 deny 0.0.0.0/0 le 32\n!\nrouter ospf 2\n area 0 filter-list prefix filter-area-0 out</pre>",
+    "choices": [
+      "Add prefix-list seq 1 on R1 to permit 10.16.0.0/22.",
+      "Add prefix-list seq 1 on R1 to permit 10.16.2.0/24.",
+      "Modify prefix-list seq 5 on R2 to permit 10.16.0.0/22.",
+      "Modify prefix-list seq 5 on R2 to permit 10.16.0.0/23."
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. An engineer must troubleshoot reachability from R3 to 172.16.6.1. Which configuration resolves the issue on R2?<pre>R2# router ospf 10\n  summary-address 172.16.6.1 255.255.255.255 not-advertise\n  redistribute connected\n  network 10.20.124.0 0.0.0.3 area 0\n\nR1# router ospf 10\n  network 10.10.10.0 0.0.0.255 area 1\n  network 10.20.124.0 0.0.0.3 area 0\n\nR3# router ospf 10\n  network 10.10.10.0 0.0.0.255 area 1\n\nR3 debug ip ospf rib:\n*OSPF-10 GRIB: Route delete succeeded 172.16.6.1/32 via 10.10.10.1\n*OSPF-10 tRIB: No more paths for 172.16.6.1/32 type Ext2 - delete route from local RIB\n*OSPF-10 tRIB: Sync'ed 172.16.6.1/32 type Ext2 - change (Delete,PathChange): added 0 paths, deleted 1 paths</pre>",
+    "choices": [
+      "router ospf 10<br>&nbsp;summary-address 172.16.4.0 255.255.252.0 not-advertise",
+      "router ospf 10<br>&nbsp;network 172.16.0.0 0.0.0.0 area 0",
+      "router ospf 10<br>&nbsp;no summary-address 172.16.6.1 255.255.255.255",
+      "router ospf 10<br>&nbsp;network 172.16.7.10 0.0.0.0 area 1"
+    ],
+    "answers": [
+      2
+    ],
+    "image": "/img/q/ccnp-e213.svg",
+    "w": 540,
+    "h": 190
+  },
+  {
+    "question": "Refer to the exhibit. The monitoring applications manager observes that the BSR router is not sending SNMP traps for interface status changes to the NMS server with the IP address 10.210.210.10. Which configuration command resolves the issue?<pre>hostname BSR\ninterface Loopback0\n ip address 10.22.22.2 255.255.255.0\ninterface Ethernet0/0\n ip address 10.20.124.2 255.255.255.252\nrouter eigrp 100\n network 10.22.22.0 0.0.0.255\n network 10.20.124.0 0.0.0.3\n eigrp router-id 10.22.22.2\nsnmp-server trap-source Ethernet0/0\nsnmp-server location New York\nsnmp-server contact noc@cisco.com\nsnmp-server view NMS_VIEW iso included\nsnmp-server view NMS_VIEW 1.3.6.1.2.1.4.21 excluded\nsnmp-server view NMS_VIEW 1.3.6.1.6.3 included\nsnmp-server group ADRT v2c read NMS_VIEW access NMS_SERVER\nsnmp-server user NEWYORKDC ADRT v3 auth sha Cisco123 priv aes 256 Cisco123</pre>",
+    "choices": [
+      "snmp-server group ADRT v3 priv read NMS_VIEW access NMS_SERVER<br>snmp-server host 10.20.124.1 version 3 priv NETWORKDC<br>snmp-server enable traps snmp linkdown linkup",
+      "snmp-server trap-source Loopback0<br>snmp-server enable traps",
+      "snmp-server trap-source Ethernet0/0<br>snmp-server enable traps snmp linkdown linkup",
+      "snmp-server group ADRT v3 priv read NMS_VIEW access NMS_SERVER<br>snmp-server host 10.210.210.10 version 3 priv NEWYORKDC<br>snmp-server enable traps snmp linkdown linkup"
+    ],
+    "answers": [
+      3
+    ],
+    "image": "/img/q/ccnp-e211.svg",
+    "w": 520,
+    "h": 200
+  },
+  {
+    "question": "Refer to the exhibit. DMVPN network with Hub router, Branch A (R1), and Branch B (R2). Hub Tunnel10 config: ip address 192.168.0.1/24 / ip nhrp network-id 10 / tunnel source 172.16.0.2 / tunnel mode gre multipoint. OSPFv2 Area 0 runs over the DMVPN. Which configuration must be on the hub site router to enable spoke-to-spoke communication?<pre>hostname Hub\ninterface Tunnel10\n ip address 192.168.0.1 255.255.255.0\n no ip redirects\n ip mtu 1440\n ip nhrp authentication ABC\n ip nhrp network-id 10\n ip tcp adjust-mss 1300\n tunnel source 172.16.0.2\n tunnel mode gre multipoint</pre>",
+    "choices": [
+      "interface Tunnel10<br>&nbsp;tunnel destination 172.16.0.6",
+      "interface Tunnel10<br>&nbsp;ip nhrp redirect",
+      "interface Tunnel10<br>&nbsp;ip nhrp shortcut",
+      "interface Tunnel10<br>&nbsp;ip nhrp nhs 192.168.0.1"
+    ],
+    "answers": [
+      1
+    ],
+    "image": "/img/q/ccnp-e210.svg",
+    "w": 520,
+    "h": 270
+  },
+  {
+    "question": "Which role does the LDP play in establishing label-switched paths in an MPLS network?",
+    "choices": [
+      "LDP exchanges label mappings to bind labels to forwarding equivalence classes",
+      "LDP is responsible for determining the shortest path between routers.",
+      "LDP uses hop-by-hop labels for end-to-end MPLS VPN communication.",
+      "LDP negotiates QoS experimental bits for packet forwarding."
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "An engineer configured a router with this configuration: ip access-list DENY_TELNET / 10 deny tcp any any eq 23 log-input. The router console starts receiving log message \"%SEC-6-IPACCESSLOGP: list DENY_TELNET denied tcp 192.168.1.10(1022) -&gt; 192.168.2.20(23), 1 packet\". Which action stops messages on the console while still denying Telnet?",
+    "choices": [
+      "Configure a 20 permit ip any log-input command.",
+      "Configure a 20 permit ip any any command.",
+      "Remove log-input keyword from the access list.",
+      "Replace log-input keyword with the log keyword in the access list."
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "How does an MPLS Layer 3 VPN differentiate the IP address space used between each VPN?",
+    "choices": [
+      "by MP-BGP",
+      "by address family",
+      "by RT",
+      "by RD"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. Routers R1, R2, R3, and R4 use EIGRP. However, traffic always prefers R1 to R5 backup links in nonfailure scenarios. R1 routing table shows: D 10.20.10.0/30 [90/3072] via R2, D 10.30.10.0/30 [90/3328] via R2, S 10.40.10.0/30 [1/0] via 10.10.20.2 (R5). Which configuration resolves the issue?<pre>R1#show ip route\nD  10.20.10.0/30 [90/3072]  via 10.10.10.2, GigabitEthernet0/0/0   ← EIGRP\nD  10.30.10.0/30 [90/3328]  via 10.10.10.2, GigabitEthernet0/0/0   ← EIGRP\nS  10.40.10.0/30 [1/0]      via 10.10.20.2                          ← static AD=1 (beats EIGRP!)\n\nFix: replace with floating static (AD 115 > EIGRP 90):\n  no ip route 10.40.10.0 255.255.255.252 10.10.20.2\n  ip route 10.40.10.0 255.255.255.252 10.10.20.2 115</pre>",
+    "choices": [
+      "R1(config)#no ip route 10.40.10.0 255.255.255.252 10.10.20.2<br>R1(config)#ip route 10.40.10.0 255.255.255.252 10.10.20.2 115",
+      "R1(config-if)#bandwidth 10000000",
+      "R1(config-if)#bandwidth 10000",
+      "R1(config)#no ip route 10.40.10.0 255.255.255.252 10.10.20.2<br>R1(config)#ip route 0.0.0.0 0.0.0.0 10.10.10.2"
+    ],
+    "answers": [
+      0
+    ],
+    "image": "/img/q/ccnp-e206.svg",
+    "w": 500,
+    "h": 155
+  }
+]

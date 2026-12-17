@@ -1,0 +1,2024 @@
+[
+  {
+    "question": "In YANG, what's the main distinction between a 'list' and a 'leaf-list'?",
+    "choices": [
+      "A 'list' can only hold strings; a 'leaf-list' can hold any type",
+      "A 'list' holds multiple instances of complex data with child nodes; a 'leaf-list' holds instances of a single simple value",
+      "A 'leaf-list' requires a key statement; a 'list' never does",
+      "A 'leaf-list' can contain nested containers or other lists as children, while a 'list' is restricted to holding a single scalar leaf value without any child structure"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What's the main purpose of a YANG data model in network automation?",
+    "choices": [
+      "To compress configuration files for storage",
+      "To replace the CLI entirely, since YANG-capable platforms must disable CLI access",
+      "To act as a routing protocol",
+      "To provide a standardized, structured definition of config and operational data for programmatic access"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which statement about YANG 'container' is correct?",
+    "choices": [
+      "A container groups related nodes together but does not itself hold a value; it's an organizational structure",
+      "A container is equivalent to a leaf with multiple values, functioning as a single scalar field with a list built into it",
+      "A container is always mandatory and cannot be nested",
+      "A container can only contain leaf-list elements"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What are the two main types of YANG modules used with NETCONF/RESTCONF for network devices?",
+    "choices": [
+      "Only vendor-native models exist",
+      "Only OpenConfig models are valid for Cisco devices, since native YANG models were deprecated entirely by Cisco",
+      "Native (vendor-specific) models and Open/Standard models (such as those from IETF or OpenConfig)",
+      "XML models and JSON models"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What's a key benefit of YANG models compared to screen-scraping CLI output for automation?",
+    "choices": [
+      "YANG eliminates the need for any authentication",
+      "YANG only works with SNMP",
+      "YANG provides a structured, machine-readable schema with defined data types, reducing parsing errors",
+      "YANG requires significantly more bandwidth than CLI scraping in all cases, since every encoded message must carry its full schema definition inline with each request"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "In a YANG list definition, what is the purpose of the 'key' statement?",
+    "choices": [
+      "It defines the default value for the entire list, applied automatically whenever a new instance is created without explicit values",
+      "It is only used for leaf-lists, not lists",
+      "It defines which leaf(s) uniquely identify each entry/instance within the list",
+      "It encrypts the list data"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which protocol(s) commonly use YANG models to exchange configuration and operational data?",
+    "choices": [
+      "NETCONF and RESTCONF",
+      "Only BGP",
+      "Only SNMP",
+      "Only Telnet, since YANG was originally designed for that legacy CLI transport protocol"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What does the YANG 'rpc' statement define?",
+    "choices": [
+      "A routing protocol configuration, defining how routes are advertised and received between two YANG-modeled network devices",
+      "A remote procedure call operation with defined input and output parameters, such as a reboot or clear-counters action",
+      "A container used only for statistics",
+      "A read-only leaf value"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which statement about YANG modeling and vendor interoperability is accurate?",
+    "choices": [
+      "Native YANG models guarantee full interoperability across vendors",
+      "OpenConfig/IETF models aim for a common vendor-neutral schema; native models are vendor-specific and can vary significantly",
+      "YANG models are identical regardless of native or open, since all vendors converge on one schema",
+      "Only IETF models can be used with NETCONF"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "A leaf-list 'dns-server' has values '8.8.8.8' and '1.1.1.1'. To model each entry with both an IP and a description, what's more appropriate?",
+    "choices": [
+      "Use a container with no children",
+      "Use a 'list' with a key (e.g. the IP) and child leafs for IP and description",
+      "Keep using leaf-list, since it already supports multiple attributes per entry, including nested key-value pairs and free-text descriptions",
+      "Use a single leaf with a comma-separated string"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What type of API does Cisco Catalyst Center primarily expose for northbound programmatic access?",
+    "choices": [
+      "A proprietary binary protocol that only Cisco's own internal tools are able to parse and decode",
+      "RESTful APIs using HTTPS with JSON payloads",
+      "Only CLI-based scripting",
+      "SOAP-based APIs"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which category of Catalyst Center APIs would you use to retrieve inventory information about devices managed by the platform?",
+    "choices": [
+      "Intent APIs / Discovery and Inventory APIs",
+      "SNMP trap APIs",
+      "Only northbound SSH APIs",
+      "Only SD-WAN Manager APIs, since Catalyst Center has no inventory API category of its own"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What authentication mechanism is typically used first when interacting with Cisco Catalyst Center's REST API?",
+    "choices": [
+      "Obtaining an authentication token via a POST request with credentials, then using that token in subsequent API calls",
+      "Kerberos",
+      "No authentication is required for any API call",
+      "Only client-side certificates, with no username/password support offered under any configuration or licensing tier available"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "How do SD-WAN Manager (vManage) APIs differ in purpose from Catalyst Center APIs?",
+    "choices": [
+      "vManage APIs manage the SD-WAN fabric (templates, policies, onboarding); Catalyst Center APIs manage the campus/branch network (intent-based provisioning, assurance)",
+      "They are functionally identical and interchangeable",
+      "Catalyst Center has no provisioning APIs at all, offering only read-only reporting and dashboards for historical compliance audits across the enterprise",
+      "SD-WAN Manager APIs are SOAP-only"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which Catalyst Center API capability lets you trigger provisioning of a network intent, like applying a template?",
+    "choices": [
+      "Only export APIs for reporting, with no ability to change device configuration",
+      "Assurance-only read APIs",
+      "Only APIs for user management",
+      "Intent APIs, supporting both GET and POST/PUT for configuration and provisioning"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What's an advantage of Catalyst Center APIs over configuring devices individually via CLI?",
+    "choices": [
+      "APIs require more manual steps per device than CLI",
+      "Centralized, intent-based, repeatable automation across many devices at once",
+      "APIs require re-establishing a TLS session for each call, slower than an existing CLI session",
+      "APIs can't scale beyond a single device"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "When calling Catalyst Center's Intent API to get the list of network devices, what is the typical HTTP method used?",
+    "choices": [
+      "PATCH only",
+      "GET",
+      "DELETE",
+      "OPTIONS only"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What format does Catalyst Center typically use for API request and response bodies?",
+    "choices": [
+      "YAML",
+      "JSON",
+      "Plain text only",
+      "CSV"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "According to RFC 8040, what is the well-known base URI path used to discover the RESTCONF API entry point on a device?",
+    "choices": [
+      "/restconf",
+      "/netconf/rest",
+      "/api/v1/restconf",
+      "/.well-known/host-meta"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which HTTP status code does RESTCONF typically return when a new resource is successfully created via a POST request?",
+    "choices": [
+      "404 Not Found",
+      "200 OK",
+      "204 No Content",
+      "201 Created"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which HTTP method does RESTCONF use to completely replace an existing configuration resource?",
+    "choices": [
+      "GET",
+      "PUT",
+      "HEAD",
+      "OPTIONS"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "RESTCONF and NETCONF both use YANG models. What's a key architectural difference?",
+    "choices": [
+      "RESTCONF can't use YANG models, only NETCONF can",
+      "They're exactly the same protocol with different names",
+      "NETCONF is limited to editing the candidate datastore and can never commit changes to the running configuration directly, while RESTCONF has no commit workflow at all",
+      "RESTCONF uses HTTP(S) with a stateless request/response model; NETCONF uses a session-based protocol over SSH with RPC-based XML"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which media types are commonly supported in the Accept/Content-Type headers of a RESTCONF request?",
+    "choices": [
+      "Only multipart/form-data",
+      "Only text/plain",
+      "Only application/octet-stream, since RESTCONF never encodes YANG data using either JSON or XML media types",
+      "application/yang-data+json and application/yang-data+xml"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What HTTP status code indicates a successful DELETE operation in RESTCONF, with no content returned?",
+    "choices": [
+      "200 OK",
+      "301 Moved Permanently",
+      "204 No Content",
+      "201 Created"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "In RESTCONF, which HTTP method is used to perform a partial modification (merge) of an existing configuration resource rather than replacing it entirely?",
+    "choices": [
+      "PUT",
+      "DELETE",
+      "HEAD",
+      "PATCH"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which datastore does RESTCONF operate against, unlike NETCONF's separate running/candidate/startup datastores?",
+    "choices": [
+      "RESTCONF only supports the startup datastore",
+      "RESTCONF operates directly against a single conceptual 'running' datastore, with no candidate commit model",
+      "RESTCONF requires a candidate datastore for every single operation, exactly the same commit-based workflow that NETCONF itself always relies on",
+      "RESTCONF has no concept of a datastore"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "If a RESTCONF client sends a malformed JSON body that doesn't validate against the YANG schema, what type of HTTP status code range would you expect in the response?",
+    "choices": [
+      "2xx (Success)",
+      "1xx (Informational)",
+      "4xx (Client Error), such as 400 Bad Request",
+      "3xx (Redirection), redirecting to a documentation page"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which correctly reflects the RESTCONF URI structure for accessing configuration data?",
+    "choices": [
+      "/restconf/data/{...} accesses data resources (config and state); /restconf/operations/{rpc-name} invokes RPC operations",
+      "Data and operations both use /restconf/yang-library/",
+      "/restconf/data/{...} is reserved exclusively for invoking RPC operations, while /restconf/operations/{rpc-name} is used to read and write configuration and operational state data",
+      "There's no distinction; everything uses /restconf/rpc/"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What's the key difference between a Python 'list' and a 'dictionary'?",
+    "choices": [
+      "A list is ordered and indexed by position; a dict stores key-value pairs indexed by key",
+      "A dictionary can only hold one value",
+      "They are the same structure, just different syntax",
+      "A list can only store strings, while a dict can store any type of value including nested lists and other dicts"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which of the following is a valid, well-formed JSON object?",
+    "choices": [
+      "{'name': 'router1', 'status': 'up'}",
+      "{name: router1, status: up}",
+      "{\"name\": \"router1\", \"status\": \"up\"}",
+      "(name=router1, status=up)"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What does a 5xx HTTP status code generally indicate, versus a 4xx code?",
+    "choices": [
+      "4xx and 5xx mean the same thing",
+      "5xx means the response format was wrong and must be requested again",
+      "5xx always means the request succeeded",
+      "5xx is a server-side error; 4xx is a client-side error"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "An API call to Catalyst Center returns 202 Accepted with a taskId. What does this mean?",
+    "choices": [
+      "The request was accepted for async processing; poll the taskId to check completion",
+      "202 means the request completed synchronously and the taskId is just for logging",
+      "The request failed and must be resent immediately",
+      "The taskId is only used for billing"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which EEM event detector triggers on CPU utilization crossing a threshold?",
+    "choices": [
+      "event cpu",
+      "event snmp",
+      "event none",
+      "event cli"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What's the key architectural difference between agent-based tools (Chef, Puppet) and agentless tools (Ansible)?",
+    "choices": [
+      "They are architecturally identical",
+      "Agent-based tools can't manage network devices",
+      "Agentless tools always require more installed software, since every managed node needs its own dedicated automation runtime running continuously",
+      "Agent-based tools need software installed on the managed node; agentless tools connect over standard protocols like SSH"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which HTTP method is most appropriate for retrieving a resource's current state without modifying anything, mapping to the 'Read' operation in CRUD?",
+    "choices": [
+      "DELETE",
+      "PUT",
+      "POST",
+      "GET"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "In Python, what keyword is used to define a reusable function?",
+    "choices": [
+      "function",
+      "lambda is the only way to define any function",
+      "func",
+      "def"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which data type is NOT natively supported by the JSON specification?",
+    "choices": [
+      "Strings",
+      "Numbers",
+      "Booleans",
+      "Comments"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What's the difference between HTTP 401 and 403?",
+    "choices": [
+      "401 means missing/invalid credentials; 403 means authenticated but not authorized",
+      "They mean exactly the same thing",
+      "403 means invalid credentials; 401 means authenticated but lacking permission",
+      "Both only apply to POST requests"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "In a paginated JSON API response, what's the typical purpose of metadata fields in the response envelope?",
+    "choices": [
+      "To encrypt the response body",
+      "To store the API's licensing key",
+      "To specify which programming language the client must use when parsing the response body, regardless of the client's own platform",
+      "To indicate whether more results exist, so the client knows whether to request additional pages"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What's a common 'action' type in an EEM applet once its event triggers?",
+    "choices": [
+      "EEM applets can only reboot the device",
+      "action X cli command or action X syslog, to run a command or log a message",
+      "EEM applets cannot perform any actions",
+      "Actions in EEM applets are limited strictly to sending SNMP traps, with no ability to run a CLI command or generate a log message"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Why are agentless tools like Ansible well-suited for managing network devices?",
+    "choices": [
+      "Most network devices can't run third-party agents; agentless tools connect via standard protocols instead",
+      "There's no practical difference for network devices",
+      "Agent-based tools are always faster and simpler on network devices",
+      "Network devices always fully support third-party agents"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What does it mean for PUT to be idempotent, compared to POST?",
+    "choices": [
+      "Repeating the same PUT produces the same final state; POST is generally not idempotent, since repeating it can create multiple resources",
+      "PUT is never idempotent; POST always is",
+      "Idempotency only refers to whether a response can be cached by an intermediary proxy, which is why GET and PUT are both considered idempotent while a POST response never is",
+      "Both PUT and POST are always non-idempotent"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which Python data type is immutable and commonly used as a dict key?",
+    "choices": [
+      "dict",
+      "list",
+      "tuple",
+      "set"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What does the following Python code print?\n\ndata = {\"name\": \"R1\", \"interfaces\": 3}\nprint(data.get(\"status\", \"unknown\"))",
+    "choices": [
+      "None",
+      "KeyError",
+      "status",
+      "unknown"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "In a Python script using the 'requests' library to call a REST API, which method sends an HTTP GET request?",
+    "choices": [
+      "requests.query()",
+      "requests.send()",
+      "requests.fetch()",
+      "requests.get()"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "How must a JSON boolean be written, versus Python's boolean literals?",
+    "choices": [
+      "JSON uses lowercase (true/false); Python uses capitalized (True/False) — json.loads() converts automatically",
+      "JSON has no boolean type at all; booleans must instead be represented as the plain strings '1' and '0' by convention",
+      "JSON booleans must be capitalized exactly like Python's",
+      "JSON booleans must be written in all uppercase"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What Python type does the JSON value 'null' map to when parsed with json.loads()?",
+    "choices": [
+      "0",
+      "False",
+      "\"\" (empty string)",
+      "None"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which JSON structure correctly represents an array of two interface objects?",
+    "choices": [
+      "{\"interfaces\": [{\"name\": \"Gi0/1\", \"status\": \"up\"}, {\"name\": \"Gi0/2\", \"status\": \"down\"}]}",
+      "{\"interfaces\": {\"Gi0/1\": \"up\", \"Gi0/2\": \"down\"}}",
+      "{\"interfaces\": [\"Gi0/1\", \"up\", \"Gi0/2\", \"down\"]}",
+      "{\"interfaces\": (\"Gi0/1\": \"up\", \"Gi0/2\": \"down\")}"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which of these automation tools is classified as agentless (no software needs to be installed on the managed device)?",
+    "choices": [
+      "Chef",
+      "SaltStack running in agent mode",
+      "Ansible",
+      "Puppet"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What's a key operational advantage of agentless automation for network devices?",
+    "choices": [
+      "It guarantees real-time push notifications from every device",
+      "It avoids installing and maintaining agent software — useful since many devices can't run third-party agents",
+      "It always completes large-scale changes faster than agent-based tools, since connections to each device can be opened and closed in parallel",
+      "It eliminates the need for any credentials"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "In an agent-based model like Puppet, what role does the agent play on the managed node?",
+    "choices": [
+      "It only runs during initial provisioning, then is uninstalled",
+      "It only passively collects logs, with no configuration capability, forwarding events to a central server without ever applying changes",
+      "It runs persistently, periodically pulling and applying configuration from a central server",
+      "It replaces the need for a central server entirely"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What's the primary purpose of Cisco EEM?",
+    "choices": [
+      "To replace SNMP entirely",
+      "To encrypt configuration files",
+      "To detect an event on a device and automatically trigger a defined action in response",
+      "To provide a GUI for network monitoring, replacing CLI scripting entirely"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which EEM event detector triggers an applet when a specific CLI command is entered by a user?",
+    "choices": [
+      "event cli",
+      "event syslog",
+      "event snmp",
+      "event timer"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "An EEM applet has 'event syslog pattern \"%LINK-3-UPDOWN\"' with an action to send email. What triggers it?",
+    "choices": [
+      "An SNMP trap from another device",
+      "A scheduled timer",
+      "The router generating a matching syslog message, such as an interface state change",
+      "A manual CLI command entered right before the applet is configured on the device by an administrator"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "In RESTful API design, which HTTP method is idempotent and used to completely replace an existing resource?",
+    "choices": [
+      "GET",
+      "PUT",
+      "POST",
+      "PATCH"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which HTTP method is typically used to apply a partial update to an existing resource, modifying only specific fields?",
+    "choices": [
+      "OPTIONS",
+      "PUT",
+      "DELETE",
+      "PATCH"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which statement about the HTTP GET method is correct?",
+    "choices": [
+      "GET should be safe and idempotent, retrieving a resource without side effects",
+      "GET is used to create new resources",
+      "GET requires a request body with the resource data",
+      "GET is the only method that can return 201 Created"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What does an HTTP 204 No Content response typically indicate?",
+    "choices": [
+      "The request succeeded, but there's no content to return (common after a successful DELETE)",
+      "The request failed due to a client error",
+      "The resource was permanently moved to a new URL that the client must follow for all future requests",
+      "The server is temporarily unavailable"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What does this print?\n\nfor i in range(3):\n    print(i)",
+    "choices": [
+      "3",
+      "1 2 3",
+      "0 1 2",
+      "0 1 2 3"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What's the purpose of a Python 'try/except' block?",
+    "choices": [
+      "It prevents any error from ever occurring in the enclosed code",
+      "The 'except' section runs every single time the code executes, regardless of whether any error actually occurred in the try section",
+      "It can only catch errors from a function call, not a bare expression",
+      "It lets a script attempt code in 'try' and gracefully handle an error in 'except', instead of crashing"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What does the Python 'import' statement (e.g., 'import requests') allow?",
+    "choices": [
+      "It only works if the library is explicitly listed in a requirements.txt file located in the exact same directory as the script",
+      "It changes the script's working directory to the imported module's location",
+      "It loads an external module into the script's namespace, making its functions/classes available",
+      "It re-downloads the module's source from PyPI every time the script runs"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Beyond syntax, what's the difference between a Python 'list' and a 'tuple'?",
+    "choices": [
+      "A tuple created with tuple() can have elements reassigned; one created with parentheses cannot",
+      "A list is mutable; a tuple is immutable, which also makes it hashable and usable as a dict key",
+      "Tuples can only store numeric values",
+      "Both support the same methods, like .append() and .remove()"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What does this print?\n\nmy_list = [1, 2, 3]\nmy_list.append(4)\nprint(my_list)",
+    "choices": [
+      "[1, 2, 3, 4]",
+      "An error, since lists can't have elements appended",
+      "[1, 2, 3], since append() has no effect",
+      "[4, 1, 2, 3]"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What's the purpose of Python f-strings (e.g., f\"Interface {name} is {status}\")?",
+    "choices": [
+      "Embedded values become permanently and irreversibly fixed at that point, unable to reflect any later change to the underlying variable",
+      "F-strings can only embed a single variable per string",
+      "They let variables and expressions be embedded directly in a string using curly braces, avoiding manual concatenation",
+      "F-strings require the script file to be saved as UTF-8"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What does 'for key, value in my_dict.items():' allow when iterating a dictionary?",
+    "choices": [
+      "It deletes every key-value pair as it iterates",
+      "'.items()' returns a list disconnected from the original dict",
+      "It gives access to both key and value together on each iteration, instead of only keys",
+      "It can only be used on a list, not a dict"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What does 'response.json()' do on a 'requests' library response object?",
+    "choices": [
+      "It primarily validates that the Content-Type header is explicitly set to application/json, silently returning None otherwise",
+      "It can only be called on a POST response, never a GET response",
+      "It parses the HTTP response body as JSON and converts it into a native Python data structure",
+      "It re-reads the data from the original TCP socket each time it's called"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What does this print?\n\ndef greet(name=\"world\"):\n    return f\"Hello, {name}!\"\n\nprint(greet())",
+    "choices": [
+      "Hello, world!",
+      "Hello, !",
+      "Hello, name!",
+      "An error, since the function requires an argument"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which data types are natively supported as JSON values?",
+    "choices": [
+      "Only string is a native type; numbers, booleans, and nested objects/arrays are technically invalid according to the specification",
+      "Only numbers and strings; booleans and null aren't valid JSON",
+      "JSON has a dedicated native 'date' type",
+      "String, number, boolean, null, object, and array — there's no separate 'date' type"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What's the purpose of Python's 'json.dumps()', as the counterpart to 'json.loads()'?",
+    "choices": [
+      "It sends a JSON payload directly over the network to a remote API endpoint, functioning as a transmission function",
+      "It performs exactly the same operation as json.loads()",
+      "It writes JSON output directly to a file on disk",
+      "It serializes a Python data structure into a JSON-formatted string — the inverse of json.loads()"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Why might a script need to handle 'KeyError' (or use dict.get()) with JSON parsed from an API response?",
+    "choices": [
+      "Not every response is guaranteed to contain every expected key, so accessing a missing key directly raises KeyError",
+      "KeyError only occurs due to a dropped network connection",
+      "KeyError can only occur with a JSON array, never a JSON object",
+      "A documented field is guaranteed by the JSON spec itself to always be present and non-null in every response returned"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What's the purpose of a 'JSON Schema', as a concept separate from JSON itself?",
+    "choices": [
+      "It permanently prevents any conforming document from ever being modified",
+      "It must be embedded as a reserved key inside the same JSON document it describes",
+      "It mainly defines how a document is compressed and stored on disk",
+      "It's a formal document describing the expected structure, types, and constraints a JSON document must conform to — similar in spirit to a YANG model"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What does the YANG 'mandatory' statement enforce on a leaf?",
+    "choices": [
+      "That a value must be present/configured for the containing configuration to be valid",
+      "A default value is permanently assigned and can never be overridden",
+      "It mainly affects whether a field shows by default versus hidden behind an 'advanced settings' toggle in a GUI",
+      "It can only be applied to an entire module, not a single leaf"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What's the purpose of a YANG 'grouping' statement?",
+    "choices": [
+      "It's automatically and immediately instantiated everywhere in the model, with no need for an explicit 'uses' statement anywhere",
+      "A grouping can only contain a single leaf node",
+      "Its nodes are copied in only at compile time; later edits don't propagate",
+      "It defines a reusable set of nodes referenced via 'uses' in multiple places, avoiding repeated redefinition"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What does an HTTP 400 Bad Request typically indicate?",
+    "choices": [
+      "The request succeeded completely, same as 200 OK",
+      "The server couldn't process the request because the client sent something malformed or invalid",
+      "400 is always caused by a server-side hardware failure",
+      "The server had an unexpected internal fault on an otherwise valid request"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What's the difference between HTTP 500 and 503, both server errors?",
+    "choices": [
+      "503 is always permanent; 500 is always temporary",
+      "500 indicates a client-side formatting problem identical in meaning to a 400 Bad Request, rather than any server-side condition",
+      "500 and 503 mean exactly the same thing",
+      "500 indicates an unexpected server error (often an unhandled exception); 503 means the server is temporarily unable to handle the request, sometimes with a Retry-After hint"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What does an HTTP 409 Conflict typically indicate?",
+    "choices": [
+      "The request succeeded completely with no issue, functioning identically in meaning to a 200 OK or 201 Created response",
+      "The request conflicts with the resource's current state, e.g. creating a resource with a name that already exists",
+      "The client lacks valid authentication credentials",
+      "The client's token has expired and must be refreshed"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What's the purpose of 'exponential backoff' when a script hits a retriable error (503/429)?",
+    "choices": [
+      "It controls how many diagnostic fields are added to each retry request's body",
+      "It increases delay only for the first few retries, then resumes the original interval",
+      "It progressively increases the delay between retries, reducing the risk that rapid retries worsen the server's load",
+      "It prevents a script from ever retrying more than once total"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What's the purpose of the HTTP 'Retry-After' header, sometimes sent with 429 or 503?",
+    "choices": [
+      "It prohibits the client from ever retrying that request again",
+      "It tells the client how long to wait before retrying, as seconds or a specific time",
+      "It can only appear alongside a 2xx success code",
+      "It specifies the maximum total number of retry attempts permitted before the server permanently bans that client's IP address"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What does the EEM 'event interface' detector trigger on, as distinct from 'event syslog'?",
+    "choices": [
+      "It can only be applied to physical interfaces, not logical ones",
+      "It requires that a matching syslog message must have already been generated first before this event detector can ever independently trigger on its own",
+      "It's functionally identical to 'event syslog'",
+      "It triggers directly on an interface-level counter or condition crossing a threshold, without needing a matching syslog message"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Why might an EEM applet automatically remediate a condition (e.g., re-enabling an err-disabled port) instead of requiring manual intervention?",
+    "choices": [
+      "EEM applets can't execute configuration-changing commands, only log or email",
+      "For a well-understood, safe remediation, an applet reduces operational burden and time-to-resolution versus waiting for a human",
+      "Automated remediation is universally poor practice with no legitimate use case",
+      "It eliminates any need for human oversight of the device going forward"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What does the 'maxrun' parameter on an EEM applet control?",
+    "choices": [
+      "It can only be configured as zero",
+      "It generally prevents the applet from ever executing",
+      "The maximum number of times the same applet is permitted to trigger within a single 24-hour period",
+      "A maximum execution time for the applet's actions, after which it's forcibly terminated"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What can the EEM 'event track' detector trigger on, reusing the same object-tracking mechanism as HSRP or PBR?",
+    "choices": [
+      "A tracked object used by 'event track' can no longer be referenced by HSRP or PBR at the same time",
+      "'event track' is a separate mechanism that can't reuse tracked objects from HSRP or PBR",
+      "A change in a tracked object's state, such as an IP SLA path becoming unreachable, reusing the same tracking infrastructure as HSRP/PBR",
+      "It can only be used with EIGRP-specific events"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What's the purpose of an Ansible 'playbook'?",
+    "choices": [
+      "Playbooks must be written in a compiled language like C++ or Java",
+      "A YAML file defining an ordered set of tasks to run against a set of hosts, describing the desired state",
+      "Tasks are compiled into a fixed, unchangeable sequence the very first time the playbook runs against any host, with later edits ignored",
+      "A playbook can only define a single task"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What does it mean for an HTTP method to be 'safe', as GET and HEAD are described?",
+    "choices": [
+      "A 'safe' method is one whose request must be authenticated before the server will process it, unlike an 'unsafe' method",
+      "It's not expected to change server state — it's for retrieval only, unlike POST or DELETE",
+      "Every method, including POST and DELETE, is considered 'safe'",
+      "A 'safe' method has its request/response automatically compressed"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What's the general convention mapping HTTP methods to CRUD operations?",
+    "choices": [
+      "PATCH for Create, POST for partial updates, PUT for Delete",
+      "GET maps to all four CRUD operations",
+      "Create→POST, Read→GET, Update→PUT/PATCH, Delete→DELETE",
+      "There's no common convention; each API uses an arbitrary mapping"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What does HTTP 405 'Method Not Allowed' indicate about a resource that exists but doesn't support the attempted method?",
+    "choices": [
+      "The Content-Type header didn't match an accepted format",
+      "The request succeeded, same as 200 OK",
+      "The resource exists and is reachable, but the specific method used isn't supported for it — more specific than a generic 404",
+      "The resource requires authentication before any method can be attempted"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What benefit does RESTCONF's reliance on standard HTTP status codes provide for client development?",
+    "choices": [
+      "Developers already know these codes from other REST APIs, easing the learning curve and enabling reuse of existing HTTP tooling",
+      "RESTCONF actually uses a completely custom, proprietary error-code numbering scheme entirely unrelated to standard HTTP status codes",
+      "Standard HTTP codes provide no practical benefit over a custom scheme",
+      "RESTCONF only uses the 2xx range for errors"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which Python code correctly prompts the user for input and stores it in variable x?",
+    "choices": [
+      "x = input(\"Enter your value: \")",
+      "x == input(\"Enter your value: \")",
+      "input x = \"Enter your value: \"",
+      "x = (\"Enter your value: \")"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which line of Python code correctly prints 'Hello World!' to the console?",
+    "choices": [
+      "print(\"Hello World!\")",
+      "print \"Hello World!\"",
+      "print(Hello World!)",
+      "echo(\"Hello World!\")"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which Python condition correctly checks whether integer variable X is even?",
+    "choices": [
+      "if X % 2 = 0:",
+      "if X / 2 == 0:",
+      "if X % 2 == 0:",
+      "if X %% 2 == 0:"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which Python code correctly assigns the string 'ABC' to variable String1 and then prints it?",
+    "choices": [
+      "String1 = 'ABC'\\nprint(String1)",
+      "String1 == 'ABC'\\nprint(String1)",
+      "print(String1)\\nString1 = 'ABC'",
+      "String1 = ABC\\nprint(String1)"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "In Cisco DNA/Catalyst Center's 'Know Your Network' request path, which of the following is NOT one of its subdomains?",
+    "choices": [
+      "Sites",
+      "Devices",
+      "Environment",
+      "Clients"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which HTTP method is used to submit a username and password when authenticating to the Cisco DNA/Catalyst Center or vManage REST API?",
+    "choices": [
+      "OPTIONS, to first discover which authentication schemes the server accepts",
+      "GET, with the credentials passed as URL query parameters",
+      "PUT, since authenticating is treated as replacing the prior session resource",
+      "POST"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which EEM event detector publishes an event when an administrator manually executes a policy using the 'event manager run' CLI command?",
+    "choices": [
+      "The counter event detector, which fires once an internal invocation counter increments",
+      "The CLI event detector, since it is the general-purpose detector for anything typed at the CLI",
+      "The syslog event detector, since manually invoking a policy is logged as a syslog message first",
+      "The none event detector"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which command lets you observe, in real time, the CLI actions an EEM applet is executing while it runs?",
+    "choices": [
+      "show event manager detector all",
+      "event manager run applet-name",
+      "show event manager policy active",
+      "debug event manager action cli"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "How does an administrator manually trigger an already-configured EEM applet from the CLI, outside of its normal event trigger?",
+    "choices": [
+      "event manager run applet-name",
+      "debug event manager action cli applet-name",
+      "show event manager policy registered applet-name",
+      "event manager apply applet-name"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which of the following is NOT one of Puppet's three high-level architectural components?",
+    "choices": [
+      "Puppet target",
+      "Puppet master",
+      "Puppet agent",
+      "Puppet database"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "In Chef, what does a 'cookbook' represent, in relation to a 'recipe'?",
+    "choices": [
+      "A cookbook is a single low-level instruction, while a recipe is the larger structure that groups many cookbooks together",
+      "A cookbook is the full scenario definition, bundling everything (recipes, templates, files, attributes) needed to support that scenario — a recipe is one of the smaller units inside it",
+      "A cookbook only exists on the Chef server and has no equivalent concept on the managed node itself",
+      "A cookbook is the packaged unit distributed and versioned through a Chef supermarket or server, while a recipe refers only to the human-readable documentation describing what that cookbook does, rather than to any executable resource definitions"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Puppet and Chef both build their configuration-management tooling on which programming language?",
+    "choices": [
+      "Java, matching the JVM-based tooling common in enterprise configuration management",
+      "Python, the same language Ansible is built on",
+      "Go, chosen specifically for its concurrency model when managing many nodes in parallel",
+      "Ruby"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What file format do Ansible playbooks use to describe plays and tasks?",
+    "choices": [
+      "JSON, matching the format most REST APIs Ansible modules call also use natively",
+      "YAML",
+      "A Ansible-specific binary format compiled ahead of time, unlike Puppet manifests or Chef recipes which are plain text",
+      "XML, since it needs strict schema validation for network device modules"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What command activates Guest Shell so a Python interpreter can run directly on a Cisco IOS XE platform?",
+    "choices": [
+      "iox enable",
+      "guestshell run",
+      "guestshell run python",
+      "guestshell enable"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What does 'native' or 'onboard' Python refer to, in the context of Cisco switching platforms?",
+    "choices": [
+      "A Python interpreter that only understands Cisco-proprietary syntax extensions, incompatible with standard Python code",
+      "Python scripts that must always run from an external management server, never on the device itself",
+      "Python installed natively on the switching platform itself (e.g., a Cisco Catalyst 9300), rather than run through a separate container or external host",
+      "A cloud-hosted Python runtime that Cisco DNA Center exposes on the administrator's behalf"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "When handling exceptions in Python with a try/except/else block, when does the code inside the 'else' clause execute?",
+    "choices": [
+      "Every single time, unconditionally, regardless of whether an exception occurred or not, exactly like code placed after the whole try/except block",
+      "Only when an exception was raised and successfully caught by the 'except' clause",
+      "Never — 'else' is not a valid keyword in Python's exception-handling syntax",
+      "Only when no exception was raised in the 'try' block"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which three protocols make up the model-driven programmability stack commonly referenced for network automation?",
+    "choices": [
+      "BGP, OSPF, and EIGRP",
+      "SNMP, Syslog, and NTP",
+      "Telnet, SSH, and HTTP",
+      "NETCONF, RESTCONF, and gRPC"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What does the first line of a well-formed XML document typically indicate?",
+    "choices": [
+      "The first child element of the document, since XML has no concept of a distinct declaration line at all",
+      "The root element's name, which must always appear as the literal first line before any other content",
+      "The XML declaration, specifying the XML version and the character encoding used (e.g., version 1.0, ISO-8859-1)",
+      "A comment block documenting the schema author, required by the XML 1.0 specification"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "In a JSON object, what is the distinct role of the comma character, as opposed to the colon character?",
+    "choices": [
+      "The comma is only used inside JSON arrays and never appears inside a JSON object at all",
+      "Comma and colon are fully interchangeable in JSON syntax, and a parser accepts either one in either position",
+      "The comma separates one key/value pair from the next; the colon separates a key from its own value within a pair",
+      "The comma separates each key from its own value within a single pair; the colon separates one complete key/value pair from the next"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Why is SNMP generally considered a poor fit as a 'data model' for modern network programmability, motivating the move toward YANG-based models instead?",
+    "choices": [
+      "SNMP does not distinguish between configuration data and operational (state) data, unlike YANG-based models which model them separately and explicitly",
+      "SNMP cannot run over UDP, requiring a costly protocol translation layer for every request",
+      "SNMP represents its managed objects strictly as flat, unstructured scalar values with no hierarchical organization at all, unlike the hierarchical, tree-structured data models that YANG defines",
+      "SNMP requires a dedicated hardware appliance per managed device, unlike YANG-based management"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which statement best describes Python's reputation among network engineers learning automation?",
+    "choices": [
+      "Python code must be compiled into a platform-specific binary before it can run.",
+      "Python requires manual memory management similar to C, making it hard for beginners.",
+      "Python enforces strict static typing that must be declared for every variable.",
+      "Python is widely considered one of the more approachable languages for newcomers to programming."
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "In Python, what are two valid uses of a set of three consecutive quotation marks (''' or \"\"\")? (Choose two.)",
+    "choices": [
+      "To represent a logical OR comparison",
+      "To mark the beginning of a multi-line string",
+      "To declare a new function definition",
+      "To mark the end of a multi-line string"
+    ],
+    "answers": [
+      1,
+      3
+    ]
+  },
+  {
+    "question": "Which of the following code snippets correctly represents a Python dictionary?",
+    "choices": [
+      "print(dnac_devices)",
+      "[users[root|Jason|Jamie|Luke]]",
+      "def dnac_login(host, username, password): return requests.get(url)",
+      "{ \"host\": \"sandboxdnac.cisco.com\", \"port\": 443, \"username\": \"devnetuser\", \"password\": \"Cisco123!\" }"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which two of the following represent the definition or invocation of a Python function? (Choose two.)",
+    "choices": [
+      "def dnac_login(host, username, password): return requests.get(url).json()",
+      "dnac = { \"host\": \"sandboxdnac.cisco.com\", \"port\": 443 }",
+      "print(dnac_devices)",
+      "[users[root|Jason|Jamie|Luke]]"
+    ],
+    "answers": [
+      0,
+      2
+    ]
+  },
+  {
+    "question": "Which of the following data samples is formatted as valid JSON?",
+    "choices": [
+      "&lt;users&gt;&lt;user&gt;&lt;name&gt;root&lt;/name&gt;&lt;/user&gt;&lt;/users&gt;",
+      "[users[root|Jason|Jamie|Luke]]",
+      "root Jason Jamie Luke",
+      "{ \"user\": \"root\", \"father\": \"Jason\", \"mother\": \"Jamie\", \"friend\": \"Luke\" }"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which two elements are core building blocks used to structure a YANG data model? (Choose two.)",
+    "choices": [
+      "Leaf",
+      "Class",
+      "Method",
+      "Container"
+    ],
+    "answers": [
+      0,
+      3
+    ]
+  },
+  {
+    "question": "When authenticating to obtain a token from the Cisco Catalyst Center (DNA Center) API, which HTTP request method is required?",
+    "choices": [
+      "GET",
+      "PUT",
+      "POST",
+      "PATCH"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What authentication method does the Cisco Catalyst Center Token API rely on to issue an authentication token?",
+    "choices": [
+      "An unauthenticated open API call",
+      "A pre-shared X-Auth-Token header sent before any login request",
+      "SSH public-key authentication",
+      "Basic authentication with a base64-encoded username and password"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which statement accurately compares CLI-based configuration to automation tools when managing a large number of network devices?",
+    "choices": [
+      "The CLI and automation tools apply configuration through completely incompatible protocols that can never coexist.",
+      "Configuring devices individually through the CLI scales efficiently as the device count grows.",
+      "Automation tools cannot interact with any device that is also managed through the CLI.",
+      "CLI-based configuration becomes slower and more error-prone as the number of devices increases, which is why automation tools are preferred at scale."
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which three of the following automation tools operate in an agentless fashion, without needing persistent software installed on the managed device? (Choose three.)",
+    "choices": [
+      "Chef",
+      "Salt SSH",
+      "Ansible",
+      "Puppet Bolt"
+    ],
+    "answers": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "Which two of the following are native components used to structure an Ansible automation project? (Choose two.)",
+    "choices": [
+      "Recipes",
+      "Playbooks",
+      "Manifests",
+      "Tasks"
+    ],
+    "answers": [
+      1,
+      3
+    ]
+  },
+  {
+    "question": "Which two configuration management tools are implemented primarily in Python? (Choose two.)",
+    "choices": [
+      "Ansible",
+      "Chef",
+      "SaltStack",
+      "Puppet"
+    ],
+    "answers": [
+      0,
+      2
+    ]
+  },
+  {
+    "question": "Chef recipes and cookbooks are primarily written using which programming language?",
+    "choices": [
+      "Tcl",
+      "Go",
+      "Ruby",
+      "Python"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which statement correctly describes the syntax used in an Ansible playbook file?",
+    "choices": [
+      "Playbooks use a proprietary binary format that cannot be edited as plain text.",
+      "Playbooks are written in YAML and conventionally begin with three dashes (---) at the top of the file.",
+      "Playbooks are written in JSON and require curly braces to enclose every task.",
+      "Playbooks must be compiled into XML before Ansible can parse them."
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which command correctly runs an Ansible playbook named ConfigureInterface.yaml?",
+    "choices": [
+      "ansible-run ConfigureInterface.yaml",
+      "play ansible-book ConfigureInterface.yaml",
+      "ansible ConfigureInterface.yaml",
+      "ansible-playbook ConfigureInterface.yaml"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which two of the following automation tools rely on a persistent agent installed on the managed device in their standard mode of operation? (Choose two.)",
+    "choices": [
+      "Ansible",
+      "SaltStack (Salt minion)",
+      "Chef",
+      "Salt SSH"
+    ],
+    "answers": [
+      1,
+      2
+    ]
+  },
+  {
+    "question": "In the context of RESTful APIs, what does the acronym CRUD represent?",
+    "choices": [
+      "Create, Receive, Upload, Delete",
+      "Create, Restore, Upload, Download",
+      "Create, Read, Update, Delete",
+      "Create, Retrieve, Update, Delete"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which HTTP status code indicates that a request failed because the client was not authenticated?",
+    "choices": [
+      "404",
+      "201",
+      "400",
+      "401"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Cisco IOS platforms that support Python allow scripts to run in which two general modes?",
+    "choices": [
+      "Sandbox mode and privileged mode",
+      "Interactive mode and non-interactive (scripted) mode",
+      "Kernel mode and user mode",
+      "Compiled mode and bytecode mode"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "In Python, what does the type() function return when called on a variable?",
+    "choices": [
+      "The number of bytes the variable occupies on disk",
+      "The data type (class) of the object referenced by the variable",
+      "The current memory address of the variable",
+      "A Boolean indicating whether the variable has been initialized"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "True or false: Python is a suitable language for scripting network troubleshooting tasks and for reacting to network events.",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which built-in Python data structure stores data as key/value pairs, allowing a value to be looked up by its key?",
+    "choices": [
+      "Tuple",
+      "List",
+      "String",
+      "Dictionary"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "True or false: The term 'native' or 'onboard' Python refers to a Python interpreter that runs directly on the switching platform itself, such as on a Catalyst 9000 switch.",
+    "choices": [
+      "False",
+      "True"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which of the following is generally NOT cited as an advantage of Python 3.x when compared with Python 2.x?",
+    "choices": [
+      "Simpler syntax that is easier to learn",
+      "Broader support on newer Cisco platforms",
+      "Compatibility with tools such as virtualenv",
+      "A larger base of legacy third-party libraries built up over time"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which command is used to enable Guest Shell so that the Python interpreter can be used on a Cisco IOS XE device?",
+    "choices": [
+      "guestshell run python",
+      "guestshell enable",
+      "iox enable",
+      "guestshell run"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "True or false: In Python's try/except construct, the else clause defines a block of code that runs only if no exception was raised in the try block.",
+    "choices": [
+      "False",
+      "True"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which three protocols form the core of the model-driven programmability stack used to interact with network device data models?",
+    "choices": [
+      "SNMP, Telnet, and SSH",
+      "NETCONF, RESTCONF, and gRPC",
+      "FTP, TFTP, and SCP",
+      "BGP, OSPF, and EIGRP"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Between XML and JSON, which data format is generally considered quicker and easier for humans to write by hand?",
+    "choices": [
+      "Both are equally easy to write",
+      "XML",
+      "Neither format is meant to be written by hand",
+      "JSON"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Within the model-driven programmability stack, which layer is responsible for defining the syntax, semantics, and constraints of the data being exchanged?",
+    "choices": [
+      "Transport layer",
+      "Data models",
+      "Protocol layer",
+      "Encoding layer"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "True or false: JSON is generally simpler and more compact than XML, which makes it a good fit for object-oriented systems.",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What does the very first line of a well-formed XML document typically represent?",
+    "choices": [
+      "The XML declaration",
+      "The root element",
+      "A comment block",
+      "A child element"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "True or false: Similar to XML, a JSON document uses closing end tags to mark the end of each element.",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "In JSON syntax, which character is used to separate one key/value pair from the next within an object?",
+    "choices": [
+      "Semicolon",
+      "Colon",
+      "Pipe",
+      "Comma"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "True or false: Omitting a required comma between key/value pairs in a JSON document will cause a parsing error.",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which set of protocols does YANG rely on to actually transport configuration and operational data to and from a device?",
+    "choices": [
+      "SNMP and Syslog",
+      "NETCONF, RESTCONF, and gRPC",
+      "BGP only",
+      "HTTP and FTP"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which YANG node type represents a sequence of simple leaf values of the same type, without any additional internal structure?",
+    "choices": [
+      "Leaf-list node",
+      "List node",
+      "Container node",
+      "Leaf node"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Why is SNMP generally not considered one of the modern data-model components of the network programmability stack, unlike YANG?",
+    "choices": [
+      "Because it does not distinguish between configuration data and operational (state) data",
+      "Because it cannot operate over an IP network",
+      "Because it requires a proprietary Cisco-only agent",
+      "Because it only supports read operations and no writes at all"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "YANG models that are vendor-neutral and maintained by bodies such as the IETF or the OpenConfig working group are best classified as which type of model?",
+    "choices": [
+      "Deviation models",
+      "Native (vendor-specific) models",
+      "Industry standard-based (common) models",
+      "Notification models"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which YANG node type defines a sequence of entries, each of which is uniquely identified by one or more key leaves?",
+    "choices": [
+      "List node",
+      "Leaf-list node",
+      "Container node",
+      "Leaf node"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "True or false: NETCONF can serve as the transport medium that carries YANG-modeled configuration and operational data between a network device and a management application.",
+    "choices": [
+      "False",
+      "True"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What type of API allows you to build bidirectional integrations that exchange contextual information between Cisco DNA Center (Catalyst Center) and external third-party systems?",
+    "choices": [
+      "REST-based integration adapter APIs",
+      "SNMP trap listeners",
+      "Syslog forwarding APIs",
+      "CLI screen-scraping scripts"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which Cisco DNA Center capability is responsible for managing software images and the associated image update repository across network devices?",
+    "choices": [
+      "Network Hierarchy",
+      "Path Trace",
+      "Command Runner",
+      "Software Image Management (SWIM)"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "True or false: Cisco DNA Center supports integrating with third-party ecosystem domains such as IT Service Management (ITSM) and IP Address Management (IPAM).",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which of the following is NOT one of the typical subdomains found under the 'Know Your Network' request path in the Cisco DNA Center API?",
+    "choices": [
+      "Devices",
+      "Environment",
+      "Sites",
+      "Clients"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which of the following is a common use case for the Cisco vManage API?",
+    "choices": [
+      "Compiling router firmware from source code",
+      "Issuing digital certificates for end-user laptops",
+      "Attaching a configuration template to a device",
+      "Replacing the physical power supply of a switch"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "True or false: The RESTful Cisco DNA Center API lets you use standard HTTP verbs such as GET, PUT, POST, and DELETE, combined with JSON, to discover and control the network.",
+    "choices": [
+      "False",
+      "True"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which HTTP method is used to submit a username and password when authenticating to the Cisco DNA Center or vManage REST API?",
+    "choices": [
+      "DELETE",
+      "POST",
+      "GET",
+      "PUT"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which HTTP status code returned by Cisco DNA Center indicates that the requested resource could not be found?",
+    "choices": [
+      "500",
+      "200",
+      "404",
+      "401"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "True or false: When an error is caused by a problem on the server side, a REST API typically returns a status code in the 5xx range.",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which HTTP status code should you expect to receive after a successful authentication attempt against the Cisco vManage or DNA Center API?",
+    "choices": [
+      "201",
+      "200",
+      "400",
+      "401"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "True or false: An HTTP 202 status code means the server accepted the request but still needs to perform additional processing before it is fully completed.",
+    "choices": [
+      "False",
+      "True"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "True or false: An HTTP 201 status code means that the server was unable to fulfill the request because it was unavailable.",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which component of the EEM architecture is responsible for determining when a defined EEM event has actually occurred?",
+    "choices": [
+      "Event detectors",
+      "Policy director",
+      "Tcl interpreter",
+      "Applet compiler"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which command lets you observe, on the CLI, the actions being executed while an EEM applet is running?",
+    "choices": [
+      "debug event manager action cli",
+      "show event manager policy active",
+      "debug ip eem",
+      "event manager run applet-name"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which EEM architecture component acts as the bridge between the Cisco IOS subsystems used by event detectors and the policies that respond to them?",
+    "choices": [
+      "Tcl script",
+      "EEM detector",
+      "EEM server",
+      "EEM applet"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which EEM event detector generates an event specifically when an administrator manually triggers a policy using the 'event manager run' CLI command?",
+    "choices": [
+      "None event detector",
+      "Application event detector",
+      "CLI event detector",
+      "Syslog event detector"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "True or false: An EEM applet can be used to provide a temporary automated workaround for a problem while its root cause is still being investigated.",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which command manually triggers an EEM applet to run immediately from the CLI?",
+    "choices": [
+      "more flash:applet-name",
+      "event manager run applet-name",
+      "event manager action cli",
+      "event none applet-name"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which HTTP method is typically used to retrieve a list of devices from the Catalyst Center Intent API?",
+    "choices": [
+      "GET",
+      "POST",
+      "DELETE",
+      "PUT"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which of the following is a valid EEM applet event detector?",
+    "choices": [
+      "'event vlan-prune' — triggers when VTP pruning removes a VLAN",
+      "'event syslog' — triggers based on a matching syslog message pattern",
+      "'event ospf-only' — a detector exclusive to OSPF adjacency changes",
+      "'event dns-lookup' — triggers whenever a DNS query fails"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which Catalyst Center API category is designed to work with multivendor network devices via standard protocols like SNMP and NETCONF, rather than Cisco-specific intent-based APIs?",
+    "choices": [
+      "Intent API",
+      "Multivendor SDK / Integration API",
+      "Assurance API",
+      "Template Programmer API"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What HTTP status code does a successful RESTCONF GET request against Catalyst Center typically return?",
+    "choices": [
+      "204",
+      "200",
+      "201",
+      "202"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which of these is valid JSON syntax?",
+    "choices": [
+      "{\"user\": \"root\", \"father\": \"Jason\"}",
+      "&lt;user&gt;root&lt;/user&gt;&lt;father&gt;Jason&lt;/father&gt;",
+      "user: root, father: Jason",
+      "{user=root, father=Jason}"
+    ],
+    "answers": [
+      0
+    ]
+  }
+]
