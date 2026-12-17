@@ -6,7 +6,7 @@ Hébergé via GitHub Pages sur https://ccna-revision.fr
 
 ## Structure
 
-- `index.html`, `ccna1/`, `ccna2/`, `ccna3/`, `csna/`, `csne/` — pages générées (voir `build.js`)
+- `index.html`, `ccna1/`, `ccna2/`, `ccna3/`, `ccnp/`, `csna/`, `csne/` — pages générées (voir `build.js`)
 - `quiz/` — moteur de quiz (paramètres `?ccna=…&module=…`)
 - `data/` — questions au format JSON, un fichier par module
 - `img/q/` — images des questions (copies locales, référencées par `data/` avec leurs dimensions `w`/`h`)

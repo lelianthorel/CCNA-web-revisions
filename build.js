@@ -20,9 +20,9 @@ for (const k of Object.keys(C)) {
         const a = q.answers || [];
         if (!a.length || a.some(x => !Number.isInteger(x) || x < 0 || x >= (q.choices || []).length))
           console.warn(`⚠ ${k}/${m.id} question ${i} : réponse hors des choix`, a);
-        // Le quiz injecte ces textes en HTML : seule la balise <br> est admise.
-        if ([q.question, ...(q.choices || [])].some(t => /<(?!br\s*\/?>)[a-z\/!?]/i.test(t)))
-          console.warn(`⚠ ${k}/${m.id} question ${i} : balise HTML interdite (seul <br> est admis)`);
+        // Le quiz injecte ces textes en HTML : seules <br> et <pre> sans attribut sont admises.
+        if ([q.question, ...(q.choices || [])].some(t => /<(?!br\s*\/?>|\/?pre>)[a-z\/!?]/i.test(t)))
+          console.warn(`⚠ ${k}/${m.id} question ${i} : balise HTML interdite (seuls <br> et <pre> sont admis)`);
         if (q.image && !fs.existsSync(path.join(ROOT, q.image))) console.warn(`⚠ ${k}/${m.id} question ${i} : image absente`, q.image);
         if (q.image && !(q.w && q.h)) console.warn(`⚠ ${k}/${m.id} question ${i} : dimensions w/h manquantes`, q.image);
       });
@@ -320,6 +320,7 @@ ${CF_ANALYTICS}
 fs.writeFileSync(path.join(ROOT, "index.html"), buildHome());
 console.log("✓ index.html");
 for (const k of Object.keys(C)) {
+  fs.mkdirSync(path.join(ROOT, k), { recursive: true });
   fs.writeFileSync(path.join(ROOT, k, "index.html"), buildCourse(k));
   console.log(`✓ ${k}/index.html`);
 }

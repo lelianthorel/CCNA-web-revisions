@@ -1,0 +1,1357 @@
+[
+  {
+    "question": "What's the fundamental difference between an SNMP trap and an SNMP poll?",
+    "choices": [
+      "A trap is unsolicited, sent by the device when an event occurs",
+      "A poll is unsolicited, sent by the device on a fixed interval",
+      "Traps carry only interface counters; nothing else",
+      "Polls originate from the device; traps are requested by the manager"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which syslog severity level corresponds to 'critical', and how does the numbering work?",
+    "choices": [
+      "Severity levels apply only to SNMP traps, not to syslog",
+      "Level 2 is critical; lower numbers mean more severe (0=emergency, 7=debugging)",
+      "All syslog messages share severity level 4 by default",
+      "Level 7 is critical; higher numbers mean more severe, the reverse of Cisco's actual severity scale"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "In Flexible NetFlow, what does a 'flow record' define?",
+    "choices": [
+      "Only the physical interface where NetFlow is enabled",
+      "Only the IP address of the export destination",
+      "The key fields that identify a flow, and the non-key fields to collect",
+      "A single fixed template, identical across every Cisco platform and IOS release"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "In Flexible NetFlow, how does the 'exporter' differ from the 'monitor'?",
+    "choices": [
+      "They're the same configuration object under different names",
+      "Only the monitor is required; the exporter is always optional",
+      "The exporter sets the destination; the monitor ties record, exporter, and interface",
+      "The exporter defines the record fields; the monitor only sets the destination IP"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What's the key difference between RSPAN and ERSPAN?",
+    "choices": [
+      "ERSPAN only mirrors traffic within a single local switch",
+      "RSPAN crosses Layer 3 boundaries; ERSPAN is confined to Layer 2",
+      "RSPAN mirrors within one L2 domain via a VLAN; ERSPAN uses GRE to cross Layer 3",
+      "Both use 802.1Q tags and differ only in maximum switch hop count, not encapsulation"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What's the primary purpose of Cisco IP SLA?",
+    "choices": [
+      "To replace the need for routing protocols",
+      "To actively generate synthetic traffic and measure metrics like latency, jitter, and packet loss",
+      "It provides QoS marking for all traffic on an interface, replacing the need to configure any class-maps manually at all",
+      "To perform Layer 2 loop detection"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What best describes Catalyst Center's core role in an enterprise network?",
+    "choices": [
+      "Centralized, intent-based configuration, monitoring (Assurance), and AI-powered troubleshooting",
+      "A Layer 2 switch used only in the access layer",
+      "A wireless-only management platform",
+      "It functions only as a syslog collector with no configuration capability, similar to a basic archival logging server"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which are core NETCONF operations to retrieve and modify device config?",
+    "choices": [
+      "&lt;get-config&gt; retrieves config; &lt;edit-config&gt; modifies it within a target datastore",
+      "SELECT and UPDATE, borrowed from SQL",
+      "Only HTTP GET and POST, since NETCONF is HTTP-based",
+      "NETCONF has no defined operations at all; it's purely a transport mechanism with no standardized RPC calls in its spec"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "How does traceroute discover each hop along a path?",
+    "choices": [
+      "It queries every router along the path via SNMP",
+      "It sends a single packet with a fixed TTL of 255",
+      "It sends probes with rising TTL; each hop that zeroes it replies with Time Exceeded",
+      "It requires every hop to be manually configured in advance, with no dynamic discovery"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What underlying mechanism does the 'ping' utility use to test basic reachability to a destination?",
+    "choices": [
+      "ICMP Echo Request and Echo Reply messages",
+      "TCP three-way handshake",
+      "DNS queries",
+      "SNMP GET requests"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "How does NetFlow differ from SPAN in what data it collects?",
+    "choices": [
+      "SPAN only provides summarized statistics, never full packets",
+      "NetFlow copies every full packet, the same way SPAN does",
+      "NetFlow collects flow metadata; SPAN mirrors full packet copies",
+      "Both mechanisms collect exactly the same kind of data"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What's a key limitation of local SPAN compared to RSPAN/ERSPAN?",
+    "choices": [
+      "It can only mirror to a port on the same physical switch",
+      "It requires GRE encapsulation, same as ERSPAN",
+      "It has no limitation at all compared to RSPAN or ERSPAN",
+      "It can mirror across a routed WAN, same as ERSPAN"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What constraint applies to how RSPAN traffic is transported?",
+    "choices": [
+      "It needs no dedicated VLAN; any regular data VLAN works fine",
+      "It can cross any number of routed L3 hops without any special encapsulation needed",
+      "It stays on a dedicated VLAN confined to one L2 domain, never crossing Layer 3",
+      "It is automatically encrypted with IPsec by default"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What's the purpose of an IP SLA 'responder' on the target device?",
+    "choices": [
+      "It timestamps probe packets on the target itself, improving jitter/latency accuracy",
+      "It blocks all IP SLA probes from reaching that device",
+      "It's required only for ICMP operations, never UDP-based ones",
+      "It converts the target into an IP SLA source, originating its own probes"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which IP SLA operation type is commonly used to measure jitter, useful for validating voice/video quality over a path?",
+    "choices": [
+      "FTP operation",
+      "HTTP GET operation",
+      "DNS lookup operation",
+      "UDP jitter operation"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "How does Catalyst Center Assurance get near-real-time visibility, versus periodic polling alone?",
+    "choices": [
+      "By leveraging telemetry streaming from devices and clients, alongside traditional collection",
+      "By requiring an admin to manually run show commands and paste output into a spreadsheet",
+      "By disabling all monitoring on the managed devices",
+      "By relying on SNMP polling every 24 hours"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What does Catalyst Center's Plug and Play (PnP) enable?",
+    "choices": [
+      "It replaces the need for any IP addressing on new devices",
+      "It's used only for wireless APs, never switches or routers",
+      "Zero-touch onboarding — new devices contact Catalyst Center on first boot for config and image",
+      "It disables all automatic configuration, requiring fully manual setup for every new device added by an on-site engineer"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Over which transport and default port does NETCONF typically operate?",
+    "choices": [
+      "SSH, via a dedicated 'netconf' subsystem, typically on TCP port 830",
+      "HTTP on port 80, exactly like RESTCONF uses by default in most deployments and platforms",
+      "UDP on port 161, the same as SNMP",
+      "Plain unencrypted Telnet on port 23"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What's an advantage of NETCONF's candidate/running datastore approach over RESTCONF's typical single-datastore model?",
+    "choices": [
+      "There's no meaningful difference between the two approaches",
+      "NETCONF has no concept of validating changes before applying them",
+      "RESTCONF also stages changes in a candidate datastore, just without an explicit validate operation",
+      "NETCONF's candidate datastore lets changes be staged and validated before an explicit commit to running"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What does IP SLA 'scheduling' (ip sla schedule) let an admin configure?",
+    "choices": [
+      "Which VRF the operation's probe traffic uses, unrelated to timing",
+      "When the operation starts and how long it runs (its 'life') — once, fixed duration, or indefinitely",
+      "It has no effect; all IP SLA operations start immediately and run forever by default with no way to change that",
+      "Only renaming the operation; timing must be configured elsewhere"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "How can IP SLA combine with object tracking to improve resiliency?",
+    "choices": [
+      "IP SLA replaces the need for a routing protocol entirely",
+      "IP SLA automatically reconfigures BGP neighbor relationships whenever a monitored path degrades below a defined threshold",
+      "IP SLA can't be combined with any other feature",
+      "A 'track' object can monitor an IP SLA operation and trigger actions like removing a static route on failure"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "How does NetFlow v9 differ from the fixed-format NetFlow v5?",
+    "choices": [
+      "Both use the same fixed format; v9 only changes the UDP port",
+      "v9 removed the ability to export any flow data at all",
+      "v9 uses template-based records with customizable fields; v5's fields are fixed",
+      "v5 introduced the template-based format first; v9 reverted to a fixed record layout"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which components must be configured to enable Flexible NetFlow on an interface?",
+    "choices": [
+      "A flow record and a flow monitor, with the monitor applied to the interface",
+      "Only a route-map bound directly to the interface",
+      "A SPAN session paired with a VLAN ACL",
+      "Just an access-list applied to the interface; no record or monitor needed at all"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What's the key difference between SPAN and RSPAN?",
+    "choices": [
+      "RSPAN mirrors across switches via a dedicated VLAN; SPAN stays on one switch",
+      "SPAN encrypts mirrored traffic; RSPAN does not encrypt it",
+      "SPAN can span traffic across multiple switches using a VLAN; RSPAN can't do that at all",
+      "There's no real difference; RSPAN is just a newer name for SPAN"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Why would an admin choose ERSPAN over SPAN or RSPAN?",
+    "choices": [
+      "ERSPAN only works within a single VLAN on one switch",
+      "ERSPAN wraps mirrored traffic in GRE so it can cross a routed network",
+      "ERSPAN isn't supported on any Catalyst switch platform",
+      "ERSPAN is required even when mirroring within the very same local switch"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What's the difference between NETCONF's '&lt;get&gt;' and '&lt;get-config&gt;' operations?",
+    "choices": [
+      "'&lt;get&gt;' retrieves config only from candidate; '&lt;get-config&gt;' retrieves config and state from running",
+      "They're identical aliases with no functional difference",
+      "'&lt;get-config&gt;' retrieves config from a specified datastore; '&lt;get&gt;' retrieves both config and operational state",
+      "'&lt;get-config&gt;' is used only to delete configuration"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which encoding format does NETCONF use to structure its messages, such as &lt;get-config&gt; and &lt;edit-config&gt; operations?",
+    "choices": [
+      "XML",
+      "Only plain text",
+      "CSV",
+      "Only JSON"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which Cisco Catalyst Center (formerly DNA Center) feature provides end-to-end visibility into network health and can proactively identify issues affecting client connectivity?",
+    "choices": [
+      "Path Trace",
+      "Template Editor",
+      "Assurance",
+      "Plug and Play"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What does Catalyst Center's 'Path Trace' tool do?",
+    "choices": [
+      "It only shows historical CPU utilization graphs",
+      "It automatically remediates any configuration errors found and suggests likely root causes for connectivity problems",
+      "It's used for wireless site surveys",
+      "It simulates and traces the actual path a packet takes between two endpoints, hop by hop"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which statement about the 'debug' command is correct?",
+    "choices": [
+      "It permanently rewrites the device's running configuration",
+      "It can consume real CPU, so it should be scoped and disabled after use",
+      "Its output is visible only through an SNMP trap",
+      "It has zero measurable CPU impact and is safe to leave running indefinitely"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What does 'logging buffered' accomplish on a Cisco IOS device?",
+    "choices": [
+      "It keeps recent syslog messages in an in-memory circular buffer, viewable later",
+      "It disables every other logging destination the moment it's enabled",
+      "Buffered messages are always wiped the moment the router reloads, so it adds no value",
+      "It sets how many lines 'show running-config' prints at once"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Why enable 'sampled NetFlow' instead of analyzing every packet on a high-throughput interface?",
+    "choices": [
+      "Sampling is only meaningful for IPv6 flows, not IPv4",
+      "It processes only a fraction of packets (1 in N), trading exactness for lower CPU load",
+      "It still inspects every single packet in full, so overhead matches unsampled NetFlow exactly",
+      "Enabling it disables NetFlow's export capability entirely"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What happens to a port's normal switching once it's configured as a SPAN destination?",
+    "choices": [
+      "It stops normal L2 switching, since it's now dedicated to sending mirrored traffic",
+      "Only its STP behavior changes; it keeps forwarding regular traffic too",
+      "It keeps working as a completely normal access or trunk port at the very same time as before",
+      "It automatically turns into a Layer 3 routed interface"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "How is the original frame wrapped in ERSPAN encapsulation?",
+    "choices": [
+      "It's sent completely unencapsulated, exactly like plain RSPAN",
+      "It's wrapped in an 802.1Q QinQ double tag instead of an IP/GRE header",
+      "It's wrapped in an ERSPAN header, then GRE, then an outer IP header to the remote end",
+      "Its source and destination MAC addresses are rewritten to the GRE tunnel's own"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What does Catalyst Center's 'Discovery' feature do, and how does it populate device inventory?",
+    "choices": [
+      "It scans for endpoints like laptops/phones, not the switches/routers/WLCs themselves",
+      "It can only add a single device at a time, with no CDP or IP-range scan capability",
+      "It's a physical process of an engineer walking the building with a handheld scanner",
+      "It uses CDP from a seed device or an IP range to find and add devices automatically"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What's the general purpose of Catalyst Center's Software Image Management (SWIM)?",
+    "choices": [
+      "It manages hardware line-card/chassis compatibility, not actual image distribution",
+      "It only tracks license expiration dates, with little upgrade capability",
+      "SWIM can distribute a golden image to devices, but activation must still be manually triggered device-by-device through the CLI",
+      "It centrally manages images — importing, designating a golden image, and upgrading many devices from one platform"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What does NETCONF's '&lt;validate&gt;' operation check, and why is it useful before committing?",
+    "choices": [
+      "&lt;validate&gt; is primarily used to verify the NETCONF session's authentication credentials remain valid, not the configuration data itself",
+      "It checks syntax against YANG and auto-schedules the commit for the next maintenance window",
+      "NETCONF doesn't actually include a validate operation at all",
+      "It checks whether the candidate config is valid per the YANG model, without applying it, catching errors before commit"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What's the general structure of a RESTCONF URI for a specific piece of config/operational data (RFC 8040)?",
+    "choices": [
+      "It can only ever address the entire device config as one monolithic resource, with no way to target a specific container or leaf",
+      "Every URI must begin with '/api/v1/', unrelated to RFC 8040",
+      "'/restconf/data/{module}:{container}/{list}={key}/...', combining the root, the data resource type, and a YANG-derived path",
+      "URIs have no defined structure; each vendor uses an arbitrary format"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What's the purpose of RESTCONF's '/restconf/operations/{rpc-name}', versus '/restconf/data/{...}'?",
+    "choices": [
+      "'/restconf/operations/' is reserved specifically for vendor-proprietary maintenance actions, and doesn't extend to custom YANG 'rpc' statements",
+      "'/operations/' invokes a YANG-modeled RPC action (like a reboot or clear-counters); '/data/' reads/writes config or state",
+      "They're interchangeable prefixes with no meaningful distinction",
+      "'/operations/' only lists supported RPCs via GET; actually invoking one still requires '/data/'"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which of the following is NOT a valid SNMPv3 security level?",
+    "choices": [
+      "privNoAuth",
+      "authPriv",
+      "authNoPriv",
+      "noAuthNoPriv"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "In Cisco IOS traceroute output, what does an 'A' character next to a hop indicate?",
+    "choices": [
+      "The probe timed out waiting for a reply from that hop",
+      "The destination network is unreachable from that hop",
+      "The hop is administratively prohibited from responding, typically because an ACL is filtering the probe",
+      "The hop successfully forwarded the probe with no issues at all"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What advantage does the SNMP 'Get Bulk' operation offer over repeatedly issuing 'Get Next'?",
+    "choices": [
+      "Get Bulk retrieves a large amount of object variable data in a single request/response exchange, instead of requiring many repeated Get Next round-trips",
+      "Get Bulk can only retrieve a single specific object, making it more limited than Get Next",
+      "Get Bulk works by internally issuing a sequence of Get Next requests in the background and returning their combined results as a single response, so its round-trip savings depend on the agent's own implementation rather than on the protocol itself",
+      "Get Bulk retrieves values only for scalar objects and cannot walk a table's repeating rows the way repeated Get Next requests can, limiting its usefulness for retrieving tabular MIB data"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which of the following is NOT one of Cisco DNA/Catalyst Center's four main dashboard sections aligned to IT workflow?",
+    "choices": [
+      "Provision",
+      "Automation",
+      "Assurance",
+      "Design"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "In Cisco DNA/Catalyst Center's Assurance section, what does the Device 360 / Client 360 view specifically provide?",
+    "choices": [
+      "The ability to push a new configuration template directly to the selected device or client",
+      "Historical topology, throughput, and latency information for a specific device or client across different time windows and applications",
+      "Machine-learning-driven context-aware baselining that models the relationship between metrics as network conditions change",
+      "A list of every ACL currently applied network-wide, unrelated to any single device"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "By default, what is the maximum number of hops the traceroute command will attempt before giving up on reaching the destination?",
+    "choices": [
+      "64",
+      "15",
+      "20",
+      "30"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "When troubleshooting OSPF adjacency problems, debugging output is especially useful for identifying which three of the following issues? (Choose three.)",
+    "choices": [
+      "Mismatched MTU settings between neighbors",
+      "Mismatched subnet masks on the shared link",
+      "Contents of the IP routing table",
+      "Mismatched hello/dead timer values",
+      "BGP route redistribution filters"
+    ],
+    "answers": [
+      0,
+      1,
+      3
+    ]
+  },
+  {
+    "question": "Which debugging capability lets you restrict debug output to specific conditions, such as a particular interface or IP address, instead of flooding the console with every event of that type?",
+    "choices": [
+      "Extended ping",
+      "Flexible NetFlow sampling",
+      "SNMP polling",
+      "Conditional debugging"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which command is used to discover the sequence of Layer 3 hops that packets take toward a destination?",
+    "choices": [
+      "show cdp neighbors",
+      "show ip route",
+      "traceroute",
+      "ping"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "In an extended ping, which option helps identify the smallest MTU supported along the path to a destination?",
+    "choices": [
+      "Increasing the repeat count",
+      "Enabling the Record route option",
+      "Setting a data pattern of 0xABCD",
+      "Setting the Don't Fragment (DF) bit with an increasing packet size"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "In the SNMP framework, which component is responsible for controlling and monitoring the managed network hosts, typically by polling agents or receiving trap messages?",
+    "choices": [
+      "SNMP agent",
+      "SNMP MIB",
+      "SNMP manager",
+      "SNMP responder"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which command disables every active debug output on a router in one step?",
+    "choices": [
+      "no debug ip packet",
+      "undebug all",
+      "clear debug all",
+      "debug all disable"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "In traceroute output, which single letter indicates that a probe was dropped because it was administratively filtered, such as by an access list?",
+    "choices": [
+      "N",
+      "Q",
+      "U",
+      "A"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Why should round-trip times from ping or traceroute be interpreted cautiously when the destination is the router itself?",
+    "choices": [
+      "ICMP is disabled by default on router interfaces",
+      "The packet destined to the router is process-switched rather than hardware/CEF-switched",
+      "Ping cannot target a router's own interface address",
+      "Traceroute always rounds RTT values up to the nearest millisecond"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What is the default and maximum TTL value used by the traceroute command in Cisco IOS?",
+    "choices": [
+      "24",
+      "30",
+      "15",
+      "20"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which statement best describes an SNMP trap?",
+    "choices": [
+      "A request the manager repeats until the agent acknowledges receipt",
+      "A scheduled bulk transfer of every MIB variable on the agent",
+      "An unsolicited notification an agent sends to the manager when a defined event occurs",
+      "A message the manager sends to request a specific MIB object from the agent"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Why are SNMP informs generally considered more reliable than SNMP traps?",
+    "choices": [
+      "Informs are encrypted by default while traps are not",
+      "Informs can only be sent between devices running SNMPv3",
+      "Informs use TCP while traps use UDP",
+      "Informs are retransmitted until the manager acknowledges receipt, whereas traps are not"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which two statements accurately describe the role of the SNMP agent? (Choose two.)",
+    "choices": [
+      "It requires SNMPv3 informs in order to operate at all",
+      "It resides on the managed device and maintains the local MIB data reported to the manager",
+      "It decides the polling interval used across the entire management domain",
+      "It can generate unsolicited trap messages toward the SNMP manager"
+    ],
+    "answers": [
+      1,
+      3
+    ]
+  },
+  {
+    "question": "Which two actions help minimize the performance impact of running debug ip packet on a production router? (Choose two.)",
+    "choices": [
+      "Apply an access list so only the traffic of interest is captured",
+      "Buffer the debug output and review it afterward with the logging buffer instead of sending it to the console",
+      "Run the debug command only from user EXEC mode",
+      "Increase the console baud rate before enabling the debug"
+    ],
+    "answers": [
+      0,
+      1
+    ]
+  },
+  {
+    "question": "In traceroute output, which letter indicates that an intermediate router reported the destination network as unreachable?",
+    "choices": [
+      "Q",
+      "U",
+      "H",
+      "N"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which of the following is NOT something the ping command can determine about a remote host?",
+    "choices": [
+      "Whether any of the probes were lost",
+      "The measured round-trip delay to the host",
+      "The specific Layer 3 path taken to reach the host",
+      "Whether the host is currently reachable"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which of the following is NOT a valid SNMPv3 security level?",
+    "choices": [
+      "privNoAuth",
+      "authNoPriv",
+      "noAuthNoPriv",
+      "authPriv"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which syslog severity level indicates that the system itself has become unusable?",
+    "choices": [
+      "Alert (level 1)",
+      "Critical (level 2)",
+      "Error (level 3)",
+      "Emergency (level 0)"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which syslog severity level represents a normal but significant condition, worth noting but not indicating a problem?",
+    "choices": [
+      "Warning (level 4)",
+      "Error (level 3)",
+      "Informational (level 6)",
+      "Notification (level 5)"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which of the following is NOT one of the standard elements that make up a syslog message?",
+    "choices": [
+      "Severity",
+      "Sequence number",
+      "Notification",
+      "Timestamp"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which element of a syslog message identifies the source or cause of the message, such as a hardware component, protocol, or software module?",
+    "choices": [
+      "Facility",
+      "Timestamp",
+      "Severity",
+      "Sequence number"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "If logging is configured to severity level 2 (Critical), which severity levels will actually be logged? (Choose three.)",
+    "choices": [
+      "Critical",
+      "Emergency",
+      "Alert",
+      "Notification"
+    ],
+    "answers": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "question": "As of the ENCOR curriculum, what is the most recent version of traditional Cisco NetFlow (prior to Flexible NetFlow and IPFIX)?",
+    "choices": [
+      "Version 9",
+      "Version 7",
+      "Version 1",
+      "Version 5"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which Cisco flow-monitoring technology allows the administrator to define custom key fields instead of being limited to a fixed set of match fields?",
+    "choices": [
+      "Flexible NetFlow",
+      "sFlow",
+      "IPFIX only",
+      "Traditional NetFlow"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which three components are used when building a Flexible NetFlow configuration? (Choose three.)",
+    "choices": [
+      "Top talkers report",
+      "Flow exporter",
+      "Flow sampler",
+      "Flow record",
+      "Flow monitor"
+    ],
+    "answers": [
+      1,
+      3,
+      4
+    ]
+  },
+  {
+    "question": "Which of the following is NOT one of the packet attributes traditionally used to define an IP flow in NetFlow?",
+    "choices": [
+      "Class of service",
+      "Source IP address",
+      "Destination MAC address",
+      "Destination port"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which Cisco technology can track a wide range of packet fields across Layer 2, IPv4, and IPv6 flows, going beyond what traditional NetFlow supports?",
+    "choices": [
+      "NetFlow version 9",
+      "Flexible NetFlow",
+      "sFlow",
+      "NetFlow version 10"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which of the following is NOT an actual component of a Flexible NetFlow configuration?",
+    "choices": [
+      "Flow monitor",
+      "Flow session",
+      "Flow exporter",
+      "Flow record"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which four elements can be part of a complete Flexible NetFlow configuration? (Choose four.)",
+    "choices": [
+      "Flow record",
+      "Flow sampler",
+      "Sequence number",
+      "Flow exporter",
+      "Flow monitor"
+    ],
+    "answers": [
+      0,
+      1,
+      3,
+      4
+    ]
+  },
+  {
+    "question": "What is the primary purpose of ERSPAN?",
+    "choices": [
+      "Mirroring traffic from a port into a specific local VLAN",
+      "Mirroring traffic between two ports on the same switch",
+      "Mirroring traffic from a device and carrying it across a routed Layer 3 network to a remote destination",
+      "Mirroring traffic from a port to a destination port on a different local switch"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which requirement applies specifically to a local SPAN session?",
+    "choices": [
+      "Source and destination must be connected through a dedicated VLAN",
+      "The destination port must be a Layer 3 routed interface",
+      "The source and destination ports must reside on the same switch",
+      "Traffic must be encapsulated in GRE before reaching the destination port"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "How does an ERSPAN source session deliver mirrored traffic to the ERSPAN destination session?",
+    "choices": [
+      "By encapsulating it in a routable GRE tunnel sent across the IP network",
+      "By copying it into a reserved 802.1Q VLAN tag",
+      "By forwarding it unmodified over a crossover cable",
+      "By flooding it out every trunk port in the source VLAN"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What advantage does ERSPAN offer compared to a basic local SPAN session?",
+    "choices": [
+      "It requires no configuration on the source switch",
+      "It only works with EtherChannel source interfaces",
+      "It eliminates the need for a destination analyzer altogether",
+      "It can monitor traffic from multiple ports or VLANs and deliver it to one or more destinations across a routed network"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which SPAN implementation requires dedicating a special VLAN to carry the mirrored traffic between switches?",
+    "choices": [
+      "VSPAN",
+      "Local SPAN",
+      "ERSPAN",
+      "RSPAN"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which command displays the session type, the source ports for each monitored direction, and the destination port of a SPAN/RSPAN session?",
+    "choices": [
+      "show logging",
+      "show span status",
+      "show monitor",
+      "show flow monitor"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which four metrics can IP SLA be configured to monitor? (Choose four.)",
+    "choices": [
+      "Packet loss",
+      "Jitter",
+      "Voice quality scores",
+      "SNMP trap contents",
+      "Delay",
+      "Syslog message severity"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      4
+    ]
+  },
+  {
+    "question": "What is the primary purpose of the ICMP echo operation in IP SLA?",
+    "choices": [
+      "To synchronize the clock between the source and the responder",
+      "To measure end-to-end response time and verify basic IP connectivity to a target",
+      "To negotiate which flow exporter format will be used",
+      "To distribute routing updates between IP SLA-enabled routers"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Is an IP SLA responder mandatory for IP SLA operations to function?",
+    "choices": [
+      "True, without a responder no IP SLA operation can run",
+      "True, but only for UDP-based operations",
+      "False, a responder is only used to enable SNMP traps",
+      "False, IP SLA can run without a responder, though the responder improves measurement accuracy"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Can multiple IP SLA operations, each performing a different measurement or test, be configured simultaneously on the same device?",
+    "choices": [
+      "Yes, but only if all operations use the same protocol",
+      "No, multiple operations require a dedicated IP SLA responder appliance",
+      "No, a device can run only one IP SLA operation at a time",
+      "Yes, a single device can run multiple independent IP SLA instances at once"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which three of the following can be verified or measured using IP SLA? (Choose three.)",
+    "choices": [
+      "Syslog message delivery",
+      "Website or server response time and availability",
+      "One-way or round-trip delay",
+      "Packet loss"
+    ],
+    "answers": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "Which three of the following are top-level sections of the Cisco DNA/Catalyst Center dashboard? (Choose three.)",
+    "choices": [
+      "Assurance",
+      "Plan",
+      "Provision",
+      "Operate",
+      "Design"
+    ],
+    "answers": [
+      0,
+      2,
+      4
+    ]
+  },
+  {
+    "question": "True or false: Cisco DNA/Catalyst Center Assurance can monitor only routers and switches.",
+    "choices": [
+      "False",
+      "True"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which two capabilities help Cisco DNA/Catalyst Center Assurance simplify network troubleshooting and diagnostics? (Choose two.)",
+    "choices": [
+      "Using streaming telemetry to gain real-time insight from devices",
+      "Adding Plug and Play onboarding for new devices",
+      "Using open APIs to integrate with other platforms for extra context",
+      "Simplifying the provisioning workflow for new devices"
+    ],
+    "answers": [
+      0,
+      2
+    ]
+  },
+  {
+    "question": "Which Cisco DNA/Catalyst Center section translates business intent into network policies, such as access control, traffic routing, and QoS, applied consistently across the wired and wireless infrastructure?",
+    "choices": [
+      "Design",
+      "Policy",
+      "Provision",
+      "Assurance"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which four sections make up the Cisco DNA/Catalyst Center dashboard workflow? (Choose four.)",
+    "choices": [
+      "Design",
+      "Policy",
+      "Assurance",
+      "Automation",
+      "Provision"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      4
+    ]
+  },
+  {
+    "question": "Which capability of Cisco DNA/Catalyst Center Assurance allows context-aware baselining, capturing how the relationship between metrics changes as network conditions evolve?",
+    "choices": [
+      "The Network Health and Client Health dashboards",
+      "Device 360 / Client 360",
+      "Machine learning algorithms",
+      "User-defined network segmentation"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which Cisco DNA/Catalyst Center Assurance feature provides a historical, timeline-based view of a specific device or client, including topology, throughput, and latency at different points in time?",
+    "choices": [
+      "Device 360 / Client 360",
+      "Network Health dashboard",
+      "Path Trace only",
+      "User-Defined Network"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which transport protocol does NETCONF rely on to secure communication between client and server?",
+    "choices": [
+      "TLS over TCP",
+      "Plain HTTP",
+      "IPsec",
+      "SSH"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "In the context of RESTCONF, what do the CRUD operations represent?",
+    "choices": [
+      "Commit, Rollback, Undo, Deploy",
+      "Create, Read, Update, Delete",
+      "Connect, Retrieve, Upload, Disconnect",
+      "Configure, Report, Update, Diagnose"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which NETCONF operation is used to load all or part of a configuration into a specified target configuration datastore?",
+    "choices": [
+      "get",
+      "get-config",
+      "edit-config",
+      "copy-config"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What is the purpose of the candidate configuration datastore in NETCONF?",
+    "choices": [
+      "It permanently replaces the running configuration as soon as it is created",
+      "It stores a read-only copy of the device's startup configuration, kept for comparison purposes rather than as an editable workspace for changes destined for the running configuration",
+      "It provides a temporary workspace holding a copy of the configuration that can be edited before being committed",
+      "It stores only the factory-default configuration"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "When a NETCONF client connects to a NETCONF server, what type of session is established between them?",
+    "choices": [
+      "An unauthenticated TCP session",
+      "A TLS session over UDP",
+      "An SSH session",
+      "An unencrypted Telnet session"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which command verifies that the software processes required for NETCONF and RESTCONF, such as nginx and confd, are running on a Cisco IOS XE device?",
+    "choices": [
+      "show platform software yang-management process",
+      "show netconf-yang sessions details",
+      "show netconf-yang sessions",
+      "show netconf-yang statistics"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "True or false: NETCONF relies on a Remote Procedure Call (RPC) based mechanism for communication between client and server.",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "True or false: RESTCONF is based on JSON and SSH.",
+    "choices": [
+      "False",
+      "True"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which syslog severity level indicates the most critical condition, making a system unusable?",
+    "choices": [
+      "Level 0 (Emergency)",
+      "Level 7 (Debugging)",
+      "Level 4 (Warning)",
+      "Level 6 (Informational)"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What does Catalyst Center's 'Path Trace' tool help an administrator do?",
+    "choices": [
+      "Track the physical GPS location of a mobile device",
+      "Generate a bill of materials for licensing",
+      "Visualize the hop-by-hop path between two endpoints and identify potential issues (like ACLs or QoS) along that path",
+      "Automatically rewrite the routing table to shorten the path between two hosts"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What is the default TCP port used by NETCONF for its SSH-based transport?",
+    "choices": [
+      "830",
+      "80",
+      "443",
+      "22"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which NetFlow export format became the basis for the IETF-standardized IPFIX protocol?",
+    "choices": [
+      "NetFlow Version 9",
+      "NetFlow Version 5",
+      "sFlow",
+      "NetFlow Version 1"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which IP SLA operation type most closely resembles a basic, repeated ping test?",
+    "choices": [
+      "ICMP echo",
+      "UDP jitter",
+      "HTTP",
+      "DNS"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What additional requirement does RSPAN have that local SPAN does not?",
+    "choices": [
+      "RSPAN requires a Layer 3 routed link between source and destination",
+      "A dedicated RSPAN VLAN must be configured and trunked across the intermediate switches between the source and destination",
+      "RSPAN requires disabling STP on all intermediate switches",
+      "RSPAN can only mirror ingress traffic, never egress"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "A switch is configured to log at the 'errors' (severity 3) level. Which messages get logged?",
+    "choices": [
+      "Severities 0 through 3",
+      "Severities 3 through 7",
+      "All severities regardless of the setting",
+      "Only severity 3"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which of these is NOT used by NETCONF?",
+    "choices": [
+      "YANG",
+      "HTTP",
+      "XML",
+      "SSH"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which SPAN destination command preserves the original VLAN tag when mirroring a trunk source?",
+    "choices": [
+      "monitor session 1 destination interface Gi1/0/48 encapsulation replicate",
+      "monitor session 1 source interface Gi1/0/48 both",
+      "monitor session 1 destination interface Gi1/0/48",
+      "monitor session 1 destination interface Gi1/0/48 ingress untagged"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What happens when an IP packet's TTL field reaches 0?",
+    "choices": [
+      "The router drops it and may send an ICMP Time Exceeded message",
+      "It's forwarded once more, then dropped",
+      "It circulates until the sender retransmits",
+      "This never happens; the maximum TTL value is 256"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which SNMPv3 security level is NOT defined?",
+    "choices": [
+      "authPriv",
+      "authNoPriv",
+      "noAuthNoPriv",
+      "noAuthPriv"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which technology uses a collector to turn traffic data from monitored devices into graphs and reports?",
+    "choices": [
+      "NetFlow",
+      "NBAR",
+      "IP SLA",
+      "SPAN"
+    ],
+    "answers": [
+      0
+    ]
+  }
+]

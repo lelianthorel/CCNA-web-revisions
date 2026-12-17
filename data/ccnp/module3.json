@@ -1,0 +1,3682 @@
+[
+  {
+    "question": "What is the purpose of the 'native VLAN' on an 802.1Q trunk link?",
+    "choices": [
+      "Trunk control-plane traffic like DTP and CDP is encrypted by default within it",
+      "Frames belonging to the native VLAN are sent untagged across the trunk",
+      "The native VLAN can never be VLAN 1, since that's reserved for management",
+      "It only applies to RSTP domains, with no meaning under legacy 802.1D"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What does DTP (Dynamic Trunking Protocol) do on a Cisco switch link?",
+    "choices": [
+      "Negotiates routing protocol parameters between two Layer 3 devices",
+      "Dynamically negotiates whether a link becomes a trunk or access port",
+      "Replaces 802.1Q tagging entirely, carrying all VLAN info itself",
+      "Assigns IP addresses to trunk interfaces once negotiation completes"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "How does LACP differ from PAgP as EtherChannel negotiation protocols?",
+    "choices": [
+      "LACP can't support more than 2 active links; PAgP supports up to 8",
+      "They're functionally identical, standardized by IEEE at the same time",
+      "LACP is an IEEE standard usable multivendor; PAgP is Cisco-proprietary",
+      "PAgP is the IEEE standard, and LACP is Cisco-proprietary"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What determines how traffic distributes across the links of an EtherChannel bundle?",
+    "choices": [
+      "A load-balancing hash (e.g. based on MAC, IP, or port) picks the link per flow",
+      "EtherChannel doesn't load-balance at all; only the first link is ever used",
+      "Only the first configured link is used, the rest sit idle as backup",
+      "Traffic is always round-robin, one frame per link regardless of flow"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What's the key difference in purpose between Root Guard and BPDU Guard?",
+    "choices": [
+      "BPDU Guard is used only on trunk ports carrying multiple VLANs, while Root Guard is used only on access ports facing an end host",
+      "They're functionally identical, just marketed under different names",
+      "Root Guard blocks all traffic on a port, like a full shutdown",
+      "Root Guard blocks superior BPDUs to prevent becoming root port; BPDU Guard disables a port entirely on receiving any BPDU"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "In RSTP, what's the purpose of the 'alternate' port role?",
+    "choices": [
+      "A port connected to an end host that never participates in STP at all",
+      "A backup path to the root bridge, ready to transition fast if the root port fails",
+      "A port that forwards simultaneously with the root port, sharing load actively",
+      "It only exists in legacy 802.1D STP, not RSTP"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "In EIGRP's DUAL algorithm, what is a 'feasible successor'?",
+    "choices": [
+      "A route that always has a higher metric and can never be used",
+      "The only route ever installed, since EIGRP keeps no backup routes",
+      "A route learned via redistribution from another protocol",
+      "A guaranteed loop-free backup route, kept ready if the successor fails"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "How does OSPF primarily calculate its default cost metric for a link on Cisco devices?",
+    "choices": [
+      "Reference bandwidth divided by the interface bandwidth",
+      "Purely hop count, like RIP, regardless of link bandwidth",
+      "A random value assigned at boot that changes on every reload",
+      "Based only on the interface's MTU"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "In OSPFv3, what addressing forms neighbor adjacencies between routers?",
+    "choices": [
+      "Link-local IPv6 addresses, even though topology info can include global addresses",
+      "IPv4 addresses, since OSPFv3 still relies on the IPv4 stack",
+      "MAC addresses, with no IP addressing involved at all",
+      "Global unicast IPv6 addresses only, since link-local addresses cannot be used to form any adjacency under any circumstance"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What defines an OSPF 'totally stubby' area?",
+    "choices": [
+      "It blocks Type 5 external AND Type 3 summary LSAs, injecting only a default route",
+      "It can only be used as the backbone Area 0",
+      "It allows all LSA types, exactly like a normal non-stub area",
+      "It's identical to a standard stub area with no differences at all in which LSA types are blocked or permitted"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "In BGP best-path selection, which is evaluated first: Weight or Local Preference?",
+    "choices": [
+      "Weight is evaluated before Local Preference",
+      "They're evaluated simultaneously and tie-broken randomly",
+      "Neither is used in the actual best-path algorithm",
+      "Local Preference is always evaluated before Weight"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "By default, what TTL does eBGP use between directly connected neighbors, and why does it matter?",
+    "choices": [
+      "TTL is negotiated dynamically and can't be fixed to a value",
+      "TTL of 255 always, regardless of topology",
+      "TTL has no relevance, since BGP operates above the IP layer entirely",
+      "TTL of 1; multihop eBGP requires enabling 'ebgp-multihop' explicitly"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What's the primary purpose of Policy-Based Routing (PBR)?",
+    "choices": [
+      "To encrypt routed traffic through the router, like an IPsec site-to-site tunnel",
+      "To replace the routing table entirely with manually configured static routes",
+      "To perform Layer 2 switching decisions instead of Layer 3 routing",
+      "To forward based on criteria beyond destination IP, like source, application, or size"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What does the 'stratum' number represent in NTP?",
+    "choices": [
+      "The encryption strength of the NTP session, in bits of key length",
+      "The hop distance from the reference clock; stratum 0 are reference clocks, 1 are directly connected servers, and it increases per hop",
+      "The physical location of the NTP server, as geographic coordinates",
+      "The number of clients an NTP server can support simultaneously before it starts rejecting new requests past a configured limit"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Why is PTP generally preferred over NTP for sub-microsecond time accuracy?",
+    "choices": [
+      "PTP works only over serial links, never Ethernet",
+      "Both rely on software timestamping by default, so accuracy is comparable unless PTP hardware timestamping is enabled",
+      "PTP achieves much higher precision (sub-microsecond) than NTP's typical millisecond-level accuracy",
+      "NTP typically achieves better WAN accuracy than PTP over multiple router hops"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "How does PAT let multiple internal hosts share a single public IP address?",
+    "choices": [
+      "It uses source port numbers to distinguish between the internal sessions",
+      "It assigns a different public IP to each host from a pool",
+      "It requires each host to use a different VLAN for the router to distinguish sessions",
+      "It encrypts each session with a unique key per host"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "In HSRP, what are the two primary non-transitional states a router can be in for a group?",
+    "choices": [
+      "Master and Backup",
+      "Root and Alternate",
+      "Active and Standby",
+      "Primary and Secondary"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which statement correctly distinguishes VRRP from HSRP?",
+    "choices": [
+      "VRRP is an open IETF standard usable cross-vendor; it can also use a router's own real interface IP as the virtual IP",
+      "HSRP was later documented as an IETF RFC and is now the vendor-neutral option",
+      "VRRP can't support preemption, while HSRP can",
+      "They're identical protocols with different names only, since Cisco simply renamed HSRP to VRRP for its IETF submission"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What's the purpose of the RPF (Reverse Path Forwarding) check in multicast routing?",
+    "choices": [
+      "Verifies a multicast packet arrived on the interface the unicast table would use to reach the source, preventing loops",
+      "It has no relation to loop prevention, serving purely as accounting",
+      "It converts multicast traffic into unicast traffic before forwarding out any interface, eliminating replication in the tree",
+      "It encrypts multicast traffic with a key shared between source and receivers"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What's the key difference between PIM-SM (shared trees) and PIM Source-Specific Multicast (SSM)?",
+    "choices": [
+      "PIM-SM only works with IPv6, and SSM only with IPv4",
+      "Both PIM-SM and SSM build their forwarding trees exclusively through a Rendezvous Point, differing only in RP discovery",
+      "PIM-SM builds a shared tree via an RP and can switch to a source tree; SSM builds a source tree directly, requiring no RP",
+      "SSM always requires an RP, while PIM-SM never does"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "How many bits does the VLAN ID field occupy in an 802.1Q tag, and what's the usable range?",
+    "choices": [
+      "8 bits, allowing only 256 VLANs",
+      "12 bits, IDs 0-4095, with 1-4094 typically usable",
+      "4 bits, allowing only 16 VLANs total, matching the size of the original Ethernet priority field exactly",
+      "16 bits, allowing over 65,000 VLANs"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What happens to an untagged frame received on an 802.1Q trunk port, by default?",
+    "choices": [
+      "It's automatically dropped, since trunk ports never accept untagged frames",
+      "It's treated as belonging to VLAN 0 always",
+      "It causes the trunk to shut down due to a native VLAN mismatch",
+      "It's treated as belonging to the trunk's configured native VLAN"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What mitigation is commonly recommended to reduce VLAN hopping risk (double-tagging or DTP manipulation)?",
+    "choices": [
+      "Enable DTP auto-negotiation on every port to simplify configuration",
+      "VLAN hopping can't be mitigated once a trunk port is configured",
+      "Use VLAN 1 as the native VLAN on all trunks for consistency",
+      "Disable DTP negotiation statically and avoid VLAN 1 as native/management"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What does the PCP (Priority Code Point) field within an 802.1Q tag represent?",
+    "choices": [
+      "An encryption key protecting the frame's payload across an untrusted trunk",
+      "The VLAN ID duplicated for redundancy elsewhere in the same tag",
+      "A 3-bit field conveying Layer 2 QoS priority (commonly called CoS)",
+      "The sender's source MAC address, compressed into 3 bits"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "For an EtherChannel bundle to form correctly, what must generally match across member links?",
+    "choices": [
+      "Only the port numbers need to match on both switches",
+      "Only the physical cable length needs to match closely",
+      "Speed, duplex, and (if trunked) trunk mode/allowed/native VLAN must be consistent",
+      "Nothing needs to match at all; any combination of speeds and duplex settings works fine across every member link"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "How many active links does a standard Cisco EtherChannel bundle typically support?",
+    "choices": [
+      "Only 1 link, since EtherChannel is for single-link redundancy only",
+      "Up to 8 active links",
+      "Only 2 links maximum",
+      "Up to 16 active links always"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What risk arises if one side is bundled as EtherChannel while the other treats the links as individual ports?",
+    "choices": [
+      "The link will always work correctly with no issues at all",
+      "DTP automatically detects and corrects the mismatch within seconds",
+      "It can create a Layer 2 loop, confusing STP and risking a broadcast storm",
+      "Only performance is reduced, with no risk of any loop forming"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What problem does MST solve compared to running PVST+ with hundreds of VLANs?",
+    "choices": [
+      "MST requires running a completely separate spanning tree instance for every single VLAN, just like PVST+ does",
+      "MST eliminates the need for any spanning tree protocol at all",
+      "MST maps many VLANs to fewer spanning-tree instances, cutting CPU/control-plane overhead",
+      "MST can only be used with a single VLAN"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Why is BPDU Guard commonly enabled together with PortFast on access ports?",
+    "choices": [
+      "PortFast skips STP listening/learning for fast host connectivity, risky if a switch gets plugged in; BPDU Guard shuts the port down if a BPDU arrives",
+      "BPDU Guard is required for PortFast to function at all",
+      "PortFast alone already disables the port automatically on any BPDU received, so BPDU Guard is only ever needed on trunk ports facing other switches",
+      "They're never used together, since they serve unrelated purposes"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "How does RSTP convergence time compare to legacy 802.1D STP?",
+    "choices": [
+      "RSTP requires manual intervention to converge, unlike automatic 802.1D",
+      "RSTP converges much faster (often sub-second); 802.1D can take 30-50 seconds",
+      "802.1D always converges faster than RSTP in every topology",
+      "They have identical convergence times, since RSTP is just a renamed 802.1D"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What does Loop Guard protect against in an STP topology?",
+    "choices": [
+      "A non-designated port erroneously moving to forwarding after BPDUs stop arriving (unidirectional link failure)",
+      "It prevents any port from ever becoming the root port at all",
+      "It's functionally identical to BPDU Guard, differing only in the specific CLI command used to enable each feature",
+      "It only applies to trunk ports carrying VLAN 1"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "By default, which two metrics does EIGRP's composite metric primarily use (default K-values)?",
+    "choices": [
+      "Only reliability",
+      "Hop count and MTU only",
+      "Only hop count, like RIP",
+      "Bandwidth and delay"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What's the difference between an OSPF Type 1 (Router LSA) and Type 2 (Network LSA)?",
+    "choices": [
+      "A Network LSA describes external routes redistributed into OSPF",
+      "A Router LSA only exists in totally stubby areas",
+      "A Router LSA is originated by the DR to describe all routers on a multi-access segment; a Network LSA describes a single router's links",
+      "A Router LSA describes a router's own links; a Network LSA, originated by the DR, describes all routers on a multi-access segment"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What does the EIGRP 'variance' command allow?",
+    "choices": [
+      "It disables load balancing entirely, forcing traffic onto a single best path",
+      "Unequal-cost load balancing across paths within a configured variance multiple of the best metric, if they're feasible successors",
+      "It's used to change the EIGRP autonomous system number, allowing routers in different ASes to peer directly with each other",
+      "It only affects equal-cost paths, since EIGRP never load-balances unequally"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Why is DR/BDR election needed on an OSPF broadcast segment but not on a point-to-point link?",
+    "choices": [
+      "DR/BDR election exists purely for historical reasons and serves no functional purpose on any modern switching or routing platform in use today",
+      "Without a DR, every router on a multi-access segment would fully adjacency with every other, flooding excess LSAs; the DR/BDR centralizes this",
+      "DR/BDR election is only relevant for EIGRP, not OSPF",
+      "It also happens on point-to-point links, just assigned by higher router ID"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What's the effect of configuring 'passive-interface' on an OSPF-enabled interface?",
+    "choices": [
+      "It removes the interface's network from being advertised in any LSA at all",
+      "It disables IP routing on that interface entirely",
+      "It forces the interface to become the DR regardless of priority",
+      "OSPF stops sending/receiving hellos there, but still advertises the network in LSAs"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "On which OSPF network types does DR/BDR election happen, versus not?",
+    "choices": [
+      "It occurs on broadcast and NBMA types; NOT on point-to-point, since only 2 routers are involved",
+      "It only occurs on point-to-point networks",
+      "It occurs on all network types without exception",
+      "DR/BDR election rarely depends on OSPF network type, since OSPF always forms full adjacencies on every segment type"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Where is OSPF inter-area summarization configured, versus external-route summarization?",
+    "choices": [
+      "OSPF doesn't support any form of route summarization",
+      "Both are only configurable on the backbone Area 0 router",
+      "Inter-area on the ABR; external routes on the ASBR",
+      "Inter-area on the ASBR via 'area range'; external on the ABR via 'summary-address'"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What does the OSPFv3 'address family' (AF) feature allow?",
+    "choices": [
+      "It removes IPv6 support entirely, converting OSPFv3 to IPv4-only",
+      "It makes OSPFv2 fully obsolete for IPv4 in any deployment",
+      "A single OSPFv3 process supports both IPv4 and IPv6 unicast topologies",
+      "It's used only for authentication, unrelated to IPv4/IPv6 separation"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What's the primary purpose of the BGP AS_PATH attribute?",
+    "choices": [
+      "It only records the next-hop IP address of the neighbor that most recently advertised that particular route to the local router",
+      "It encrypts BGP updates between peers",
+      "It has no impact on best-path selection, purely informational",
+      "It records the AS sequence traversed, for loop prevention and as a best-path factor"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What's the default administrative distance difference between eBGP and iBGP on Cisco?",
+    "choices": [
+      "eBGP 20, iBGP 200 — eBGP preferred over iBGP (and most IGPs) by default",
+      "AD doesn't apply to BGP at all; BGP always overrides everything",
+      "iBGP has a lower AD than eBGP, so iBGP is preferred",
+      "Both have the same AD of 20, equally preferred"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What's required for two routers to establish an eBGP neighbor relationship?",
+    "choices": [
+      "They must use IGP metrics identical to each other before any eBGP session can even be established",
+      "They must always be in the same AS number, like iBGP peers",
+      "Different AS numbers, and typically directly reachable (one hop, unless multihop configured)",
+      "No AS configuration at all; eBGP determines it automatically"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What's the purpose of BGP route aggregation ('aggregate-address')?",
+    "choices": [
+      "Combines multiple specific prefixes into one summarized prefix advertised to neighbors",
+      "It disables the advertisement of any routes at all, effectively creating a full BGP route filter",
+      "Splits a single prefix into many more-specific ones automatically",
+      "Encrypts BGP route advertisements between neighboring ASes"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "In a PBR route-map, what's a typical 'match' criterion for identifying traffic?",
+    "choices": [
+      "PBR route-maps only support matching on VLAN ID",
+      "An access-list matching source addresses, or packet length, among other criteria",
+      "PBR route-maps can only match on destination IP address, exactly like normal routing, with no added flexibility",
+      "PBR can't use access-lists as match criteria at all"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Why is NTP authentication (MD5/SHA keys) recommended in a production network?",
+    "choices": [
+      "It's required for NTP to function at all, even in a lab with no external source",
+      "It prevents a malicious source from injecting false time, which could disrupt log correlation or certificate validation",
+      "It encrypts all traffic through the router, not just NTP, for every protocol",
+      "It encrypts the NTP time value itself so an eavesdropper can't read it, but doesn't protect against a spoofed source"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What's the role of the 'grandmaster clock' in a PTP domain?",
+    "choices": [
+      "The primary time reference for the whole domain, from which all other clocks sync",
+      "Any client device receiving time, regardless of its position in the hierarchy",
+      "A backup clock that only activates if all other clocks fail",
+      "It performs no synchronization function, only passive monitoring"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What's the difference between Static NAT and Dynamic NAT?",
+    "choices": [
+      "They're functionally identical, differing only in syntax",
+      "Static creates a fixed one-to-one mapping; Dynamic maps from a pool on a first-come basis, no fixed mapping",
+      "Static NAT selects an address from a pool first-come, while Dynamic NAT always maps a host to one fixed address",
+      "Static can only be used with IPv6, Dynamic only with IPv4"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What does 'inside local' refer to, as opposed to 'inside global'?",
+    "choices": [
+      "'Inside local' and 'inside global' both refer to addresses on the external network, differing only in whose interface it happens to be",
+      "'Inside global' refers only to an external host's address, a distinction that only applies under PAT",
+      "These terms only apply to IPv6 NAT, not IPv4",
+      "'Inside local' is the internal host's address as seen in the private network; 'inside global' is that same host's translated address as seen externally"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What's the standard virtual MAC address format used by HSRP v1 for a group?",
+    "choices": [
+      "FFFF.FFFF.FFFF, the standard broadcast MAC",
+      "A completely random MAC generated at each failover",
+      "0000.0C07.ACxx, where 'xx' is the HSRP group number in hex",
+      "The active router's real burned-in MAC, with no virtual MAC"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Regarding default preemption, how do HSRP and VRRP differ?",
+    "choices": [
+      "In VRRP, preemption is enabled by default; in HSRP, it's disabled and must be configured",
+      "Both disable preemption by default, with no differences",
+      "Neither protocol supports preemption at all",
+      "In HSRP, preemption is enabled by default and takes effect immediately once a higher-priority router comes back online"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What's the purpose of IGMP?",
+    "choices": [
+      "It's used to encrypt multicast traffic between the source and every receiver participating in that particular group session",
+      "It lets hosts inform their local router which multicast groups they want, so the router knows where to forward",
+      "It only operates router-to-router, never host-to-router",
+      "It replaces the need for PIM entirely across a routed network"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What's the purpose of MSDP?",
+    "choices": [
+      "It's used only within a single PIM-SM domain, never between domains, making it purely an intra-domain protocol",
+      "It lets RPs in different PIM-SM domains share info about active sources, enabling inter-domain discovery",
+      "It replaces PIM entirely, eliminating the need for any RP",
+      "It's used for IGMP snooping on Layer 2 switches only"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "How does PBR's forwarding decision compare to standard destination-based routing?",
+    "choices": [
+      "PBR only functions on Layer 2 switches, having no applicability to any Layer 3 router configuration",
+      "PBR requires BGP configured before any route-map can apply",
+      "PBR only considers destination IP, same as normal routing",
+      "PBR can forward based on source, size, or protocol, overriding the routing table lookup"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "In a PBR route-map, how does 'set ip next-hop' differ from 'set ip default next-hop'?",
+    "choices": [
+      "They're functionally identical, differing only in keyword order",
+      "'set ip default next-hop' overrides BGP routes only, having no effect on static, connected, or any other route in the table",
+      "'next-hop' only works with static routes, not dynamic protocols",
+      "'next-hop' forwards unconditionally when matched; 'default next-hop' is only a fallback when no route exists"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "On which interface direction is PBR typically applied with 'ip policy route-map'?",
+    "choices": [
+      "Only on loopback interfaces, the only ones PBR supports",
+      "Outbound, after the routing table lookup already picked the next hop",
+      "Globally to the router, affecting every packet regardless of interface",
+      "Inbound, before the normal routing table lookup is performed"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Finance's subnet (10.10.10.0/24) must always exit via ISP-A; everything else uses the default via ISP-B. Which technology fits, without changing routing for other traffic?",
+    "choices": [
+      "OSPF redistribution between ISP-A's and ISP-B's separate domains",
+      "VRRP load-balancing between ISP-A and ISP-B by priority",
+      "A static default route pointing all traffic at ISP-A",
+      "PBR matching source address 10.10.10.0/24"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What distinguishes PAT from standard dynamic NAT?",
+    "choices": [
+      "PAT translates only the destination address, never the source, the opposite of how it actually operates on a router",
+      "PAT lets multiple hosts share one public IP by also translating the Layer 4 port",
+      "PAT requires a one-to-one mapping, exactly like static NAT",
+      "PAT only works with UDP, having no TCP support"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Why must both an 'ip nat inside' and 'ip nat outside' interface be configured for NAT to work?",
+    "choices": [
+      "Only 'ip nat inside' needs configuring; the router automatically infers 'outside' from its current default route",
+      "NAT works identically with no interface designation needed at all",
+      "These commands configure DNS resolution, unrelated to interface direction",
+      "They tell the router which interfaces face the private vs. public network, needed to determine translation direction"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which statement about static NAT is correct?",
+    "choices": [
+      "It always requires PAT to function, since static NAT cannot operate independently on a Cisco router",
+      "It creates a permanent one-to-one mapping, allowing outside hosts to initiate connections inward",
+      "It creates a temporary mapping only when traffic starts from inside",
+      "It can't be used for servers reachable from the internet"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "In HSRP, which router becomes the Active router by default?",
+    "choices": [
+      "The router with the lowest priority value",
+      "Whichever router boots up last, regardless of its configured priority value or interface IP address at the time",
+      "The highest priority (default 100); ties broken by highest interface IP",
+      "The router with the lowest IP address, as tiebreaker only"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Unlike HSRP (Cisco proprietary), what key characteristic does VRRP have?",
+    "choices": [
+      "VRRP requires a dedicated virtual IP separate from all physical interfaces, like HSRP always does",
+      "VRRP doesn't support preemption, unlike HSRP which enables it by default",
+      "VRRP is an IETF standard and can use a group router's real interface IP as the virtual IP",
+      "VRRP only supports 2 routers per group, unlike HSRP"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Besides static RP configuration, what dynamic RP discovery mechanisms exist in PIM Sparse Mode?",
+    "choices": [
+      "RP discovery is always handled by OSPF flooding RP info as a special LSA type, with no dedicated PIM-native mechanism",
+      "Auto-RP (Cisco-proprietary) and BSR (standards-based) let routers learn the active RP dynamically",
+      "Only DHCP can dynamically assign an RP address",
+      "Dynamic RP discovery isn't possible; static is the only method"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "In PIM Sparse Mode, what's the role of the Rendezvous Point (RP)?",
+    "choices": [
+      "It's only used in PIM Dense Mode, with no role in Sparse Mode",
+      "A meeting point where sources register and receivers initially join, before possibly shifting to a shortest-path tree",
+      "It replaces the need for IGMP entirely, since receivers register directly with the RP instead of their local multicast router",
+      "It's the only device allowed to send multicast traffic"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What does an NTP stratum value of 16 signify?",
+    "choices": [
+      "By convention, that the device is unsynchronized, not 16 hops away",
+      "Values above 15 are invalid and rejected outright",
+      "The highest possible precision, better than stratum 1",
+      "It's reserved specifically for GPS-based reference clocks"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What does a PTP 'domain number' identify, and why run multiple domains?",
+    "choices": [
+      "The physical cable length PTP messages can travel before needing a repeater",
+      "Only one PTP domain can ever exist per organization",
+      "A domain groups PTP clocks syncing under one grandmaster; multiple domains let independent groups keep separate sync on the same network",
+      "The domain number sets the priority1 value for the Best Master Clock Algorithm, directly shifting which clock gets elected grandmaster"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which statement about LACP EtherChannel modes is correct?",
+    "choices": [
+      "Setting both ends to 'active' won't form a channel; LACP needs one passive side",
+      "LACP requires PAgP enabled first on both switches",
+      "'passive' mode actively sends LACP packets to initiate negotiation",
+      "A channel forms if at least one side is 'active'; two 'passive' sides never form one"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "When an IP phone and PC share a switch port (phone in the middle), how does 802.1Q trunking commonly apply there?",
+    "choices": [
+      "This scenario requires the port to become a completely unrestricted 802.1Q trunk carrying every VLAN configured anywhere",
+      "It's configured as a limited multi-VLAN access port (voice VLAN + data VLAN), with the phone tagging its own voice traffic",
+      "IP phones can never share a port with a PC; each needs its own cable",
+      "The PC's traffic must be tagged with the voice VLAN ID too"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which show command verifies an interface's trunking status, native VLAN, and allowed VLAN list?",
+    "choices": [
+      "'show interfaces trunk', listing native VLAN, allowed VLANs, and active VLANs on the trunk",
+      "'show spanning-tree vlan 1' only shows STP topology for VLAN 1 and doesn't display allowed-VLAN configuration",
+      "'show vlan brief', which lists access ports, not trunk details",
+      "'show mac address-table', which shows learned MACs, not trunk status"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What's the relationship between a trunk's 'allowed VLAN' list and the switch's VLAN database?",
+    "choices": [
+      "A VLAN generally must exist in the VLAN database before being meaningfully carried on a trunk's allowed list",
+      "The VLAN database only needs configuring on the VTP server switch",
+      "Listing a VLAN as allowed on a trunk automatically creates it in the database",
+      "There's no relationship between the two; a trunk can carry any VLAN ID whether or not it exists in the switch's config"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What does the 'switchport trunk pruning vlan' command do, where VTP pruning is used?",
+    "choices": [
+      "It is only relevant on Layer 3 routed interfaces and cannot be applied to a Layer 2 trunk port at all under any configuration",
+      "It restricts which VLANs are eligible for automatic VTP pruning on that trunk",
+      "It defines that trunk's native VLAN for untagged traffic",
+      "It immediately removes the listed VLANs from the allowed-VLAN list"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "For a Layer 3 EtherChannel, where is IP addressing applied — the Port-channel interface or the members?",
+    "choices": [
+      "A Layer 3 EtherChannel can't have an IP address anywhere at all",
+      "The Port-channel and its members must be in two different VRFs always",
+      "IP addressing goes on the logical Port-channel interface itself, not each member",
+      "IP addressing must be configured identically on every physical member, never the Port-channel"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What availability benefit does Cross-Stack EtherChannel (StackWise/VSS-based) provide over a single-switch bundle?",
+    "choices": [
+      "Cross-stack EtherChannel allows member links on separate switches only when those switches run completely independent, unsynchronized control planes",
+      "It's for wireless AP redundancy, with no application to wired links",
+      "It eliminates the need for physical cabling between the two switches",
+      "Member links can terminate on two physically separate switches acting as one, so one chassis failing doesn't take down the whole bundle"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What's a recommended practice for the physical diversity of EtherChannel member links, when availability matters?",
+    "choices": [
+      "Physical diversity has little bearing, since member links are treated identically",
+      "EtherChannel prevents placing members on different line cards entirely",
+      "Best practice treats line-card placement as having negligible impact, since a modular chassis reroutes a failed card's traffic internally",
+      "Spread members across different line cards/paths so one hardware fault doesn't take down every member link at once"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "How does RSTP's proposal/agreement mechanism enable faster convergence than 802.1D's timer-based transitions?",
+    "choices": [
+      "It has nothing to do with convergence speed, existing purely for logging",
+      "A switch proposes its port become designated/forwarding and gets an explicit agreement back, skipping the fixed listening/learning delays",
+      "It only functions on the Root Bridge, with no effect elsewhere",
+      "RSTP achieves faster convergence by disabling all STP calculations entirely, forwarding on every port unconditionally with zero loop prevention at all"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What's a 'backup port' role in RSTP, and when does it typically appear?",
+    "choices": [
+      "Simply another name for the Root Port, fully interchangeable",
+      "Backup ports only existed in 802.1D and were removed from RSTP entirely",
+      "A completely separate physical switch kept powered off in a storage closet as a spare, manually swapped in if the primary fails",
+      "A non-designated role appearing when a switch has two ports on the same shared segment, ready to take over the designated role"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "How does 'err-disable recovery' help after a port is shut down by BPDU Guard or UDLD?",
+    "choices": [
+      "It auto re-enables the port after a configured timeout, cutting the need for manual intervention each time",
+      "Enabling err-disable recovery also raises the violation threshold, tolerating several more events before shutting down again",
+      "It lowers the severity of the violation so future events are only logged",
+      "It disables the affected port forever, with no way to re-enable it"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What's the role of the 'successor' route in EIGRP's DUAL algorithm?",
+    "choices": [
+      "It's always a backup-only route, never installed in the routing table",
+      "A successor is selected based only on the lowest hop count to the destination, with the composite metric used only as a tiebreaker when hop counts tie",
+      "The route with the lowest composite metric, actually installed and used for forwarding, while a feasible successor is kept as backup",
+      "EIGRP doesn't use the term 'successor' at all; that's exclusive to OSPF"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What Feasibility Condition must a backup route satisfy in EIGRP to count as a feasible successor?",
+    "choices": [
+      "There's no such condition; any advertised route is accepted automatically",
+      "It only applies to OSPF's SPF calculation, with no EIGRP equivalent",
+      "The neighbor's advertised distance to the destination must be strictly less than the local router's own feasible distance",
+      "The Feasibility Condition requires the backup route to have an identical metric to the successor route in every single case"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "How does EIGRP behave when a successor fails and no feasible successor exists?",
+    "choices": [
+      "It enters 'Active' state and queries neighbors for an alternate loop-free path before recomputing",
+      "It marks the routing process failed and requires a full reboot",
+      "It silently drops all traffic to that destination forever",
+      "EIGRP always has a feasible successor pre-computed for every destination, making this active-state scenario unsupported"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Why must every OSPF router in an area have an identical LSDB before SPF gives a consistent, loop-free view?",
+    "choices": [
+      "OSPF routers synchronize LSDBs only at initial adjacency formation, then each router's LSDB evolves independently afterward",
+      "SPF builds each router's tree from the same topology data; inconsistent LSDBs could produce disagreeing trees and loops/blackholes",
+      "OSPF doesn't use an LSDB at all; that's exclusive to EIGRP",
+      "LSDB sync only matters across different areas, not within one"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "How does EIGRP's 'variance' unequal-cost load balancing differ from OSPF's typical equal-cost-only balancing?",
+    "choices": [
+      "OSPF natively supports unequal-cost load balancing by default in every implementation and platform, while EIGRP only ever supports equal-cost",
+      "Neither protocol can load-balance across more than one path",
+      "Variance in EIGRP disables load balancing entirely",
+      "Variance lets EIGRP balance across feasible-successor paths within a metric multiple of the best; standard OSPF only balances equal-cost paths"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Why might an org prefer OSPF over EIGRP in a multi-vendor environment?",
+    "choices": [
+      "Because EIGRP was published as an informational RFC, most non-Cisco vendors have since fully implemented EIGRP too",
+      "Multi-vendor environments must always use RIP instead of either protocol",
+      "It mainly comes down to licensing cost, not protocol design",
+      "OSPF is an open IETF standard implemented by nearly every vendor; EIGRP remains predominantly Cisco-centric"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What must generally match between two OSPF neighbors, beyond the same subnet, to fully adjacency?",
+    "choices": [
+      "Both routers need the identical IOS/NX-OS software train and version",
+      "Only hello/dead timers matter; area ID and authentication only matter after adjacency is up",
+      "Only the router's hostname needs to match",
+      "Area ID, hello/dead timers, authentication, and MTU (if checked) generally need to match"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What's the OSPF 'router-id', and how is it determined if not manually configured?",
+    "choices": [
+      "A randomly generated value that changes every reboot",
+      "Derived from the chassis serial number whenever a loopback exists",
+      "A unique 32-bit identifier; if unconfigured, typically the highest loopback IP, or else the highest active physical interface IP",
+      "Every router within the same OSPF area must have a router-id that falls within that specific area configured address range"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What does the OSPF 'network' command do (or enabling OSPF directly under an interface)?",
+    "choices": [
+      "It configures static routes, with little relevance to dynamic OSPF",
+      "It specifies which interfaces (by IP within the range) participate in OSPF, enabling adjacencies and advertising their networks",
+      "It controls adjacencies only; advertising the subnet needs 'redistribute connected' separately",
+      "Every interface on a router automatically participates in OSPF the moment the router ospf process is created on that device"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Why configure an OSPF interface's network type as 'point-to-point' on a two-router segment?",
+    "choices": [
+      "Point-to-point is only valid with more than ten connected routers",
+      "DR/BDR election always improves convergence on a two-router segment",
+      "Network type configuration has little effect on DR/BDR election regardless of how many routers share that segment",
+      "With only two routers, DR/BDR election serves no purpose, so point-to-point skips it and speeds convergence"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What's the purpose of configuring OSPF authentication (plaintext, MD5, or newer) on an interface/area?",
+    "choices": [
+      "OSPF authentication encrypts all user data traffic through the router, providing confidentiality beyond just routing updates",
+      "It verifies OSPF packets come from a legitimate neighbor with the correct key, blocking rogue devices",
+      "It's required before any interface can even get an IP address",
+      "Authentication has no security purpose, existing only for licensing"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "How does an NSSA differ from a regular stub area regarding local route redistribution?",
+    "choices": [
+      "NSSA differs from a stub area only in permitting Type 3 summary LSAs through unfiltered, while still blocking all external redistribution",
+      "NSSA configuration is only possible on the backbone Area 0",
+      "An NSSA lets a local ASBR redistribute external routes via Type 7 LSAs, translated to Type 5 by the ABR; a stub area allows none",
+      "An NSSA blocks all LSAs entirely, including intra-area ones"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What's the significance of the ABR role in a multi-area OSPF design?",
+    "choices": [
+      "An ABR can only exist on a router with interfaces in exactly one area",
+      "Every OSPF router is automatically considered an ABR, with no distinction",
+      "A router with interfaces in two or more areas, summarizing/translating routes between them via Type 3 LSAs",
+      "ABR refers specifically to a router performing external redistribution into OSPF, which is elsewhere called an ASBR"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which command summarizes a range of inter-area routes on an OSPF ABR into a single Type 3 LSA?",
+    "choices": [
+      "'redistribute static', which only injects static routes with no summarization",
+      "'passive-interface default', which summarizes routes into a /24 by default",
+      "'area &lt;id&gt; range &lt;network&gt; &lt;mask&gt;', summarizing that area's routes into one LSA",
+      "'ip summary-address eigrp', an EIGRP-only command with no OSPF equivalent"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "After Weight and Local Preference, which BGP attribute is typically evaluated next?",
+    "choices": [
+      "The physical cable color of the interface",
+      "BGP jumps directly to random selection after Weight",
+      "AS_PATH length: the shortest AS_PATH is generally preferred",
+      "The destination port number of the traffic"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What does the BGP 'Origin' attribute indicate, and what are its three values?",
+    "choices": [
+      "Origin reflects which regional internet registry originally allocated the prefix block, set automatically from its address range",
+      "How the prefix entered BGP: IGP (via 'network', most preferred), EGP (legacy), or Incomplete (redistribution, least preferred)",
+      "It's evaluated only after MED and AS-path, one of the last tiebreakers",
+      "The encryption algorithm protecting the BGP session"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What's the purpose of the BGP MED attribute?",
+    "choices": [
+      "Higher MED is preferred only if 'bgp always-compare-med' is set; otherwise lower is preferred",
+      "MED only exists in iBGP updates and is always stripped crossing an eBGP boundary",
+      "A hint suggesting which of multiple entry points into an AS is preferred (lower MED preferred)",
+      "MED is only relevant to iBGP and never exchanged over eBGP"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Why does BGP by default only compare MED between routes from the same neighboring AS?",
+    "choices": [
+      "BGP always compares MED across every route from every AS on the internet",
+      "Each AS sets MED independently, so comparing across unrelated ASes wouldn't be meaningful",
+      "MED has no comparison-scope restriction; this default doesn't actually exist",
+      "MED is compared only between routes learned over eBGP sessions, and disregarded entirely for routes learned via iBGP from route reflectors"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Why must iBGP routers within an AS maintain a full mesh (absent route reflectors/confederations)?",
+    "choices": [
+      "Full-mesh only applies to an AS with a single router",
+      "BGP won't re-advertise a route learned via iBGP to another iBGP peer, so without a full mesh some routers might never receive external routes",
+      "The requirement exists purely for historical documentation reasons",
+      "iBGP routers only need to peer with the AS's designated route reflector, which auto-establishes transitive peering for every other client"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "In a PBR route-map with multiple numbered sequences, how does the router process them?",
+    "choices": [
+      "All matching sequences' actions are combined and applied cumulatively to the packet",
+      "Only the very last sequence number is ever evaluated",
+      "Sequences are evaluated in purely random order for each packet",
+      "Sequences are evaluated in numerical order; the first match's actions apply, like an ACL"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What does the PBR action 'set ip precedence'/'set ip dscp' let an admin do, combined with a match criterion?",
+    "choices": [
+      "It immediately overrides the routing table for every packet, matched or not",
+      "These commands only permanently disable QoS marking on all traffic",
+      "PBR can also mark QoS (DSCP/precedence) on matching traffic, combining redirect and marking in one policy",
+      "'set ip precedence' and 'set ip dscp' only take effect on traffic also redirected via 'set ip next-hop' in that same sequence"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Why is PBR evaluated before the router consults its normal routing table (RIB)?",
+    "choices": [
+      "The order between PBR and the RIB is entirely random on every packet",
+      "PBR must override the default decision, so it's checked first — checking the RIB first would defeat the point of redirecting traffic",
+      "PBR is evaluated after an initial RIB lookup determines the outbound interface, only overriding the next-hop while leaving that interface unchanged",
+      "PBR and the RIB are evaluated independently with no interaction at all"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "How does 'ip local policy route-map' differ from 'ip policy route-map' on an interface?",
+    "choices": [
+      "'local policy' applies PBR to traffic the router itself originates (like router-sourced pings); the interface command applies to transit traffic",
+      "It applies to traffic that both originates from and transits through the router simultaneously, at the exact same instant in time",
+      "They're completely identical commands, just supported in different IOS versions",
+      "'local policy' only applies to traffic sourced from loopback interfaces"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Why use an extended ACL rather than a standard ACL as a PBR route-map's match criterion?",
+    "choices": [
+      "Standard ACLs can match on both source and destination address pairs, covering most PBR cases without an extended ACL",
+      "Extended ACLs offer no additional matching capability over standard ones",
+      "PBR route-maps can only reference standard ACLs, not extended ones",
+      "Extended ACLs match on destination IP, protocol, and port too, enabling much more specific traffic redirection"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which command verifies which PBR route-map is applied to an interface, and matched-traffic stats?",
+    "choices": [
+      "'show vlan brief' is the only command showing PBR application status",
+      "'show interfaces status' displays PBR route-map statistics directly alongside interface link status, with no separate command needed",
+      "'show ip policy' shows the applied route-map per interface; 'show route-map &lt;name&gt;' shows per-sequence match counters",
+      "PBR stats are only visible via SNMP polling, never through the CLI"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Why does NTP query multiple time servers rather than relying on just one?",
+    "choices": [
+      "It has no effect on accuracy; NTP simply uses whichever server responds fastest",
+      "NTP can only ever query a single time source",
+      "It compares responses, discards outliers/falsetickers, and picks the most statistically reliable subset",
+      "NTP averages the time from every reachable server weighted only by stratum, without evaluating offset or dispersion"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What's the purpose of 'ntp master' on a Cisco device in an isolated network with no external time source?",
+    "choices": [
+      "'ntp master' configures the device as stratum 0, the exact same designation used for a directly attached atomic or GPS reference clock itself",
+      "It disables time sync for every other device, the opposite of its purpose",
+      "It lets the device act as an authoritative local time source, giving the isolated network a common reference even without external reachability",
+      "It requires an active internet connection at all times, failing in air-gapped networks"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which show command verifies NTP sync status, stratum level, and the current server?",
+    "choices": [
+      "NTP synchronization status is verified using 'show running-config | include ntp', displaying the currently negotiated stratum level live",
+      "'show ntp status' (and/or 'show ntp associations') shows sync state, stratum, and associations",
+      "'show clock detail' is the only command showing NTP sync/stratum info",
+      "'show ip route' displays NTP status alongside the routing table"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Why does NAT/PAT complicate protocols (like older FTP or SIP) that embed address/port info in the payload?",
+    "choices": [
+      "Standard NAT only rewrites IP/TCP/UDP headers, not the payload, so embedded addressing stays untranslated and inconsistent unless an ALG fixes it up",
+      "NAT automatically rewrites any IP pattern found in the payload by default",
+      "Application-layer protocols embedding addressing in their payload are entirely unaffected by NAT, since only header fields are ever inspected",
+      "This only affects UDP-based protocols, not TCP"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What does 'standby &lt;group&gt; priority &lt;value&gt;' do, and what's the default HSRP priority?",
+    "choices": [
+      "A priority of 90 gives stronger preference to become Active than 110",
+      "HSRP has no default priority; it must always be manually configured",
+      "Active router election is determined primarily by the numerically lowest interface IP address, with priority as tiebreaker",
+      "It sets the group's priority; higher value means stronger preference to become Active; default is 100"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What happens to an 802.1Q tag when a frame moves from a trunk port to an access port for that same VLAN?",
+    "choices": [
+      "The tag stays intact and is forwarded exactly as received",
+      "The switch strips the tag before forwarding out the access port",
+      "The switch converts the tag into an MPLS label",
+      "The frame is dropped, since access ports never accept tagged frames"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Why check 'show interfaces trunk' on both ends of a link when troubleshooting, not just one side?",
+    "choices": [
+      "A trunk's behavior depends on both ends agreeing (native VLAN, allowed VLANs); checking one side could miss a mismatch",
+      "Checking both ends of a trunk link is only relevant when troubleshooting a routing protocol issue, not a Layer 2 problem",
+      "The output is always identical on both ends regardless of configuration",
+      "Trunk config only ever needs verifying on one side, since IOS auto-syncs it"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which command displays EIGRP's topology table, including successors and feasible successors?",
+    "choices": [
+      "'show cdp neighbors', showing Layer 2 neighbor info unrelated to EIGRP",
+      "'show ip protocols' only, which never shows per-destination topology data",
+      "'show ip eigrp topology', listing each destination's feasible distance and successor status",
+      "'show ip route eigrp' lists only the routes actually installed, without showing feasible successors or reported distances"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Why does EIGRP converge very quickly when a feasible successor already exists for a failed route?",
+    "choices": [
+      "Since it was already validated loop-free, EIGRP promotes it to successor immediately, with no query needed",
+      "EIGRP has no concept of using a pre-computed backup route; every single route change requires a full recalculation",
+      "A feasible successor can only be used after a fixed delay of several minutes",
+      "EIGRP still waits for the hold timer to expire before promoting it"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What does an OSPF Router LSA's age field track, and what happens at MaxAge without a refresh?",
+    "choices": [
+      "Each router measures age from when it received the LSA, not when originated",
+      "Age only applies to External (Type 5) LSAs, not Router LSAs",
+      "LSA age primarily affects SPF calculation priority rather than database retention; every LSA persists indefinitely regardless",
+      "Age tracks time since origination/refresh; at MaxAge (~3600s) without refresh, the LSA is flushed"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What does 'show ip ospf neighbor' State column (e.g. FULL, 2WAY, INIT) indicate?",
+    "choices": [
+      "'INIT' means the adjacency has already fully synchronized",
+      "It only ever reports UP or DOWN, collapsing all intermediate stages",
+      "State reflects the OSPF network type configured, not adjacency progress",
+      "The current stage of neighbor formation; FULL means fully synchronized LSDBs"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Why might two OSPF routers get stuck at EXSTART or EXCHANGE and never reach FULL?",
+    "choices": [
+      "Only an unplugged cable can cause this, never a config mismatch like MTU",
+      "A common cause is an MTU mismatch, dropping database description packets during exchange",
+      "These are transient logging entries only shown for a few seconds; the neighbor is actually already FULL",
+      "These states mainly reflect whether the OSPF process IDs match"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What does 'show ip ospf interface' display for verifying interface-level OSPF config?",
+    "choices": [
+      "It only displays interfaces NOT running OSPF, excluding OSPF-enabled ones",
+      "Per-interface area, network type, cost, timers, DR/BDR status, and neighbor count",
+      "MTU and bandwidth only, without area assignment or DR/BDR status",
+      "Only Layer 1/2 stats like speed/duplex; OSPF fields need the 'detail' keyword"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Why must the OSPF area assigned to an interface match on both ends for an adjacency to form?",
+    "choices": [
+      "Adjacencies form per-area; a mismatch means hello parameters are considered inconsistent, so they refuse to adjacency",
+      "Area assignment is only relevant for OSPFv3, not OSPFv2",
+      "A mismatch is silently corrected, using whichever area has the lower router-id",
+      "OSPF area assignment has little bearing on adjacency formation; mismatched routers on the same link still form a full adjacency"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Why configure OSPF with BFD in addition to standard hello/dead timers?",
+    "choices": [
+      "BFD always disables OSPF's own hello/dead timer mechanism entirely",
+      "BFD has little applicability to detecting OSPF neighbor/link failure",
+      "BFD detects failures in tens/hundreds of milliseconds, triggering OSPF to react faster than waiting for missed hellos",
+      "BFD and OSPF hello/dead timers detect exactly the same failure condition using an identical mechanism, with zero added benefit"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Why is understanding OSPF LSA types important when troubleshooting a missing route?",
+    "choices": [
+      "There's only a single LSA type in OSPF, making this concept inapplicable",
+      "LSA type mainly affects routing table formatting like O or O IA labels, but every type floods and filters identically everywhere regardless of scope",
+      "LSA type only matters for OSPFv3, not OSPFv2",
+      "Each LSA type propagates differently (some confined to an area, others cross boundaries); knowing which one should carry a route narrows down where to look"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which command verifies a BGP neighbor's current state (e.g. Idle, Active, Established)?",
+    "choices": [
+      "'show ip bgp neighbors' primarily displays negotiated capabilities and timers, but never reports the actual session state",
+      "'show interfaces status' shows BGP state alongside interface link status",
+      "'show ip bgp summary', listing each neighbor's session state or received prefix count if Established",
+      "BGP state can never be verified via CLI; only inferred from the routing table"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What does 'jitter' mean specifically in NTP time synchronization accuracy?",
+    "choices": [
+      "NTP jitter specifically measures the round-trip delay variation of the packets themselves as they cross the network infrastructure",
+      "The variability in offset measurements between local clock and reference source across sync exchanges, used to weigh source trust",
+      "It always indicates a hardware failure requiring physical replacement",
+      "It's calculated once at boot from oscillator quality and held constant afterward"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which command shows the currently active NAT translation table entries?",
+    "choices": [
+      "'show ip route' displays NAT translations alongside routing entries",
+      "'show ip nat translations', listing active inside/outside address mappings",
+      "'show ip nat statistics', showing aggregate counters but not individual mappings",
+      "NAT entries can never be viewed via CLI, only inferred from interface counters"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Why does a dynamic NAT/PAT entry typically have an idle timeout?",
+    "choices": [
+      "Timeout only applies to static NAT, never dynamic NAT/PAT",
+      "Removing stale entries frees up the finite pool of translated addresses/ports for new sessions",
+      "The idle timeout mainly exists to satisfy stateful-firewall session-table conventions inherited from early implementations, not to free resources",
+      "Entries never expire and persist for the router's entire uptime"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which load-balancing methods can GLBP use to distribute client requests among AVFs?",
+    "choices": [
+      "Only time-of-day based, with no other method",
+      "Entirely random, with no configurable method",
+      "Only round-robin, with no configurable alternative",
+      "Round-robin, weighted, and host-dependent"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Why configure HSRP 'track' with a priority decrement larger than the default 10, with only two routers?",
+    "choices": [
+      "The decrement size mainly affects how fast the peer notices the change, not whether the value drops below the peer's",
+      "A larger decrement disables HSRP tracking entirely for that interface",
+      "A larger decrement ensures the reduced priority definitively drops below the peer's, guaranteeing failover",
+      "Any decrement larger than 10 is invalid syntax and rejected by IOS"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What does VRRP's 'Master' role correspond to in HSRP terminology?",
+    "choices": [
+      "HSRP's 'Active' role — the router forwarding traffic for the group's virtual IP",
+      "HSRP's 'Listen' state, since Master only monitors advertisements",
+      "Master has no HSRP equivalent, since HSRP has no active-forwarding concept",
+      "VRRP has no Active/Standby equivalent at all"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Why use different HSRP/VRRP groups (different active routers) per VLAN on the same distribution switch pair?",
+    "choices": [
+      "A router can hold Active for multiple groups only if they share the same subnet",
+      "It spreads uplink forwarding load more evenly across both distribution switches",
+      "Varying the active router per VLAN disables interface tracking on those groups",
+      "It mainly simplifies STP root bridge placement per VLAN"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which command views the current multicast routing table (mroute) on a Cisco router?",
+    "choices": [
+      "'show ip pim neighbor', listing PIM neighbors but not the (S,G)/(*,G) entries",
+      "'show vlan brief' displays the multicast routing table directly alongside VLAN-to-port assignments, with no separate command needed",
+      "'show ip mroute', displaying active (S,G) and (*,G) entries with incoming/outgoing interfaces",
+      "The mroute table can never be viewed via CLI, only inferred from packet captures"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which factors does a router evaluate, in order, when choosing the best route to install in the routing table? (Select three)",
+    "choices": [
+      "Administrative distance",
+      "Prefix length (longest match)",
+      "Router ID",
+      "Metric"
+    ],
+    "answers": [
+      0,
+      1,
+      3
+    ]
+  },
+  {
+    "question": "In the output of 'show ip route', which code letter identifies a static route?",
+    "choices": [
+      "C",
+      "D",
+      "S",
+      "O"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which command correctly configures a static route to network 10.10.10.0/24 via next-hop 20.20.20.2?",
+    "choices": [
+      "ip route 10.10.10.0 255.255.255.0 20.20.20.2",
+      "route 10.10.10.0 255.255.255.0 20.20.20.2",
+      "ip static-route 10.10.10.0 255.255.255.0 20.20.20.2",
+      "static route 10.10.10.0 255.255.255.0 20.20.20.2"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "If a router learns the same destination network via both OSPF and RIP, which route does it install by default?",
+    "choices": [
+      "Both routes, load-balanced equally",
+      "The OSPF route, since OSPF's default administrative distance (110) is lower than RIP's (120)",
+      "Neither route is installed until manually resolved",
+      "The RIP route, since RIP has a lower administrative distance — because RIP's default administrative distance of 100 is treated as lower than OSPF's 110"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which of these are commonly cited advantages of static routing over dynamic routing protocols? (Select two)",
+    "choices": [
+      "It consumes very little CPU and memory on the router",
+      "It scales better than dynamic protocols on very large networks",
+      "It requires essentially no extra bandwidth for route advertisements",
+      "It automatically adapts to any topology change"
+    ],
+    "answers": [
+      0,
+      2
+    ]
+  },
+  {
+    "question": "Which of these statements about EIGRP are correct? (Select three)",
+    "choices": [
+      "It uses Dijkstra's SPF algorithm to calculate paths",
+      "Its default internal administrative distance is 90",
+      "It uses the DUAL algorithm to calculate loop-free paths",
+      "Its default IPv4 multicast address is 224.0.0.10"
+    ],
+    "answers": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "Why is EIGRP sometimes described as having both distance-vector and link-state characteristics?",
+    "choices": [
+      "Because it floods the full network topology to every router just like OSPF does",
+      "Because it maintains neighbor and topology tables and reacts quickly to changes via DUAL, behaving like a distance-vector protocol with some link-state-like traits",
+      "Because it only ever exchanges routes with directly connected neighbors, with no additional link-state-like behavior at all",
+      "Because it only calculates hop count, exactly like RIP, with no link-state traits"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "In the output of 'show ip route', what does the '&gt;' symbol next to a route typically indicate?",
+    "choices": [
+      "That the route is pending validation",
+      "That the route was learned via a default route",
+      "That the route is a summarized route",
+      "That the route is currently the best route installed and used for forwarding"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What does it mean when an EIGRP route enters the 'Active' state in the topology table?",
+    "choices": [
+      "The route's successor and all feasible successors have failed, and the router is now actively querying neighbors for a new path",
+      "The route is currently being used to forward traffic normally",
+      "The route was just learned and is being validated for the first time — a transient status EIGRP assigns to a newly discovered route while it waits for a hold-down timer to expire",
+      "The route has been manually marked as preferred by the administrator"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which type of EIGRP packet is primarily responsible for carrying routing information used to build the topology and routing tables?",
+    "choices": [
+      "Query packets",
+      "Acknowledgment packets",
+      "Hello packets",
+      "Update packets"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "In a routing table entry like '10.10.20.0/24 [110/15] via 10.10.1.1', what does the second number (15) represent?",
+    "choices": [
+      "The administrative distance",
+      "The hop count limit",
+      "The interface index",
+      "The metric"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which command enables real-time debugging of EIGRP packets being sent and received on a Cisco router?",
+    "choices": [
+      "show eigrp packets",
+      "debug ip eigrp neighbors",
+      "clear eigrp packets",
+      "debug eigrp packets"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which type of OSPF router connects two or more OSPF areas together?",
+    "choices": [
+      "ABR (Area Border Router)",
+      "DR (Designated Router)",
+      "BDR (Backup Designated Router)",
+      "ASBR (Autonomous System Boundary Router)"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which interface command sets the OSPF hello interval to 20 seconds?",
+    "choices": [
+      "ospf hello time 20",
+      "ip ospf interval 20",
+      "ip hello-interval ospf 20",
+      "ip ospf hello-interval 20"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "If an interface's OSPF priority is set to 0, what effect does this have on DR/BDR election?",
+    "choices": [
+      "The router is guaranteed to become the BDR on that segment",
+      "The router will never be elected DR or BDR on that segment",
+      "The priority value has no effect on DR/BDR election at all",
+      "The router is guaranteed to become the DR on that segment"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "During which state of OSPF neighbor establishment does DR/BDR election take place?",
+    "choices": [
+      "Exchange",
+      "Full",
+      "2-Way",
+      "Exstart"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What is OSPF's default administrative distance on a Cisco router?",
+    "choices": [
+      "100",
+      "90",
+      "170",
+      "110"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which of the following are accurate descriptions of OSPF? (Select three)",
+    "choices": [
+      "It supports a hierarchical, multi-area design",
+      "It uses Cisco's proprietary DUAL algorithm",
+      "It uses Dijkstra's SPF algorithm to compute the shortest path",
+      "It is a link-state routing protocol"
+    ],
+    "answers": [
+      0,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "Which of these router roles are specific to OSPF terminology? (Select three)",
+    "choices": [
+      "DR (Designated Router)",
+      "Route Reflector",
+      "BDR (Backup Designated Router)",
+      "ABR (Area Border Router)"
+    ],
+    "answers": [
+      0,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "What is the correct order of BGP peer states from initial connection to a fully established session?",
+    "choices": [
+      "Active, Connect, Idle, OpenSent, OpenConfirm, Established",
+      "Idle, Active, Connect, OpenSent, OpenConfirm, Established",
+      "Connect, Idle, Active, OpenSent, OpenConfirm, Established",
+      "Idle, Connect, Active, OpenSent, OpenConfirm, Established"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Under 'router bgp 200', which command sets a weight of 150 for neighbor 1.2.1.2?",
+    "choices": [
+      "set neighbor 1.2.1.2 weight 150",
+      "match neighbor 1.2.1.2 weight 150",
+      "neighbor 1.2.1.2 weight 150",
+      "weight neighbor 1.2.1.2 150"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which of the following are well-known BGP path attributes? (Select three)",
+    "choices": [
+      "AS-Path",
+      "Local Preference",
+      "Origin",
+      "Weight"
+    ],
+    "answers": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "question": "Which BGP peer state indicates that the session has fully converged and the peers are exchanging routing updates?",
+    "choices": [
+      "OpenSent",
+      "OpenConfirm",
+      "Established",
+      "2-Way"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What is the correct order (highest to lowest priority) of the main steps in Cisco's BGP best-path selection process?",
+    "choices": [
+      "MED, Origin, AS-Path length, Local Preference, Weight, Locally Originated",
+      "Weight, Local Preference, Locally Originated, AS-Path length, Origin, MED",
+      "AS-Path length, Weight, Local Preference, Origin, MED, Locally Originated",
+      "Local Preference, Weight, AS-Path length, Locally Originated, Origin, MED"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which multicast address range is reserved for local-subnet-only traffic (link-local, not forwarded by routers)?",
+    "choices": [
+      "224.0.0.0 to 224.0.0.255",
+      "233.0.0.0 to 233.251.255.255",
+      "224.0.1.0 to 224.0.1.255",
+      "224.0.0.0 to 239.255.255.255"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which global configuration command enables IGMP snooping on a Cisco switch?",
+    "choices": [
+      "ip snooping igmp",
+      "igmp snooping start",
+      "igmp snooping enable",
+      "ip igmp snooping"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What is the IPv6 multicast address range, identified by its leading hex bits?",
+    "choices": [
+      "FFFF to FFFF only",
+      "FE80 to FEBF",
+      "FF00 to FFFF",
+      "FEC0 to FEFF"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "How many distinct BPDU (Bridge Protocol Data Unit) types does classic 802.1D Spanning Tree define?",
+    "choices": [
+      "Four, one for each STP port state transition (blocking, listening, learning, forwarding)",
+      "One single BPDU type that carries both configuration and topology-change information in every message, with no separate TCN message ever defined",
+      "Two: the Configuration BPDU used for normal tree-building, and the Topology Change Notification (TCN) BPDU used to signal a topology change",
+      "Three: a hello BPDU, a topology-change BPDU, and a root-election BPDU, each with its own distinct format"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which attribute is compared first when switches elect the STP root bridge?",
+    "choices": [
+      "The switch's serial number, since Cisco is sometimes assumed to encode it directly into the bridge ID to guarantee a globally unique tiebreak, when in fact the bridge ID is built from priority plus system MAC address, with serial number playing no role",
+      "The cumulative root path cost each switch has calculated so far, before any bridge ID is even examined",
+      "The bridge priority value encoded in each switch's bridge ID, with the lowest value winning (the system MAC address is used only as a tiebreaker when priorities are equal)",
+      "The per-port priority configured on each switch's lowest-numbered interface"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Under the original 802.1D short-mode STP cost table, what interface cost is assigned to a 1 Gbps link?",
+    "choices": [
+      "100, matching the cost historically assigned to 10 Mbps Ethernet",
+      "19, the same value used for 100 Mbps links, since short mode does not distinguish speeds above Fast Ethernet",
+      "4",
+      "1, since short mode uses a linear cost scale of 1 unit per Gbps of link speed"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What STP port role do every one of the root bridge's own active ports hold?",
+    "choices": [
+      "Root port, since the root bridge is the reference point that every root path cost is measured against",
+      "Backup port, reserved in case another switch takes over the root role",
+      "Alternate port, because the root bridge does not forward traffic on any interface by design",
+      "Designated port"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Using 802.1D default timers, how long does a port normally remain in the listening state before moving to learning?",
+    "choices": [
+      "20 seconds, matching the default max-age timer",
+      "2 seconds, matching the default hello timer",
+      "50 seconds, the sum of the default max-age (20s) and forward delay (15s) timers combined, a total some engineers mistakenly cite for the listening state alone instead of the full non-forwarding window across listening and learning",
+      "15 seconds, matching the default forward delay timer"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What actually happens on downstream switches when they receive a configuration BPDU with the Topology Change (TC) flag set?",
+    "choices": [
+      "They temporarily shorten their MAC address table aging timer to the forward delay value, so stale entries age out and are flushed much faster than the normal aging period",
+      "They immediately reboot the STP process on every VLAN, forcing a full re-election of the root bridge network-wide, rather than the far lighter-weight response of shortening the MAC aging timer that RSTP and 802.1D actually perform on a topology change",
+      "They ignore the flag entirely unless BPDU Guard is also enabled on the receiving port",
+      "They permanently disable MAC address learning on all trunk ports until an administrator manually re-enables it"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "RSTP (802.1w) consolidates the classic 802.1D port states into fewer active states. Which pair of 802.1D states no longer exist as distinct named RSTP states? (Choose two.)",
+    "choices": [
+      "Listening",
+      "Forwarding",
+      "Blocking",
+      "Learning"
+    ],
+    "answers": [
+      0,
+      2
+    ]
+  },
+  {
+    "question": "Does a large Layer 2 topology running RSTP need to fully converge network-wide before any port can start forwarding traffic?",
+    "choices": [
+      "Yes, RSTP still requires the entire topology to reach a stable state before any single port transitions to forwarding, identical to 802.1D in this respect, since RSTP is often mistakenly treated as just a faster-timer version of 802.1D rather than a protocol with its own rapid-transition handshake",
+      "Only edge ports can skip convergence, and only if BPDU Guard is also disabled on them",
+      "Only the root bridge's ports can forward before convergence; all non-root switches must always wait",
+      "No — RSTP's proposal/agreement handshake on point-to-point links (and edge ports connected to end hosts) allows individual ports to transition to forwarding rapidly, without waiting for the whole topology to converge"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "In what increments can a switch's STP bridge priority be configured?",
+    "choices": [
+      "In increments of 4096",
+      "In increments of 1, since Cisco IOS allows any arbitrary integer between 0 and 65535",
+      "In increments of 256, matching the extended system ID field width",
+      "In increments of 100, matching the legacy port-cost scale"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "When a switch calculates its root path cost from a received configuration BPDU, whose interface cost gets added into that calculation?",
+    "choices": [
+      "The cost of the port the BPDU was sent out of on the advertising (upstream) switch",
+      "The cost of the receiving switch's own interface on which the BPDU arrived",
+      "No interface cost is added at all; root path cost is purely a hop count between the local switch and the root bridge",
+      "The average of the sending and receiving interfaces' costs"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "When two ports are tied on root path cost during STP port role selection, which STP port priority value wins the tiebreak?",
+    "choices": [
+      "The lower numeric port priority value",
+      "Port priority is never used as a tiebreaker; ties are always broken using the port's physical slot/module number only",
+      "Whichever port came up first chronologically, regardless of any configured priority",
+      "The higher numeric port priority value, since STP treats port priority the opposite way it treats bridge priority"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "In Multiple Spanning Tree (MST), a VLAN is directly mapped to which construct?",
+    "choices": [
+      "A physical switch, since VLAN-to-switch mapping determines MST behavior directly",
+      "An MST instance (MSTI)",
+      "An MST region, since each region is defined as containing exactly one VLAN",
+      "An MST area, borrowing the OSPF-style hierarchical terminology"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What is special about MST instance 0, known as the Internal Spanning Tree (IST)?",
+    "choices": [
+      "It runs on every switch port in the MST region regardless of VLAN membership, and carries the other MST instances' information nested inside its own BPDUs, so only one set of BPDUs needs to be exchanged",
+      "It only carries BPDUs for VLANs that have not been explicitly mapped to another MST instance, acting as a default catch-all rather than as an instance that runs on every port in the region regardless of VLAN mapping",
+      "It only exists in networks with fewer than 16 VLANs; larger environments must renumber it out of instance 0",
+      "It is optional and can be disabled if an administrator only wants to use instances 1-15"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "For two connected switches to be considered part of the same MST region, what must match between them?",
+    "choices": [
+      "The configured region name, the configuration revision number, and the VLAN-to-instance mapping table (compared via a digest) — a mismatch in any of these places the switches in different regions",
+      "Only the physical cabling topology; MST region membership is determined by Layer 1 adjacency, not configuration",
+      "The region name and revision number must match, but the VLAN-to-instance mapping table only needs to be compatible rather than identical, since MST is understood to reconcile any differing VLAN assignments automatically once adjacency forms",
+      "Only the priority configured for MST instance 0, since that alone determines the region boundary"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What do legacy 802.1D and CST (Common Spanning Tree, as used by 802.1Q) have in common that PVST+ and MST were designed to improve on?",
+    "choices": [
+      "Both were deprecated by the IEEE before Cisco ever implemented them in IOS",
+      "Both mandate that every switch in the topology run in transparent VTP mode",
+      "Both compute only a single spanning tree topology across the entire network, so per-VLAN load balancing across redundant links isn't possible",
+      "Both require dedicated hardware ASICs not found on typical Cisco Catalyst switches, a hardware dependency that has nothing to do with why per-VLAN load balancing is unavailable under a single shared spanning tree topology"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which of these is NOT a valid VTP switch role/mode?",
+    "choices": [
+      "Proxy",
+      "Transparent",
+      "Off",
+      "Client"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What information does a VTP summary advertisement actually carry?",
+    "choices": [
+      "Header-level identification information such as the VTP version, domain name, and configuration revision number — the actual per-VLAN details are carried separately in subset advertisements",
+      "Only the MD5 password used to authenticate the VTP domain, with no other fields",
+      "The full list of VLANs that were recently added, deleted, or renamed, encoded directly in the summary advertisement itself",
+      "A complete copy of the switch's running configuration, compressed for transport over the VTP domain"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Why can physically relocating an old, previously configured switch into an active VTP domain be dangerous?",
+    "choices": [
+      "If that switch's stored configuration revision number is higher than the domain's current revision, other switches can accept it as more current and overwrite their VLAN databases with its (possibly outdated) VLAN set — potentially deleting VLANs domain-wide",
+      "It has no effect at all as long as the switch is set to VTP client mode before being reconnected",
+      "The relocated switch always defaults to transparent mode automatically upon reboot, which fully isolates it from any risk",
+      "The relocated switch will refuse to send any VTP updates unless manually configured as a VTP server first"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "If both ends of a link are configured with 'switchport mode dynamic auto', what is the resulting port mode?",
+    "choices": [
+      "A trunk forms, since DTP treats the combination of two auto ports as a valid negotiation match",
+      "The link becomes a Layer 3 routed port automatically, bypassing DTP entirely",
+      "The link flaps continuously between trunk and access as both switches repeatedly try to negotiate",
+      "The link stays in access mode — neither side initiates DTP negotiation, so no trunk forms"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which port types can be bundled into an EtherChannel?",
+    "choices": [
+      "Only loopback and tunnel interfaces, since EtherChannel was designed specifically for logical interface types",
+      "Only trunk ports; EtherChannel requires 802.1Q tagging on every member link",
+      "Only access ports; trunk and routed ports cannot participate in any EtherChannel bundle",
+      "Access, trunk, and routed (Layer 3) ports"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Beyond the obvious bandwidth increase, what STP-related benefit does bundling multiple physical links into a single EtherChannel provide?",
+    "choices": [
+      "STP sees the whole bundle as a single logical link, so an individual member link flapping up/down doesn't trigger a full STP topology change/recalculation the way a flapping standalone link would",
+      "It doubles the default STP port cost for the logical interface compared to any single member link",
+      "It forces the bundle to always become the STP root port on every VLAN, regardless of actual path cost",
+      "It disables STP entirely on the bundled links, since STP is assumed to be unnecessary once redundancy exists inside the bundle"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which of the following routing protocols is classified as an Exterior Gateway Protocol (EGP) rather than an IGP?",
+    "choices": [
+      "EIGRP",
+      "BGP",
+      "IS-IS",
+      "OSPF"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which three of the following routing protocols are classified as Interior Gateway Protocols (IGPs)? (Choose three.)",
+    "choices": [
+      "OSPF",
+      "RIPv2",
+      "BGP",
+      "EIGRP"
+    ],
+    "answers": [
+      0,
+      1,
+      3
+    ]
+  },
+  {
+    "question": "A path-vector routing protocol such as BGP selects the best loop-free path primarily by evaluating which of the following?",
+    "choices": [
+      "Interface cost",
+      "Hop count",
+      "Total accumulated delay",
+      "Path attributes (such as AS_Path)"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "A classic distance-vector routing protocol determines the best loop-free path mainly by comparing which metric?",
+    "choices": [
+      "Hop count",
+      "AS path length",
+      "Combined bandwidth and delay",
+      "Interface cost"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "A link-state routing protocol such as OSPF determines the best loop-free path mainly by using which value?",
+    "choices": [
+      "Hop count",
+      "AS path attributes",
+      "Interface cost (link metric)",
+      "Administrative distance"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which IP protocol number does EIGRP use to identify its packets at Layer 3?",
+    "choices": [
+      "90",
+      "88",
+      "87",
+      "89"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "How many distinct packet types does EIGRP use for communication between routers?",
+    "choices": [
+      "Three",
+      "Six",
+      "Four",
+      "Five"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "In EIGRP terminology, what is the successor for a given destination network?",
+    "choices": [
+      "A backup route that satisfies the feasibility condition",
+      "The router responsible for maintaining adjacencies on a broadcast segment",
+      "Any neighbor that has advertised the destination prefix, regardless of metric",
+      "The next-hop router associated with the lowest-metric (feasible distance) path to that destination"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which three of the following are pieces of information stored in an EIGRP topology table entry for a prefix? (Choose three.)",
+    "choices": [
+      "The total path delay reported for the route",
+      "The destination network prefix",
+      "The list of neighbors that advertised that prefix",
+      "The maximum bandwidth available along the path"
+    ],
+    "answers": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "question": "Which two of the following destination addresses does EIGRP use, when possible, to communicate with neighbors? (Choose two.)",
+    "choices": [
+      "Multicast MAC address 01:00:5E:00:00:05",
+      "IP multicast address 224.0.0.10",
+      "IP multicast address 224.0.0.5",
+      "Multicast MAC address 01:00:5E:00:00:0A"
+    ],
+    "answers": [
+      1,
+      3
+    ]
+  },
+  {
+    "question": "Which interface-level value can be tuned to influence EIGRP's path selection without affecting the metric calculations of other protocols such as OSPF?",
+    "choices": [
+      "Interface MTU",
+      "Interface bandwidth",
+      "Interface delay",
+      "Interface priority"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "In the classic EIGRP metric formula, the bandwidth component is scaled relative to a reference link speed of how much?",
+    "choices": [
+      "40 Gbps",
+      "10 Gbps",
+      "100 Mbps",
+      "1 Gbps"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What is the default EIGRP hello interval on high-speed interfaces (above T1 speed)?",
+    "choices": [
+      "1 second",
+      "5 seconds",
+      "30 seconds",
+      "10 seconds"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "When an EIGRP route has a stable path with no ongoing recomputation, what state is that route considered to be in?",
+    "choices": [
+      "Held-down",
+      "Dead",
+      "Passive",
+      "Active"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "When an EIGRP router loses its successor route and has no feasible successor available, how does it signal that a path recomputation is needed?",
+    "choices": [
+      "It sends an update packet with a topology-change notification flag.",
+      "It marks the route as unreachable and sends query packets to its neighbors asking for alternate paths.",
+      "It sends a withdrawal message instructing neighbors to purge the route from their topology tables.",
+      "It sends an update packet advertising the route with a metric of zero."
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "When you manually configure EIGRP route summarization on a specific interface, out of which interfaces is the resulting summary route advertised?",
+    "choices": [
+      "Only toward the neighbor holding the feasible successor",
+      "Out every interface belonging to the same VRF",
+      "Out every EIGRP-enabled interface on the router",
+      "Only out the interface where the summarization command was applied"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which two of the following routing protocols rely on a link-state (SPF-based) algorithm to compute the best path? (Choose two.)",
+    "choices": [
+      "IS-IS",
+      "EIGRP",
+      "OSPF",
+      "RIP"
+    ],
+    "answers": [
+      0,
+      2
+    ]
+  },
+  {
+    "question": "What IP protocol number is carried in the header of EIGRP packets?",
+    "choices": [
+      "89",
+      "88",
+      "91",
+      "87"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "On a high-speed EIGRP-enabled interface, how often does the router send hello packets by default?",
+    "choices": [
+      "Every 15 seconds",
+      "Every 5 seconds",
+      "Every 3 seconds",
+      "Every 10 seconds"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which of the following is considered a pure distance-vector routing protocol, without link-state or hybrid characteristics?",
+    "choices": [
+      "RIP",
+      "IS-IS",
+      "EIGRP",
+      "OSPF"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What is the default EIGRP hello interval on slower interfaces, such as those below T1 speed?",
+    "choices": [
+      "60 seconds",
+      "10 seconds",
+      "15 seconds",
+      "180 seconds"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Besides per-route metric details, what does the EIGRP topology table contain overall?",
+    "choices": [
+      "Every network prefix advertised within the EIGRP autonomous system, along with the neighbors that advertised each one",
+      "The complete OSPF link-state database learned via redistribution",
+      "Only the routes currently installed in the IP routing table (RIB)",
+      "A historical audit log of every past successor change"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What IP protocol number does OSPF use in its packet header?",
+    "choices": [
+      "89",
+      "88",
+      "87",
+      "90"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "How many distinct OSPF packet types are used for inter-router communication?",
+    "choices": [
+      "Four",
+      "Five",
+      "Three",
+      "Six"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which two of the following destination addresses does OSPF use, when possible, for its packets? (Choose two.)",
+    "choices": [
+      "Multicast MAC address 01:00:5E:00:00:0A",
+      "IP multicast address 224.0.0.5",
+      "IP multicast address 224.0.0.10",
+      "Multicast MAC address 01:00:5E:00:00:05"
+    ],
+    "answers": [
+      1,
+      3
+    ]
+  },
+  {
+    "question": "Which statement about enabling OSPF on a router interface is accurate?",
+    "choices": [
+      "A wildcard mask can only be applied at the interface level, not within the OSPF process.",
+      "OSPF activates itself automatically on every interface with an IP address once the process starts.",
+      "OSPF can be enabled either through the network command under the process or through an interface-level command.",
+      "OSPF can only be enabled through the network command under the OSPF process."
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which of the following must match between two directly connected routers for an OSPF neighbor adjacency to form?",
+    "choices": [
+      "The router ID configured on each router",
+      "The OSPF process number combined with the area name",
+      "The hello and dead interval timers configured on the shared interfaces",
+      "The OSPF process ID configured on each router"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "When a default route is injected into OSPF using the default-information originate command, how does it typically appear in the routing table of other OSPF routers?",
+    "choices": [
+      "As an OSPF inter-area route (O IA)",
+      "As an OSPF intra-area route (O)",
+      "As an OSPF external route (O*E1 or O*E2)",
+      "As a directly connected route"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "On an OSPF point-to-point network type, such as a serial link between two routers, what happens regarding the designated router (DR) role?",
+    "choices": [
+      "No DR or BDR election occurs on that network type.",
+      "The router with the highest interface IP address becomes the DR.",
+      "The router with the highest router ID becomes the DR.",
+      "Both routers alternate holding the DR role periodically."
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "By default, OSPF calculates an interface's cost using a reference bandwidth of how much?",
+    "choices": [
+      "1 Gbps",
+      "100 Mbps",
+      "10 Gbps",
+      "40 Gbps"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which interface command prevents a router from ever being elected as the designated router (DR) on that segment?",
+    "choices": [
+      "ip ospf priority 0",
+      "ip ospf priority 255",
+      "ip ospf network point-to-point",
+      "passive-interface (configured under the OSPF process)"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "By default, what network does OSPF advertise for a loopback interface configured with IP address 10.123.4.1/30?",
+    "choices": [
+      "10.123.4.1/32",
+      "10.123.4.0/30",
+      "10.123.4.1/24",
+      "10.123.4.0/24"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "When an OSPF ABR advertises reachability for a route between two areas, what actually happens to the original intra-area route information?",
+    "choices": [
+      "The ABR originates a new Type 3 summary LSA representing that reachability into the other area.",
+      "The ABR bundles the entire source-area LSDB into a single LSA and floods it.",
+      "The ABR forwards the route only if both areas use the same area ID.",
+      "The ABR forwards the original Type 1 router LSA unchanged into the other area."
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which statement best describes the scope of a single OSPF router's link-state database (LSDB) in a multi-area design?",
+    "choices": [
+      "Only ABRs maintain any LSDB; internal routers keep none.",
+      "Every router in the domain keeps an identical LSDB covering all areas.",
+      "A router maintains LSDB entries only for the areas in which it has at least one active interface.",
+      "The LSDB is synchronized identically across every router in the OSPF domain because Type 5 LSAs are understood to carry a complete copy of every area's internal topology information, not just external route summaries"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "How many OSPF LSA types are used for routing traditional IPv4 traffic?",
+    "choices": [
+      "Six",
+      "Four",
+      "Seven",
+      "Five"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What is the purpose of the age field carried in each entry of the OSPF link-state database?",
+    "choices": [
+      "To count upward so the LSA is removed from the LSDB once it reaches its maximum age (3600 seconds)",
+      "To provide version control so the most recently originated LSA is preferred",
+      "To count down from an initial value and purge the LSA once it reaches zero",
+      "To record, for troubleshooting purposes, the exact time the LSA was first advertised"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which LSA type is present in every OSPF area, including the backbone and every non-backbone area?",
+    "choices": [
+      "Router LSA (Type 1)",
+      "Summary LSA (Type 3)",
+      "AS external LSA (Type 5)",
+      "Network LSA (Type 2)"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "When an ABR receives a Type 2 (network) LSA from a multi-access segment inside one of its attached areas, what does it do with that LSA?",
+    "choices": [
+      "It floods the Type 2 LSA unchanged into the other attached areas.",
+      "It keeps the Type 2 LSA scoped to the area where it was received and does not forward it into other areas.",
+      "It converts the Type 2 LSA into a Type 1 router LSA before forwarding it.",
+      "It forwards the Type 2 LSA only into the backbone area."
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "When an ABR receives a Type 3 summary LSA inside one of its non-backbone areas, what does it do with that information?",
+    "choices": [
+      "It installs the route for the area where it was received but does not directly re-advertise that LSA into another non-backbone area.",
+      "It discards the Type 3 LSA without processing it.",
+      "It advertises the Type 3 LSA into the backbone area and flags it as an error.",
+      "It always re-advertises the same Type 3 LSA into every other attached area."
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Is it accurate to say that OSPF always selects the mathematically shortest end-to-end path for both intra-area and inter-area destinations?",
+    "choices": [
+      "Yes, because SPF guarantees a globally optimal path for every route type.",
+      "No, because OSPF never uses SPF for inter-area routes, only for intra-area routes.",
+      "Yes, but only when all areas use the same reference bandwidth.",
+      "No, because inter-area path selection can be suboptimal since a Type 3 LSA only advertises a cost value, hiding the detailed topology beyond the originating ABR."
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Why is segmenting a large OSPF domain into multiple areas considered a form of summarization?",
+    "choices": [
+      "Because it reduces the total IP address space required by the network",
+      "Because it removes the need for a designated router on multi-access segments",
+      "Because it compresses the LSA headers exchanged over slow WAN links",
+      "Because it hides the detailed topology of one area from routers in other areas, exposing only aggregated reachability information via Type 3 LSAs"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which command, configured under the OSPF process on an ABR, summarizes routes learned from one area before advertising them into another area?",
+    "choices": [
+      "The OSPF process command summary-address network prefix-length",
+      "The interface command area area-id summary-address network subnet-mask",
+      "The OSPF process command area area-id range network subnet-mask",
+      "The interface command summary-address network prefix-length"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "How many distinct OSPFv3 packet types exist for inter-router communication?",
+    "choices": [
+      "Six",
+      "Four",
+      "Three",
+      "Five"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What destination address does an OSPFv3 hello packet typically use?",
+    "choices": [
+      "IPv6 multicast address FF02::6",
+      "IPv6 multicast address FF02::5",
+      "IPv4 multicast address 224.0.0.5",
+      "IPv4 multicast address 224.0.0.10"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "How is OSPFv3 enabled on a router interface?",
+    "choices": [
+      "Automatically on every IPv6-enabled interface once the OSPF process initializes",
+      "With the command network interface-id under the OSPF process",
+      "With the interface command ospfv3 process-id ipv6 area area-id",
+      "With the command network prefix/prefix-length under the OSPF process"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "On a router with no IPv4 address configured anywhere, what happens if you configure only an IPv6 link-local address and enable OSPFv3 on that interface?",
+    "choices": [
+      "OSPFv3 fails to form an adjacency because the router ID defaults to 0.0.0.0 unless one is manually configured.",
+      "OSPFv3 automatically derives its router ID from the interface's MAC address.",
+      "The OSPFv3 process refuses to start at all without an IPv4 address present somewhere on the router.",
+      "OSPFv3 forms the neighbor adjacency normally, since a router ID is optional."
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Besides an IPv4 address and enabling the IPv4 address-family, what else is required to run OSPFv3 for IPv4 on a Cisco interface?",
+    "choices": [
+      "The interface must be configured as a passive interface for IPv4 traffic.",
+      "A separate OSPFv2 process must run in parallel on the same interface.",
+      "IPv6 unicast routing must be enabled and the interface still needs an IPv6 link-local address, because OSPFv3 always uses IPv6 for transport.",
+      "Nothing else; the IPv4 address and address-family are sufficient by themselves."
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What is the default administrative distance assigned to routes learned via OSPF on a Cisco router?",
+    "choices": [
+      "110",
+      "100",
+      "90",
+      "120"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What problem does an OSPF virtual link solve?",
+    "choices": [
+      "It creates a redundant physical adjacency between two ABRs located in the same area.",
+      "It provides a logical connection joining a disconnected non-backbone area to the backbone (Area 0).",
+      "It allows two OSPF routers configured with different process IDs to form an adjacency.",
+      "It removes the need for a designated router on a multi-access network."
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What is the AllSPFRouters multicast destination address used by OSPFv2?",
+    "choices": [
+      "224.0.0.10",
+      "224.0.0.9",
+      "224.0.0.6",
+      "224.0.0.5"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What is the AllDRouters multicast destination address used by OSPFv3?",
+    "choices": [
+      "FF02::6",
+      "FF02::5",
+      "224.0.0.10",
+      "224.0.0.6"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "How does OSPFv3 differ from OSPFv2 regarding the number of protocol instances that can run on a single link?",
+    "choices": [
+      "Multiple instances per link are supported only when the link carries IPv4 traffic.",
+      "Both versions restrict a link to a single OSPF process with no distinguishing field.",
+      "OSPFv3 allows multiple independent OSPFv3 instances on the same link, distinguished by an instance ID field; OSPFv2 has no equivalent mechanism.",
+      "OSPFv2 supports multiple instances per link, while OSPFv3 restricts a link to a single instance."
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "On an Ethernet (multi-access) exit interface, which type of static route best avoids unintended forwarding behavior if the link fails?",
+    "choices": [
+      "A directly attached static route (specifying only the exit interface)",
+      "A fully specified static route (specifying both the exit interface and the next-hop IP address)",
+      "A static route to the null interface",
+      "A recursive static route (specifying only a next-hop IP address)"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What is a floating static route primarily used for?",
+    "choices": [
+      "As a static route that keeps recursing until it resolves to a directly connected interface",
+      "As a route that is automatically installed once the primary route ages out after 180 seconds",
+      "As a static route configured with an administrative distance lower than the routing protocol it is meant to back up, so it takes over immediately once configured rather than waiting for the primary route to fail",
+      "As a backup route to a primary or dynamically learned route, made less preferred by configuring a higher administrative distance"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What defines a recursive static route?",
+    "choices": [
+      "A static route whose next hop is directly connected, requiring no further lookup",
+      "A static route where the exit interface and next-hop IP are both explicitly specified",
+      "A static route that points only to a null interface for traffic filtering",
+      "A static route whose next hop must itself be resolved by looking up another route already present in the RIB"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which two ranges represent private-use autonomous system numbers reserved by IANA? (Choose two.)",
+    "choices": [
+      "64,512–65,534",
+      "4,200,000,000–4,294,967,294",
+      "65,000–65,534",
+      "4,265,000–4,265,535,016"
+    ],
+    "answers": [
+      0,
+      1
+    ]
+  },
+  {
+    "question": "Which category of BGP path attribute must be understood by every BGP implementation and must be included in every route advertisement sent to peers?",
+    "choices": [
+      "Optional non-transitive",
+      "Optional transitive",
+      "Well-known mandatory",
+      "Well-known discretionary"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which statement correctly describes how BGP routers normally identify their peers?",
+    "choices": [
+      "BGP relies on DHCP option 43 to learn the IP addresses of potential peers.",
+      "BGP neighbors are discovered automatically by sending ARP requests to every directly connected subnet.",
+      "BGP routers automatically discover neighbors using multicast hello packets, similar to OSPF.",
+      "BGP peers are explicitly configured with neighbor statements; BGP does not use multicast hello discovery like IGPs do."
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which statement is true regarding the number of hops that can separate two BGP peers?",
+    "choices": [
+      "BGP requires an IGP to already be running between two peers before any session can form, regardless of hop count.",
+      "BGP peers must always be directly connected, one hop away from each other.",
+      "Only iBGP sessions can span multiple hops; eBGP sessions can never be configured to do so.",
+      "Because BGP runs over TCP, both iBGP and eBGP sessions can be established between routers that are multiple hops apart, given appropriate underlying reachability."
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which statement about IPv4 unicast BGP sessions is accurate?",
+    "choices": [
+      "IPv4 unicast reachability must be explicitly activated with neighbor activate before the underlying TCP session can even be established.",
+      "BGP cannot form a TCP session with a peer until the IPv4 unicast address family has been manually enabled.",
+      "The IPv4 unicast address family must be created under address-family ipv4 unicast before any neighbor statement can be applied.",
+      "The IPv4 unicast address family is enabled by default for a newly configured neighbor, so no extra activation step is needed to form a basic session."
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which command displays detailed BGP neighbor information, including the negotiated hello and hold timers, for a specific address family?",
+    "choices": [
+      "show bgp &lt;afi&gt; &lt;safi&gt; neighbors",
+      "show bgp neighbors",
+      "show ip bgp interface brief",
+      "show bgp &lt;afi&gt; &lt;safi&gt; summary"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "According to the BGP RIB model defined in RFC 4271, how many distinct routing information bases does a BGP speaker conceptually maintain?",
+    "choices": [
+      "Two",
+      "Three (Adj-RIB-In, Loc-RIB, and Adj-RIB-Out)",
+      "One",
+      "Four"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which statement best describes what a BGP router advertises to its neighbors for a given prefix, by default?",
+    "choices": [
+      "It advertises every path it has learned for that prefix so each neighbor can build a full topology map.",
+      "It advertises only the single best path it selected for that prefix, unless the BGP Additional Paths (Add-Path) capability has been negotiated.",
+      "It advertises all iBGP-learned paths but withholds every eBGP-learned path.",
+      "It advertises whichever path has the shortest AS_Path, even if that path was not selected as the overall best path."
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which BGP command creates a summarized route while suppressing advertisement of its more-specific component routes, shielding downstream routers from flaps of those individual prefixes?",
+    "choices": [
+      "aggregate-address &lt;network&gt; &lt;subnet-mask&gt; summary-only",
+      "summary-address &lt;network&gt; &lt;subnet-mask&gt;",
+      "aggregate-address &lt;network&gt; &lt;subnet-mask&gt; as-set",
+      "summary-address &lt;network&gt; &lt;mask&gt; &lt;subnet-mask&gt;"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which statement about establishing a BGP session that carries IPv6 prefixes is accurate?",
+    "choices": [
+      "IPv6 unicast is enabled by default for every neighbor, exactly like IPv4 unicast, so no additional activation is required.",
+      "BGP cannot exchange IPv6 prefixes under any circumstances; only IPv4 transport and prefixes are supported.",
+      "The address-family ipv6 configuration only changes the output of show commands and has no effect on which routes are actually exchanged.",
+      "The IPv6 unicast address family must be explicitly configured and activated for the neighbor before IPv6 prefixes can be exchanged, unlike the default IPv4 unicast address family."
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "In which scenarios is it generally considered poor practice to let a multihomed site provide transit routing for traffic belonging to other sites? (Choose three.)",
+    "choices": [
+      "MPLS-based connections at a data center that has been sized for transit traffic",
+      "Internet-facing connections at a data center",
+      "MPLS-based connections at a branch location",
+      "Internet-facing connections at a branch location"
+    ],
+    "answers": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "Which statement correctly describes using an extended ACL to conditionally match routes (network prefixes) rather than packets?",
+    "choices": [
+      "The way the source and destination fields are interpreted when matching a route can differ depending on whether the ACL is applied to an IGP or to BGP.",
+      "Extended ACLs cannot be used at all to filter routing protocol prefixes, only to filter packets.",
+      "Extended ACLs behave identically whether they are filtering packets, IGP routes, or BGP routes.",
+      "Extended ACLs can only be used to filter BGP routes; IGPs must always rely on standard ACLs instead."
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Given the prefix-list entry \"permit 10.168.0.0/13 ge 24\", which two prefixes does it match? (Choose two.)",
+    "choices": [
+      "10.168.0.0/13",
+      "10.173.1.0/28",
+      "10.104.0.0/24",
+      "10.168.0.0/24"
+    ],
+    "answers": [
+      1,
+      3
+    ]
+  },
+  {
+    "question": "Which regular expression correctly matches a BGP route whose AS_Path shows that it originated in AS 300 (that is, AS 300 is the last, originating ASN in the path)?",
+    "choices": [
+      "_300$",
+      "^300_",
+      "$300!",
+      "_300_"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "If a permit clause in a route map contains no match statements at all, what happens to routes evaluated against that clause?",
+    "choices": [
+      "All routes reaching that clause are accepted, since a permit clause with no match conditions matches everything.",
+      "The router raises a configuration error and refuses to link the route map to the BGP neighbor.",
+      "All routes reaching that clause are discarded.",
+      "The routes are discarded and a syslog message is generated."
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Consider the following route map:\nroute-map QUESTION deny 10\n match ip address prefix-list PrefixRFC1918\nroute-map QUESTION permit 20\n set metric 200\nWhat happens to a prefix that does NOT match the PrefixRFC1918 prefix list?",
+    "choices": [
+      "The prefix is denied because it failed to match sequence 10.",
+      "The prefix is permitted, and Cisco IOS resets its metric to a default value of 100.",
+      "The prefix is permitted and has its metric set to 200, because it falls through to sequence 20, which matches everything.",
+      "The prefix is permitted, but its metric is left unchanged."
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which statement is correct regarding combining a BGP AS_Path filter (filter-list) with a prefix-list filter on the same neighbor?",
+    "choices": [
+      "A prefix-list always overrides and disables any AS_Path filter-list configured on the same neighbor.",
+      "An AS_Path filter-list and a prefix-list can both be applied to the same neighbor and direction at the same time; a route must pass both to be accepted.",
+      "Cisco IOS allows only one type of inbound filter per neighbor, so an AS_Path filter-list and a prefix-list cannot both be configured on it.",
+      "AS_Path filter-lists can only be applied globally to a BGP process and never to an individual neighbor."
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which of the following is not an actual well-known BGP community?",
+    "choices": [
+      "Private_Route",
+      "Internet",
+      "No_Advertise",
+      "No_Export"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "In the Cisco BGP best-path selection process, which attribute is evaluated second, right after weight?",
+    "choices": [
+      "Weight",
+      "Origin",
+      "Local preference",
+      "Multi-Exit Discriminator (MED)"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "By default, under what condition does a Cisco BGP router compare the MED (Multi-Exit Discriminator) attribute between candidate paths?",
+    "choices": [
+      "MED is never used unless BGP confederations are configured.",
+      "MED is compared for every path by default, regardless of the originating AS.",
+      "Only when the paths were received from neighbors in the same neighboring AS, unless bgp always-compare-med is configured.",
+      "Only when the paths were received from different autonomous systems."
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which BGP message type is used both to advertise newly reachable routes and to withdraw previously advertised routes?",
+    "choices": [
+      "Keepalive",
+      "Open",
+      "Notification",
+      "Update"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "In which BGP finite-state-machine state do peers begin exchanging routing information using Update messages?",
+    "choices": [
+      "Connect",
+      "OpenConfirm",
+      "Active",
+      "Established"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which traffic delivery model most accurately characterizes IP multicast forwarding?",
+    "choices": [
+      "One sender exchanging data with a single specific receiver",
+      "One sender flooding data to every host on the network",
+      "One sender delivering data to a defined set of interested receivers",
+      "Every host exchanging data with every other host simultaneously"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which two protocols form the core building blocks that make IP multicast routing and group membership possible? (Choose two.)",
+    "choices": [
+      "Open Shortest Path First (OSPF)",
+      "Protocol Independent Multicast (PIM)",
+      "Bidirectional Forwarding Detection (BFD)",
+      "Internet Group Management Protocol (IGMP)"
+    ],
+    "answers": [
+      1,
+      3
+    ]
+  },
+  {
+    "question": "According to RFC 2365, which multicast address block is reserved for administratively (organization-local) scoped use and is never assigned globally by IANA?",
+    "choices": [
+      "233.0.0.0/8",
+      "239.0.0.0/8",
+      "232.0.0.0/8",
+      "224.0.0.0/24"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What are the fixed first 24 bits of every Ethernet multicast MAC address derived from an IPv4 multicast group address?",
+    "choices": [
+      "01:00:53",
+      "00:00:5E",
+      "01:00:5E",
+      "01:5E:00"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "How can a host begin receiving traffic for a multicast group without waiting for the next periodic query from its router?",
+    "choices": [
+      "By sending a gratuitous ARP reply for the group's mapped MAC address",
+      "By sending an ICMP router solicitation message",
+      "By sending an unsolicited IGMP membership report for the group",
+      "By waiting passively for a PIM join to arrive from the RP"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What functional capability did IGMPv3 add that IGMPv2 lacks?",
+    "choices": [
+      "The ability for the router to send periodic membership queries",
+      "A shorter default query interval of 60 seconds",
+      "Support for source-filtered membership reports (include/exclude source lists)",
+      "The ability to snoop multicast traffic at Layer 2"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which statement correctly describes IGMPv3's relationship to earlier IGMP versions and multicast service models?",
+    "choices": [
+      "IGMPv3 replaced PIM as the multicast routing protocol",
+      "IGMPv3 works only with SSM and cannot interoperate with IGMPv1/v2 hosts",
+      "IGMPv3 routers can still support IGMPv1 and IGMPv2 hosts, and IGMPv3 can also be used with ASM",
+      "IGMPv3 requires every host to be manually configured with the RP address"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which feature prevents a Layer 2 switch from flooding multicast frames out every port in a VLAN?",
+    "choices": [
+      "IGMP snooping",
+      "Storm control on broadcast traffic",
+      "Spanning Tree PortFast",
+      "Unicast MAC flooding protection"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which two statements accurately describe the shortest path tree (SPT) and rendezvous point tree (RPT) used by PIM-SM? (Choose two.)",
+    "choices": [
+      "The SPT is rooted at the multicast source",
+      "The RPT is rooted at the multicast source",
+      "The RPT is a shared tree rooted at the rendezvous point",
+      "The SPT is a shared tree rooted at the rendezvous point"
+    ],
+    "answers": [
+      0,
+      2
+    ]
+  },
+  {
+    "question": "After the last-hop router (LHR) receives an IGMP membership report from a directly connected receiver, what does it do next?",
+    "choices": [
+      "It floods the join request out all PIM-enabled interfaces",
+      "It sends a PIM join message directly toward the source",
+      "It sends a PIM register message toward the source",
+      "It sends a PIM join message toward the rendezvous point"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "When a multicast source connected to the first-hop router (FHR) starts sending traffic but no receivers have joined yet, what does the FHR do?",
+    "choices": [
+      "It floods the encapsulated data as multicast register messages to all PIM neighbors",
+      "It drops the traffic until a PIM join is received from a downstream router",
+      "It encapsulates the multicast data inside PIM register messages and unicasts them to the RP until it gets a register-stop",
+      "It waits for the RP to unicast a register message confirming interested receivers exist"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which group-to-RP mapping mechanism was originally developed by Cisco, prior to the standardized Bootstrap Router mechanism?",
+    "choices": [
+      "Bootstrap Router (BSR)",
+      "Anycast-RP",
+      "Auto-RP",
+      "Static RP configuration"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which statement about rendezvous points (RPs) in PIM dense mode (PIM-DM) is correct?",
+    "choices": [
+      "PIM-DM requires at least one RP to build the initial flood-and-prune tree",
+      "PIM-DM requires two RPs configured in an active/standby pair",
+      "PIM-DM uses a single RP elected dynamically via BSR",
+      "PIM-DM does not use RPs at all, since it floods traffic and then prunes unwanted branches"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "In NTP, what term describes the numeric value indicating how many hops a device is from an authoritative reference clock, used to gauge how trustworthy that time source is?",
+    "choices": [
+      "Root dispersion",
+      "Administrative distance",
+      "Poll interval",
+      "Stratum"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "An NTP client has been configured to reference three different NTP servers at the same time. Which statement best describes how the client actually uses these servers to set its clock?",
+    "choices": [
+      "It always uses the first server listed in the configuration and ignores the others unless that one fails",
+      "It averages the time reported by all configured servers into a single value",
+      "It synchronizes to only one selected server at a time, chosen using criteria such as stratum and clock stability",
+      "It alternates between the servers on a fixed round-robin schedule"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What is the main benefit of configuring a peer association between two NTP servers, instead of a simple client-server relationship?",
+    "choices": [
+      "It lets both devices stay synchronized with each other and provides redundancy if one of them loses contact with its higher-stratum source",
+      "It allows both devices to share a single IP address for all NTP queries",
+      "It forces both devices to become stratum 1 references regardless of their actual hardware clock",
+      "It removes the need for a stratum hierarchy between the two devices"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which command should be used on a Cisco IOS router to display the currently active NAT translation entries?",
+    "choices": [
+      "show xlate",
+      "show ip nat translations",
+      "show ip translations",
+      "show nat table"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "A company uses the private range 10.0.0.0/8 internally. A workstation with address 10.1.1.1 sends traffic to the Internet through a NAT-enabled edge router. From the router's NAT perspective, this original 10.1.1.1 address is classified as which type of address?",
+    "choices": [
+      "Inside global",
+      "Inside local",
+      "Outside local",
+      "Outside global"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "By default, how long does a Cisco router keep a dynamic NAT translation entry for a TCP connection before removing it from the translation table due to inactivity?",
+    "choices": [
+      "1 hour",
+      "12 hours",
+      "4 hours",
+      "24 hours"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which global configuration command changes the default idle timeout applied to dynamic NAT translation entries?",
+    "choices": [
+      "ip nat pool timeout seconds",
+      "nat translation-timeout seconds",
+      "ip nat translation timeout seconds",
+      "ip nat inside timeout seconds"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which two limitations of a typical host's default-gateway setup are addressed by first-hop redundancy protocols (FHRPs) such as HSRP, VRRP, and GLBP? (Choose two.)",
+    "choices": [
+      "Hosts typically reach their default gateway through a static route entry that does not react automatically to a gateway outage",
+      "Hosts must run a distance-vector routing protocol to pick the best gateway",
+      "Hosts are usually configured with only a single default gateway and have no built-in way to fail over to a backup",
+      "Hosts must run a link-state routing protocol to learn about every available gateway on the segment"
+    ],
+    "answers": [
+      0,
+      2
+    ]
+  },
+  {
+    "question": "Which two first-hop redundancy protocols are Cisco-proprietary rather than open industry standards? (Choose two.)",
+    "choices": [
+      "VRRP",
+      "HSRP",
+      "ODR",
+      "GLBP"
+    ],
+    "answers": [
+      1,
+      3
+    ]
+  },
+  {
+    "question": "Which interface configuration command assigns 10.1.1.1 as the virtual IP address for HSRP group 1?",
+    "choices": [
+      "hsrp 1 vip 10.1.1.1",
+      "standby 1 ip 10.1.1.1",
+      "hsrp 1 ip 10.1.1.1",
+      "standby ip 1 10.1.1.1"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which first-hop redundancy protocol natively provides load balancing of outbound traffic across multiple gateway routers while presenting a single virtual IP address to hosts?",
+    "choices": [
+      "HSRP",
+      "VRRP",
+      "ODR",
+      "GLBP"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "In VRRP terminology, which router role performs the same function as the active router in an HSRP group?",
+    "choices": [
+      "Backup",
+      "Master",
+      "Standby",
+      "Primary"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "By default, how many IP hops away can an eBGP neighbor be before the session requires 'ebgp-multihop' to be configured?",
+    "choices": [
+      "eBGP peers are expected to be directly connected (one IP hop away); reaching a neighbor more than one hop away requires 'ebgp-multihop' to be configured",
+      "eBGP sessions can only be established between loopback interfaces",
+      "Any number, since eBGP has no hop-count restriction by default",
+      "eBGP always requires exactly two intermediate hops regardless of configuration"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which LACP mode combination will NOT form an EtherChannel bundle?",
+    "choices": [
+      "Active and passive",
+      "Active and active",
+      "Passive and passive",
+      "On and on"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which IGMP version introduced the source-specific membership reports required by SSM (Source-Specific Multicast)?",
+    "choices": [
+      "IGMPv2",
+      "IGMPv1",
+      "IGMPv3",
+      "IGMPv4"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "In NTP, what does a device's 'stratum' number represent?",
+    "choices": [
+      "The encryption strength used for NTP authentication",
+      "The number of NTP clients a server can support simultaneously",
+      "The physical rack unit height of the NTP appliance",
+      "The number of hops from that device to the authoritative reference clock (stratum 0)"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What is the key difference between static NAT and dynamic NAT?",
+    "choices": [
+      "Static NAT can only be used with IPv6, dynamic NAT only with IPv4",
+      "Static NAT requires a routing protocol; dynamic NAT does not",
+      "Static NAT creates a fixed, permanent one-to-one mapping between a specific inside address and a specific outside address; dynamic NAT assigns addresses from a pool as needed",
+      "Dynamic NAT always uses port translation, while static NAT never does"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "In a PBR route-map, what does the 'match' clause do, as distinct from the 'set' clause?",
+    "choices": [
+      "'match' defines which traffic the sequence applies to; 'set' defines the action taken on that matched traffic",
+      "'match' defines the action taken; 'set' defines which traffic is selected",
+      "'match' and 'set' are interchangeable keywords with identical function",
+      "'match' only applies to BGP route-maps, never to PBR"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What is the purpose of the Reverse Path Forwarding (RPF) check in PIM?",
+    "choices": [
+      "To translate multicast group addresses into unicast addresses",
+      "To limit the maximum number of receivers per group",
+      "To encrypt multicast traffic between the source and receivers",
+      "To verify that a multicast packet arrived on the interface the router would use to route back toward the source, preventing loops"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What is the default native VLAN on a Cisco switch's 802.1Q trunk, unless explicitly changed?",
+    "choices": [
+      "VLAN 1",
+      "VLAN 0",
+      "VLAN 4095",
+      "VLAN 1002"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What is the difference between LACP 'active' mode and LACP 'passive' mode on an EtherChannel member port?",
+    "choices": [
+      "An active-mode port initiates LACP negotiation by sending LACP packets; a passive-mode port only responds if it receives LACP packets first, so at least one side of the link must be active",
+      "Active mode uses LACP while passive mode uses PAgP on the same port",
+      "Passive mode forms the channel faster because it skips negotiation entirely",
+      "Active and passive modes only differ in the maximum number of links they support"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Do EIGRP hello and hold timers need to match between neighbors for an adjacency to form?",
+    "choices": [
+      "Yes, both timers must match exactly",
+      "Only the hello timer must match; hold time is irrelevant",
+      "Only on point-to-point links; multipoint links require matching timers",
+      "No, hold time is locally significant and advertised to the neighbor"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which OSPF LSA type tells other areas how to reach an ASBR located in a different area?",
+    "choices": [
+      "Type 1",
+      "Type 3",
+      "Type 2",
+      "Type 4"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Two switches have matching MST configuration names and revision numbers, but a different VLAN-to-instance mapping table. What happens?",
+    "choices": [
+      "They still join the same MST region",
+      "STP stops running on both switches",
+      "Only the mapping table is ignored; they merge normally",
+      "They end up in different MST regions"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "In an HSRP virtual MAC address like 0000.0c07.acXX, what does 'XX' represent?",
+    "choices": [
+      "The physical interface index",
+      "The router's priority value",
+      "A random value assigned at each election",
+      "The HSRP group number, in hex"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which two commands manually clear an err-disabled port after fixing the root cause? (Choose two.)",
+    "choices": [
+      "errdisable recovery cause bpduguard",
+      "errdisable detect cause bpduguard",
+      "no shutdown",
+      "shutdown"
+    ],
+    "answers": [
+      2,
+      3
+    ]
+  },
+  {
+    "question": "What is the default idle timeout for a dynamic NAT translation entry on Cisco IOS?",
+    "choices": [
+      "24 hours",
+      "12 hours",
+      "4 hours",
+      "48 hours"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which command lists exactly the interfaces participating in an EIGRP process?",
+    "choices": [
+      "show ip eigrp neighbors",
+      "show ip eigrp interfaces",
+      "show ip route eigrp",
+      "show ip protocols"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which command load-balances an EtherChannel based on Layer 2 source/destination MAC address?",
+    "choices": [
+      "port-channel load-balance src-dst-mac",
+      "port-channel load-balance src-mac",
+      "port-channel load-balance dst-mac",
+      "port-channel load-balance src-dst-ip"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Redistributing EIGRP AS 100 into OSPF process 2 as external type 1, including subnets — which command is correct?",
+    "choices": [
+      "redistribute eigrp 100 metric-type 1",
+      "redistribute eigrp 100 subnets metric-type 2",
+      "redistribute ospf 2 subnets metric-type 1",
+      "redistribute eigrp 100 subnets metric-type 1"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which EtherChannel mode bundles ports without running PAgP or LACP negotiation?",
+    "choices": [
+      "Desirable",
+      "Auto",
+      "On",
+      "Active"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Where is BGP neighbor password authentication configured?",
+    "choices": [
+      "Under the address-family submode",
+      "Under the interface configuration mode",
+      "Under line vty configuration mode",
+      "Under router bgp configuration mode"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What is the general term for overriding default destination-based forwarding to optimize the path for specific traffic?",
+    "choices": [
+      "Path control",
+      "Load balancing",
+      "Traffic engineering, which only applies to MPLS",
+      "Data plane programming"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which loop-prevention mechanism immediately advertises an unreachable metric when a link fails?",
+    "choices": [
+      "Split horizon",
+      "Route poisoning",
+      "Holddown timer",
+      "Poison reverse"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which of these is a First Hop Redundancy Protocol (FHRP)?",
+    "choices": [
+      "BGP",
+      "LACP",
+      "VRRP",
+      "GRE"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What allows a multilayer switch to route between VLANs without a router-on-a-stick?",
+    "choices": [
+      "Switch Virtual Interface (SVI)",
+      "Bridge Virtual Interface (BVI)",
+      "Subinterfaces on a trunk port",
+      "A loopback interface per VLAN"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "A VTP server runs version 1; its clients are version-2-capable. What happens by default?",
+    "choices": [
+      "Only VLANs 1-1005 propagate; extended VLANs are dropped",
+      "The domain automatically upgrades the server to v2",
+      "VTP messages exchange normally; the clients simply operate in v1 mode",
+      "The clients fail to join the domain"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which attributes identify an MST region, and must match across all its member switches? (Choose three.)",
+    "choices": [
+      "Configuration revision number",
+      "VLAN-to-instance mapping table",
+      "Configuration name",
+      "Maximum bridge diameter"
+    ],
+    "answers": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "question": "Which are valid reasons a BGP neighbor gets stuck in the Active state? (Choose three.)",
+    "choices": [
+      "There is no route to the neighbor's address",
+      "The neighbor statement points to the wrong IP address",
+      "The neighbor is configured as iBGP instead of eBGP",
+      "The remote AS number in the neighbor statement is wrong"
+    ],
+    "answers": [
+      0,
+      1,
+      3
+    ]
+  },
+  {
+    "question": "A key chain used for EIGRP or OSPFv2 authentication is associated to which element?",
+    "choices": [
+      "The autonomous system number",
+      "The routing process (globally)",
+      "The interface",
+      "Each individual neighbor statement"
+    ],
+    "answers": [
+      2
+    ]
+  }
+]

@@ -1,0 +1,29 @@
+<svg viewBox="0 0 520 270" xmlns="http://www.w3.org/2000/svg" width="520" height="270" style="font-family:sans-serif;background:#fff">
+  <ellipse cx="260" cy="132" rx="68" ry="36" fill="#f0f4ff" stroke="#4f46e5" stroke-width="1.5" stroke-dasharray="4 2"/>
+  <text x="260" y="127" font-size="10" font-weight="700" fill="#4f46e5" text-anchor="middle">DMVPN</text>
+  <text x="260" y="141" font-size="8" fill="#4f46e5" text-anchor="middle">OSPFv2 Area 0</text>
+  <rect x="18" y="28" width="80" height="38" rx="7" fill="#eff3ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="58" y="48" font-size="12" font-weight="700" fill="#2563eb" text-anchor="middle">R1</text>
+  <text x="58" y="61" font-size="8" fill="#374151" text-anchor="middle">Branch A</text>
+  <text x="18" y="20" font-size="7.5" fill="#6b7280">10.10.10.0/24</text>
+  <rect x="422" y="28" width="80" height="38" rx="7" fill="#eff3ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="462" y="48" font-size="12" font-weight="700" fill="#2563eb" text-anchor="middle">R2</text>
+  <text x="462" y="61" font-size="8" fill="#374151" text-anchor="middle">Branch B</text>
+  <text x="422" y="20" font-size="7.5" fill="#6b7280">10.10.20.0/24</text>
+  <rect x="215" y="210" width="90" height="38" rx="7" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="260" y="230" font-size="12" font-weight="700" fill="#ea580c" text-anchor="middle">Hub</text>
+  <text x="260" y="243" font-size="8" fill="#374151" text-anchor="middle">10.10.1.0/24</text>
+  <line x1="94" y1="52" x2="195" y2="120" stroke="#6b7280" stroke-width="1.5"/>
+  <text x="124" y="79" font-size="7" fill="#374151" text-anchor="middle">192.168.0.10/24</text>
+  <text x="124" y="90" font-size="7" fill="#6b7280" text-anchor="middle">172.16.0.4/30</text>
+  <line x1="426" y1="52" x2="325" y2="120" stroke="#6b7280" stroke-width="1.5"/>
+  <text x="396" y="79" font-size="7" fill="#374151" text-anchor="middle">192.168.0.20/24</text>
+  <text x="396" y="90" font-size="7" fill="#6b7280" text-anchor="middle">172.16.0.8/30</text>
+  <line x1="260" y1="168" x2="260" y2="210" stroke="#6b7280" stroke-width="1.5"/>
+  <text x="292" y="188" font-size="7" fill="#374151">192.168.0.1/24</text>
+  <text x="292" y="200" font-size="7" fill="#6b7280">172.16.0.0/30</text>
+  <line x1="75" y1="66" x2="222" y2="210" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <line x1="445" y1="66" x2="298" y2="210" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="118" y="152" font-size="7.5" fill="#7c3aed" text-anchor="middle">DMVPN Tunnel</text>
+  <text x="402" y="152" font-size="7.5" fill="#7c3aed" text-anchor="middle">DMVPN Tunnel</text>
+</svg>

@@ -1,0 +1,1828 @@
+[
+  {
+    "question": "Which statement about Cisco TrustSec Security Group Tags (SGTs) is correct?",
+    "choices": [
+      "SGTs are assigned based on the destination IP address only, never based on user or device identity information",
+      "SGTs are only usable with MACsec encryption enabled",
+      "SGTs replace the need for VLANs entirely",
+      "SGTs classify traffic and enable policy enforcement independent of IP addressing or topology"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "At which layer does MACsec (802.1AE) provide encryption?",
+    "choices": [
+      "Layer 2, encrypting Ethernet frames hop-by-hop between adjacent devices",
+      "Layer 4, encrypting TCP/UDP segments",
+      "Layer 3, encrypting the IP header and payload",
+      "Layer 7, encrypting application data end-to-end regardless of how many Layer 2 hops the traffic crosses"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "A network has MACsec enabled between Switch A and Switch B, and separately between Switch B and Switch C. If a frame travels from A to C through B, what happens to the encryption?",
+    "choices": [
+      "The frame is encrypted only once at the source and decrypted only at the final destination, exactly like end-to-end IPsec would behave",
+      "The frame remains encrypted with the same key throughout the path",
+      "MACsec cannot be used across more than one hop",
+      "The frame is decrypted at B, processed, and re-encrypted with a different session key before forwarding to C"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What is the role of the Security Association Protocol (SAP) or MKA (MACsec Key Agreement) in a MACsec deployment?",
+    "choices": [
+      "It performs deep packet inspection on encrypted traffic without ever needing to decrypt it first at any point",
+      "It assigns SGTs to endpoints",
+      "It negotiates and manages the encryption keys used to secure the point-to-point link",
+      "It routes traffic between TrustSec domains"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "In a TrustSec architecture, what device typically performs SGT propagation over links that do not support inline tagging?",
+    "choices": [
+      "SGT is dropped and traffic is untagged",
+      "SGT is converted into a VLAN ID automatically by the switch, with no need for SXP or any additional propagation protocol",
+      "SGT is carried using SXP (SGT Exchange Protocol) to propagate IP-to-SGT bindings to devices without hardware support",
+      "SGT is embedded in the DSCP field"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which component enforces TrustSec policy based on SGT-to-SGT communication rules?",
+    "choices": [
+      "The VTP server",
+      "The Security Group ACL (SGACL), applied at the enforcement point",
+      "The STP root bridge, which centrally enforces every SGACL policy for the entire Layer 2 domain",
+      "The DHCP relay agent"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which statement correctly compares MACsec and IPsec?",
+    "choices": [
+      "MACsec requires a VPN gateway, while IPsec does not",
+      "IPsec only works on wireless links, while MACsec only works on wired links",
+      "Both provide identical end-to-end encryption across multiple routed hops, making the two technologies fully interchangeable",
+      "MACsec secures Layer 2 links hop-by-hop; IPsec can secure traffic end-to-end across Layer 3 routed paths"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which is a primary benefit of TrustSec's SGT-based segmentation compared to traditional VLAN-based segmentation?",
+    "choices": [
+      "It decouples policy from IP addressing/topology, simplifying segmentation across the network without redesigning VLANs/subnets",
+      "It eliminates the need for any access control policy at all, since SGT-based segmentation enforces itself automatically without configuration",
+      "It requires re-IPing the entire network",
+      "It only works within a single VLAN"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What happens to MACsec-protected traffic if it needs to traverse an untrusted, non-MACsec-capable Layer 2 device in the middle of the path?",
+    "choices": [
+      "Nothing changes, IPsec takes over automatically",
+      "The device automatically upgrades to support MACsec",
+      "MACsec automatically tunnels through the device transparently, re-establishing hop-by-hop protection on the other side without any support needed",
+      "The chain of hop-by-hop protection is broken at that device, since MACsec requires MACsec-capable devices at every hop"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which Cisco platform typically acts as the policy administration point (PAP) in a TrustSec deployment, defining SGTs and SGACL policies?",
+    "choices": [
+      "Cisco Catalyst Center only",
+      "Cisco Identity Services Engine (ISE)",
+      "Cisco IOS XR route processor",
+      "Cisco WLC, since wireless controllers are solely responsible for defining every SGT and SGACL policy"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What's the difference between a simple VTY line password and local username-based authentication?",
+    "choices": [
+      "Line passwords are always more secure than username-based authentication, since they cannot be individually compromised",
+      "They provide identical security and auditability",
+      "Local username authentication can't be combined with AAA",
+      "A line password gives no per-user accountability; username auth requires individual credentials"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "How does TACACS+ differ from RADIUS regarding Authentication and Authorization?",
+    "choices": [
+      "RADIUS separates them; TACACS+ combines them into one process",
+      "Neither protocol distinguishes Authentication from Authorization in any meaningful, configurable way at all",
+      "TACACS+ doesn't support Authorization at all",
+      "TACACS+ separates them into distinct processes for granular control; RADIUS combines them"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What's a key difference in what TACACS+ and RADIUS encrypt?",
+    "choices": [
+      "TACACS+ encrypts the entire packet body; RADIUS only encrypts the password field",
+      "RADIUS encrypts the entire packet, while TACACS+ only encrypts the password field in every exchange",
+      "Both encrypt the entire packet identically",
+      "Neither protocol encrypts anything by default"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What's the primary functional difference between a standard and extended ACL?",
+    "choices": [
+      "Standard matches source IP only; extended can match source/destination IP, protocol, and ports",
+      "Extended ACLs can only be applied outbound, never inbound",
+      "They're functionally identical, differing only in numbering range",
+      "A standard ACL can filter based on Layer 4 ports, while extended cannot filter beyond the source IP under any IOS version"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What's the primary purpose of Control Plane Policing (CoPP)?",
+    "choices": [
+      "To provide QoS marking for user data traffic, since CoPP has no visibility into CPU-destined packets at all",
+      "To replace the need for any ACLs on the device",
+      "To encrypt all traffic passing through the data plane",
+      "To protect the control-plane CPU from excessive/malicious traffic via rate-limiting or filtering"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Why is token-based auth (like OAuth 2.0 bearer tokens) preferred over sending username/password every call?",
+    "choices": [
+      "Tokens can be scoped, time-limited, and revoked independently, reducing credential exposure",
+      "Tokens never expire, unlike passwords",
+      "Sending username/password on every call is always more secure than tokens, since credentials never leave the client's network",
+      "Token-based auth removes the need for HTTPS"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What does 'defense in depth' refer to?",
+    "choices": [
+      "A specific Cisco product name",
+      "Multiple layered security controls, so if one fails, others still protect",
+      "Only securing the perimeter and trusting everything inside",
+      "Relying on a single, very strong security control for the whole network"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What's the purpose of posture assessment in a NAC solution like ISE?",
+    "choices": [
+      "It only assigns an IP address to the endpoint",
+      "It configures the RADIUS attributes returned in an Access-Accept, determining VLAN assignment without evaluating compliance",
+      "It checks whether an endpoint meets compliance criteria before/after granting access, or places it in remediation",
+      "It replaces the need for 802.1X authentication"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What capability distinguishes an NGFW from a traditional stateful firewall?",
+    "choices": [
+      "App awareness, integrated IPS, and identity-based policy, beyond port/protocol filtering",
+      "NGFWs can't perform stateful inspection at all",
+      "Traditional stateful firewalls already include full app-layer inspection",
+      "An NGFW can only filter by source/destination IP, just like a traditional firewall"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What's the key security difference between 'enable password' and 'enable secret'?",
+    "choices": [
+      "'enable password' uses a stronger and more modern hashing algorithm by default on every current Cisco IOS release",
+      "Neither command has any impact on device security",
+      "'enable secret' stores a strong hash by default; 'enable password' stores it weakly/reversibly",
+      "They're identical in security, differing only in syntax"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Why is SSH generally preferred over Telnet for remote management access?",
+    "choices": [
+      "Telnet encrypts sessions, and SSH does not",
+      "SSH encrypts the whole session including credentials; Telnet sends everything in plaintext",
+      "SSH can't be used for CLI access, only file transfer",
+      "SSH and Telnet both support optional session encryption, but Telnet enables it by default while SSH requires generating a key"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which transport protocol and port does TACACS+ use by default, versus RADIUS?",
+    "choices": [
+      "TACACS+ uses TCP port 49; RADIUS uses UDP ports 1812/1813",
+      "TACACS+ uses HTTP as its transport",
+      "TACACS+ uses UDP port 49; RADIUS uses TCP ports 1812/1813",
+      "Both use TCP port 49 by default"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What happens to a packet that matches no explicit statement in a Cisco ACL?",
+    "choices": [
+      "The packet causes the router to reboot",
+      "The ACL is automatically disabled",
+      "It's always permitted by default, since ACLs assume permit",
+      "It's denied, due to the implicit 'deny any' at the end of every ACL"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What's a practical advantage of named ACLs over numbered ACLs?",
+    "choices": [
+      "Numbered ACLs support far more entries than named ACLs, which is their only real advantage over the naming scheme",
+      "Named ACLs let entries be added/removed individually by sequence, and the name is descriptive",
+      "Named ACLs can't be applied to any interface",
+      "There's no functional difference between named and numbered ACLs"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Why is HTTPS (TLS) essential for securing REST API communications?",
+    "choices": [
+      "HTTP and HTTPS provide identical security for API traffic",
+      "HTTPS eliminates the need for any authentication token",
+      "HTTPS encrypts data in transit, protecting credentials, tokens, and payload from interception",
+      "HTTPS is only relevant for browser-based access, not for API calls made by automated scripts without any browser"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What does 'least privilege' mean applied to API access scopes/roles?",
+    "choices": [
+      "A client should only get the minimum permissions needed, not broad/admin access by default",
+      "Least privilege only applies to human users, never to API service accounts or automated client credentials",
+      "It means API calls should always be rate-limited to one per minute",
+      "Every client should get full admin access by default for convenience"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "In 802.1X, what are the three key roles involved?",
+    "choices": [
+      "Only two roles exist: Supplicant and Authenticator, with no Authentication Server",
+      "Supplicant (client), Authenticator (switch/AP), and Authentication Server (e.g. RADIUS)",
+      "Router, Switch, and Access Point, with no client-side role",
+      "Client, Server, and Firewall, with no other roles defined"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What's the purpose of MAB (MAC Authentication Bypass) in a NAC deployment?",
+    "choices": [
+      "It disables all authentication for devices matching a MAC address whitelist without any verification of compliance posture",
+      "It completely replaces 802.1X for all devices, even those capable of it",
+      "It's used only for wireless guest networks, never wired ports",
+      "It lets devices that can't do 802.1X (printers, IoT) authenticate via MAC address as fallback"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What's the primary role of Cisco Firepower Management Center (FMC)?",
+    "choices": [
+      "It only manages licensing, with no policy or monitoring capability for any connected Firepower device at all",
+      "It's a hardware appliance that replaces the FTD firewall itself",
+      "Centralized policy management, monitoring, and reporting for one or more FTD devices",
+      "It's used for wireless controller management"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What does Application Visibility and Control (AVC) provide in a Cisco NGFW/router?",
+    "choices": [
+      "AVC replaces the need for any firewall rules",
+      "AVC is used for physical cable diagnostics",
+      "Identifying specific apps generating traffic and applying granular policy based on that identity",
+      "Only the ability to see interface bandwidth utilization, with no application-level detail beyond simple byte counters"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What do the 'host', 'transit', and 'CEF-exception' CoPP sub-interfaces each classify?",
+    "choices": [
+      "'Host' = traffic to the device itself; 'transit' = passing traffic that still reaches the CPU; 'CEF-exception' = traffic punted due to a forwarding exception",
+      "All three are functionally identical, existing only for redundancy",
+      "They classify traffic by physical port only, not type or destination",
+      "'Host' and 'transit' both refer to traffic destined to the device itself, while 'CEF-exception' refers only to multicast traffic reaching the CPU"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "In which direction does CoPP apply its policy?",
+    "choices": [
+      "Only to transit traffic passing through the device",
+      "To traffic between two VLANs on the same switch",
+      "To traffic destined TO the device's control plane (the CPU itself)",
+      "Only to traffic sourced by the device toward external hosts"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which Cisco IOS mechanism is used to configure CoPP?",
+    "choices": [
+      "A service-policy applied under the 'control-plane' context, using class-maps and a policy-map",
+      "QoS marking with 'mls qos trust'",
+      "A VACL (VLAN ACL) configuration",
+      "An access-list applied directly to a physical interface with 'ip access-group', functionally identical to CoPP"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Before 802.1X completes, what access does a switch port typically allow?",
+    "choices": [
+      "Trunk-level access to all VLANs",
+      "No traffic, including DHCP",
+      "Full, unrestricted access to the network, exactly as if 802.1X authentication had already completed successfully",
+      "Restricted access via a pre-authentication ACL, allowing only what's needed (DHCP, ISE)"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which statement correctly distinguishes TACACS+ from RADIUS?",
+    "choices": [
+      "TACACS+ encrypts the entire packet body; RADIUS encrypts only the password field",
+      "TACACS+ encrypts only the password; RADIUS encrypts the entire packet body",
+      "Neither protocol encrypts any part of the packet",
+      "Both encrypt the entire packet identically"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which AAA protocol separates authentication and authorization, suited for granular per-command authorization?",
+    "choices": [
+      "LDAP",
+      "RADIUS",
+      "Kerberos",
+      "TACACS+"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "In a standard IPv4 ACL, which criterion can be used to match traffic?",
+    "choices": [
+      "Source IP address only",
+      "Destination MAC address",
+      "VLAN tag",
+      "Source and destination IP plus Layer 4 port"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "By default, what happens to a packet matching no explicit ACL statement on an interface?",
+    "choices": [
+      "It's queued until an admin manually decides during the next maintenance window",
+      "It's denied, due to an implicit 'deny all' at the end of every ACL",
+      "It's permitted, since ACLs default to permit",
+      "It's forwarded using the next ACL in sequence"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What does a CVSS score help an organization do when triaging vulnerabilities?",
+    "choices": [
+      "Provides a standardized severity rating, helping prioritize remediation by relative risk",
+      "Classifies vulnerabilities only by which vendor reported them",
+      "It has no practical use in prioritization; every vulnerability must be treated as equally urgent regardless of score",
+      "Automatically patches the vulnerability once scored"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which authentication mechanism involves the client sending a token in the 'Authorization: Bearer &lt;token&gt;' HTTP header on each API request?",
+    "choices": [
+      "IPsec",
+      "OAuth 2.0 token-based authentication",
+      "Basic authentication with username/password on every request",
+      "802.1X"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Why is HTTPS (TLS) considered essential for securing REST API calls that carry authentication credentials or tokens?",
+    "choices": [
+      "HTTPS encrypts the data in transit, preventing credentials/tokens from being intercepted in cleartext",
+      "HTTPS is only needed for GET requests",
+      "HTTPS makes the API respond faster",
+      "HTTPS replaces the need for any authentication mechanism entirely, since TLS alone verifies the identity of every client"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which command creates a local username/password database entry?",
+    "choices": [
+      "line vty 0 4",
+      "username admin password Cisco123",
+      "aaa new-model",
+      "enable secret Cisco123, which also creates a username entry automatically"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What's the effect of 'login local' applied under 'line vty 0 4'?",
+    "choices": [
+      "It disables authentication entirely for VTY lines",
+      "It applies only to console access, not VTY",
+      "It requires VTY users to authenticate against the local username database",
+      "It forces RADIUS authentication, bypassing the local database entirely"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "How does managing an FTD via FDM differ from via FMC?",
+    "choices": [
+      "FDM manages multiple FTDs centrally; FMC only manages one at a time",
+      "FDM and FMC both run as separate centralized platforms managing multiple FTD devices, differing mainly in licensing tier",
+      "FDM needs a separate appliance; FMC runs directly on the FTD device",
+      "FDM is a local, single-device web UI on the FTD itself; FMC centrally manages many FTDs"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Beyond QoS, how can AVC help detect 'shadow IT'?",
+    "choices": [
+      "AVC can only detect applications that are already known and pre-approved, making it unable to surface anything unexpected",
+      "AVC has no visibility-reporting capability, only QoS marking",
+      "AVC reporting can reveal unexpected/unsanctioned apps actually running on the network",
+      "Shadow IT detection requires a completely separate product"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What's the difference between 'banner motd' and 'banner login' on a Cisco device?",
+    "choices": [
+      "MOTD displays before the login prompt; login banner displays at the prompt itself",
+      "The login banner only displays after successful authentication; MOTD never displays",
+      "They're two names for the same banner, shown at the same point",
+      "Both only apply to console connections, never VTY"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Why does local username auth give better accountability than a shared line password?",
+    "choices": [
+      "Both provide identical accountability; neither can identify who took an action",
+      "A shared line password provides equivalent individual accountability as long as syslog also logs the source IP of each session",
+      "With usernames, actions in syslog/AAA records attribute to a specific person; a shared password can't distinguish who acted",
+      "Accountability has no relevance to authentication method choice"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What's the purpose of configuring 'exec-timeout' on VTY/console lines?",
+    "choices": [
+      "Any value greater than zero permanently disables new sessions on that line",
+      "It has no security purpose, only controlling CLI prompt color",
+      "It disconnects an idle session after inactivity, reducing risk from an unattended authenticated session",
+      "'exec-timeout' controls how long the initial login attempt itself can take before that login attempt times out"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What role does a local username database play as a 'fallback' when AAA is the primary method?",
+    "choices": [
+      "The local database is typically deleted entirely once AAA is configured",
+      "Local auth can never be a fallback alongside AAA server-based authentication",
+      "A local fallback is checked in parallel with the AAA server; whichever responds first is used",
+      "AAA method lists can specify local auth as backup if the primary AAA servers are unreachable"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which command(s) verify configured AAA method lists and help troubleshoot AAA issues?",
+    "choices": [
+      "'show interfaces status' shows AAA config alongside link status",
+      "AAA configuration and troubleshooting can never be verified through any Cisco IOS command output or debug at all",
+      "'show running-config | section aaa' plus 'debug aaa authentication' to review config and observe the live exchange",
+      "'show vlan brief' is the only command showing AAA-related info"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What's a wildcard mask in ACL config, and how does it differ from a subnet mask?",
+    "choices": [
+      "A wildcard mask determines which destination MAC address bits must match for a Layer 2 ACL entry only",
+      "It can express a range but can't define an exact single-host match",
+      "A wildcard mask and subnet mask are functionally identical, fully interchangeable",
+      "It specifies which bits must match exactly (0) vs. don't-care bits (1) — the inverse logic of a subnet mask"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What does the 'host' keyword in an ACL statement represent as a wildcard mask?",
+    "choices": [
+      "It matches exactly one address, equivalent to a wildcard mask of 0.0.0.0",
+      "It matches every address, functionally identical to 'any'",
+      "It's equivalent to a wildcard mask of 255.255.255.255, matching everything",
+      "It can only be used in a standard ACL, invalid in an extended ACL"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Why can't a standard ACL filter traffic by specific application (like blocking only HTTP)?",
+    "choices": [
+      "It can only match source IP, with no way to distinguish protocol/port (Layer 4), which needs an extended ACL",
+      "Standard ACLs can match on protocol type even though they cannot match on the specific destination port number",
+      "No Cisco ACL type (standard or extended) supports app-specific filtering at all",
+      "Standard ACLs can match destination port just as well as extended ACLs"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What's the security value of API request/response logging, beyond operational troubleshooting?",
+    "choices": [
+      "Detailed access logs can reveal anomalous patterns (failed auth spikes, unexpected access), supporting monitoring and forensics",
+      "API logging has no security relevance, only helping debug during development",
+      "API logs provide zero investigative value for a security incident",
+      "Logging every API request is mainly useful for billing and usage-metering rather than for any security-monitoring purpose"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What's the purpose of multi-domain authentication (MDA) with an IP phone + PC on one port?",
+    "choices": [
+      "MDA host mode is primarily intended for uplink ports between switches, not for a phone-plus-PC access port scenario",
+      "MDA places phone/PC in different VLANs but forces them to share one auth method",
+      "MDA only permits one domain type (voice OR data), same as single-host mode",
+      "MDA allows one device in the voice domain and one in the data domain simultaneously, each with independent auth/VLAN"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What does 'supplicant' refer to in the 802.1X model?",
+    "choices": [
+      "The switch or AP (the authenticator) itself",
+      "A supplicant is a piece of specialized physical hardware that must be manually inserted into a switch expansion slot",
+      "The authentication server (like ISE)",
+      "The client-side software on the endpoint that initiates the 802.1X exchange with the authenticator"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Why is identity-based policy (rules tied to AD users/groups, not just IPs) valuable in an NGFW?",
+    "choices": [
+      "It can only ever apply to a single user account, never a group",
+      "Policy follows the actual user regardless of device/IP, expressed in business terms like 'the Finance group'",
+      "Identity-based policy has little practical advantage over pure IP-address-based policy in any DHCP or roaming-user scenario",
+      "Enabling it makes IP-based policy entirely unusable on that device"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Why use FMC's periodic summary reports rather than relying only on real-time event monitoring?",
+    "choices": [
+      "Generating reports disables real-time monitoring entirely",
+      "Reports give a trend-oriented view over time (top blocked apps, signatures) useful for planning and spotting longer-term patterns",
+      "FMC's reporting capability limits each generated report to covering a single managed FTD device at a time, never combining trends",
+      "Reporting provides no value beyond real-time monitoring alone"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "In MKA, how is it decided which side of a point-to-point link becomes the 'Key Server'?",
+    "choices": [
+      "It's permanently hardcoded into the switch's serial number by the manufacturer",
+      "Both switches always act as Key Server simultaneously, each generating its own key",
+      "The switches negotiate and elect one side (by priority, MAC as tiebreaker) to generate/distribute the session key",
+      "There is no Key Server concept in MKA at all; each frame carries its own independently negotiated key with no coordination"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Why set a 'login authentication' method list referencing AAA on VTY lines, rather than plain 'login'?",
+    "choices": [
+      "This command is invalid on VTY lines, only valid on console",
+      "Both provide identical behavior, with no meaningful distinction",
+      "Configuring 'login authentication' always disables password-based authentication entirely on that line",
+      "It lets VTY use username-based auth (local/AAA) with accountability, instead of a single shared line password"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Why configure a maximum number of simultaneous VTY sessions rather than unlimited?",
+    "choices": [
+      "VTY limits only affect wireless management sessions",
+      "There is no meaningful reason to limit VTY sessions, since a device CPU and memory are assumed to be unaffected by connections",
+      "A session limit always disables remote access entirely for every admin",
+      "It reduces the risk of resource exhaustion and makes brute-force/DoS attempts harder"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What's the purpose of an 'access-class' applied to VTY lines?",
+    "choices": [
+      "It references an ACL restricting which source IPs can even attempt to connect, before authentication",
+      "An access-class applied to the VTY lines primarily limits the maximum number of simultaneous management sessions permitted",
+      "It always disables authentication entirely on the VTY lines",
+      "Access-class is only valid on the console port, not VTY"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What's the security rationale for disabling unused management interfaces (like an unneeded aux port)?",
+    "choices": [
+      "Every enabled access method is a potential attack surface; disabling unneeded ones removes that avenue",
+      "This practice is only relevant for interfaces carrying production data traffic, not a purely out-of-band aux port",
+      "Every management interface must always stay enabled regardless of use",
+      "Disabling unused interfaces has no security rationale at all"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What does 'aaa authentication login default group tacacs+ local' configure, in terms of order?",
+    "choices": [
+      "This syntax is invalid; method lists can't reference more than one method",
+      "First try TACACS+; if unreachable, fall back to the local username database",
+      "Check the local database first, only falling back to TACACS+ if not found",
+      "Both TACACS+ and local are checked simultaneously, requiring both to pass"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which command verifies an ACL's contents and match counters?",
+    "choices": [
+      "'show running-config' shows the ACL statements but not match counters",
+      "'show ip route' shows ACL counters alongside routing entries",
+      "'show access-lists [name/number]', showing each statement with a running match count",
+      "ACL counters can never be viewed via CLI, only inferred from packet captures"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What does the 'established' keyword in an extended TCP ACL actually check?",
+    "choices": [
+      "It permits only the initial SYN segment, blocking every later segment",
+      "'established' matches TCP segments based on whether ports fall in the ephemeral range, rather than inspecting any flag bits",
+      "It's invalid for TCP, only usable with UDP",
+      "It matches segments with ACK (or RST) set, a simple heuristic for return traffic, not true stateful inspection"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What's the effect of an ACL containing only 'deny' statements, no explicit 'permit', applied to an interface?",
+    "choices": [
+      "It has little effect, behaving as if no ACL were applied",
+      "It still evaluates each statement in order, but falls back to the interface default forwarding once it reaches the end",
+      "IOS rejects such a configuration outright at the moment of entry",
+      "The implicit 'deny all' at the end blocks all matching traffic, since nothing matches a permit"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which command views a CoPP policy's config and matched-traffic statistics?",
+    "choices": [
+      "'show policy-map control-plane', showing per-class stats (matched, dropped, rate-limited)",
+      "'show running-config | section control-plane' shows the policy but no per-class counters",
+      "CoPP stats can never be viewed via CLI, only inferred from CPU utilization",
+      "'show ip route' shows CoPP stats alongside routing entries"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What does mutual TLS (mTLS) add beyond standard one-way TLS?",
+    "choices": [
+      "It adds client-side certificate verification too, so both parties authenticate each other cryptographically",
+      "mTLS eliminates the need for any meaningful data confidentiality, relying purely on certificate exchange alone",
+      "mTLS and one-way TLS provide identical security guarantees",
+      "It only applies to browser traffic, not programmatic API-to-API auth"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which command checks the 802.1X authentication status/session details of a specific interface?",
+    "choices": [
+      "'show interface &lt;int&gt; switchport' shows VLAN and mode in detail, alongside the port's full trunking and native VLAN negotiation history",
+      "'show authentication sessions interface &lt;int&gt;' (or 'show dot1x interface &lt;int&gt;'), showing method, status, and assigned attributes",
+      "802.1X status can never be verified via CLI, only via ISE server logs",
+      "'show ip route' shows 802.1X status alongside routing entries"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Why tune an intrusion policy's rule set instead of accepting the default?",
+    "choices": [
+      "A default rule set may include irrelevant signatures (alert noise) while missing what's actually relevant; tuning focuses detection and cuts false positives",
+      "Tuning always disables every rule in the set entirely",
+      "There is no meaningful reason an organization would ever warrant tuning a default intrusion rule set for its own specific traffic and applications",
+      "Rule sets can never be tuned from their default configuration"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Why does FMC's dashboard surface 'top attackers'/'top targets' views, not just a flat event list?",
+    "choices": [
+      "These views are generated only once a day, so real-time analysis still needs the flat list",
+      "They're only relevant for wireless traffic, not wired",
+      "These summary views provide no practical analytical value beyond what a flat chronological event list alone already gives",
+      "Aggregated views help quickly spot significant patterns that aren't obvious scrolling through thousands of individual events"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which command verifies whether MACsec is actually established and encrypting traffic on an interface?",
+    "choices": [
+      "'show ip route' shows MACsec status alongside routing entries",
+      "'show macsec summary' (or 'show macsec interface &lt;int&gt;'), showing status, cipher suite, and key/session info",
+      "MACsec status can never be verified via CLI, only by physically inspecting the cable",
+      "'show authentication sessions interface &lt;int&gt;' confirms 802.1X success but not whether MACsec encryption itself is up"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which command correctly configures extended ACL 120 to permit only ICMP traffic from network 192.168.1.0/24 to host 2.2.2.2?",
+    "choices": [
+      "access-list 120 deny icmp 192.168.1.0 0.0.0.255 host 2.2.2.2",
+      "access-list 120 permit icmp 192.168.1.0 0.0.0.255 host 2.2.2.2",
+      "access-list 120 permit icmp host 2.2.2.2 192.168.1.0 0.0.0.255",
+      "access-list 120 icmp 192.168.1.0 0.0.0.255 2.2.2.2"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which command correctly configures standard ACL 10 to deny all traffic from network 10.10.10.0/24?",
+    "choices": [
+      "access-list 10 permit 10.10.10.0 0.0.0.255",
+      "access-list deny 10 10.10.10.0 0.0.0.255",
+      "access-list 10 deny 10.10.10.0 255.255.255.0",
+      "access-list 10 deny 10.10.10.0 0.0.0.255"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Among the Cisco IOS password types, which one provides the weakest protection because it is trivially reversible with widely available tools?",
+    "choices": [
+      "Type 9 (scrypt)",
+      "Type 7 (Vigenere-style obfuscation)",
+      "Type 8 (PBKDF2 with SHA-256)",
+      "Type 5 (MD5 hash)"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which encryption type is applied to plaintext passwords already present in the running configuration when an administrator issues the service password-encryption command?",
+    "choices": [
+      "Type 9",
+      "Type 7",
+      "Type 5",
+      "Type 0"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What correctly describes the difference between the \"login\" and \"login local\" line configuration commands? (Choose two.)",
+    "choices": [
+      "\"login\" enables authentication using only a configured line password",
+      "\"login local\" enables authentication against locally configured usernames and passwords",
+      "\"login local\" enables authentication using only a configured line password",
+      "\"login\" enables authentication against a locally configured username database"
+    ],
+    "answers": [
+      0,
+      1
+    ]
+  },
+  {
+    "question": "A user authenticates to a router and lands at privilege level 0 instead of the usual user EXEC level. Which of the following commands can this user still execute? (Choose two.)",
+    "choices": [
+      "disable",
+      "configure terminal",
+      "show running-config",
+      "logout"
+    ],
+    "answers": [
+      0,
+      3
+    ]
+  },
+  {
+    "question": "An administrator wants the vty lines on a router to accept only inbound SSH sessions and reject Telnet entirely. Which two configuration elements accomplish this? (Choose two.)",
+    "choices": [
+      "transport input all under line vty configuration",
+      "An extended ACL permitting only TCP port 22, applied inbound with access-class on the vty lines",
+      "transport input ssh under line vty configuration",
+      "transport output ssh under line vty configuration"
+    ],
+    "answers": [
+      1,
+      2
+    ]
+  },
+  {
+    "question": "What is the first practical step recommended to secure user EXEC access on a Cisco IOS device before deploying a centralized AAA solution?",
+    "choices": [
+      "Configure passwords for local and remote CLI sessions",
+      "Deploy a TACACS+ server for authentication",
+      "Raise the enable secret to privilege level 15",
+      "Enable SSH version 2 on all vty lines"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which line configuration command is typically applied under the auxiliary line to prevent remote administrative access through a dial-up modem?",
+    "choices": [
+      "login local",
+      "transport input none",
+      "exec-timeout 0 0",
+      "no exec"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Why can a device running only SSHv1 not establish a management session with a peer configured to support only SSHv2?",
+    "choices": [
+      "SSHv1 requires a RADIUS server for key exchange that SSHv2 does not support",
+      "SSHv2 works only with certificate-based authentication",
+      "SSHv2 uses TCP port 23 while SSHv1 uses port 22",
+      "SSHv1 and SSHv2 are incompatible protocol versions and cannot interoperate with each other"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "True or false: Configuring \"aaa authorization exec default group ISE-TACACS+ if-authenticated\" automatically forces EXEC authorization on the console line as well as on the vty lines.",
+    "choices": [
+      "False",
+      "True"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which AAA function is primarily responsible for logging the specific commands a user executes on a network device?",
+    "choices": [
+      "Accounting",
+      "Authentication",
+      "Auditing",
+      "Authorization"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which protocol is generally preferred for controlling and auditing administrative access to network devices, due to its command-level authorization granularity?",
+    "choices": [
+      "Telnet",
+      "SSHv2",
+      "RADIUS",
+      "TACACS+"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Over which port and transport protocol does a TACACS+ client communicate with a TACACS+ server?",
+    "choices": [
+      "UDP port 49",
+      "TCP port 389",
+      "TCP port 49",
+      "UDP port 1812"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What is a key advantage of using a centralized AAA server (RADIUS or TACACS+) instead of configuring local authentication independently on every network device?",
+    "choices": [
+      "It eliminates the need to ever configure a local fallback account",
+      "It provides standardized, scalable authentication management across many devices",
+      "It removes the requirement for encrypted management protocols like SSH",
+      "It allows console ports to bypass authentication entirely"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which of the following is NOT typically presented as a benefit of deploying AAA on network devices?",
+    "choices": [
+      "Complete elimination of the need for any local user accounts",
+      "Standardized authentication using RADIUS or TACACS+",
+      "Scalability across many devices",
+      "Increased flexibility and control over access configuration"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "In the commonly used implementation of RADIUS, which UDP port is designated for accounting traffic?",
+    "choices": [
+      "UDP port 1645",
+      "UDP port 1646",
+      "UDP port 1813",
+      "UDP port 1812"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which global configuration command must be entered before any AAA authentication, authorization, or accounting statements can take effect on a Cisco IOS device?",
+    "choices": [
+      "aaa authorization network default",
+      "aaa new-model",
+      "aaa authentication login default",
+      "aaa accounting exec default"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which types of devices can act as a TACACS+ network access server (NAS) requesting services from a TACACS+ daemon?",
+    "choices": [
+      "Routers, switches, and access points",
+      "Only switches",
+      "Only wireless access points",
+      "Only routers"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "An administrator created a AAA authentication method list named \"list1\" and wants a specific vty line to use it instead of the default list. Which line configuration command accomplishes this?",
+    "choices": [
+      "login authentication list1",
+      "aaa authentication login list1",
+      "aaa new-model list1",
+      "aaa authorization exec list1"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "After entering \"tacacs server MYSERVER\" in IOS 15.x, which subcommand specifies the server's IPv4 address (for example, 10.10.10.10)?",
+    "choices": [
+      "aaa tacacs 10.10.10.10",
+      "server 10.10.10.10",
+      "address ipv4 10.10.10.10",
+      "ip tacacs-server 10.10.10.10"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which interface configuration command applies an IPv4 access list to filter traffic on that interface?",
+    "choices": [
+      "ip access-class {number|name} {in|out}",
+      "access-list apply {number|name} {in|out}",
+      "ip access-group {number|name} {in|out}",
+      "ip access-list {number|name} {in|out}"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What is a practical advantage of using named ACLs instead of numbered ACLs?",
+    "choices": [
+      "Named ACLs allow individual entries to be added, removed, or resequenced without recreating the entire list",
+      "Named ACLs can only be applied to VLAN interfaces",
+      "Named ACLs bypass the implicit deny at the end of the list",
+      "Named ACLs support wildcard masks while numbered ACLs do not"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which command is used to apply a port ACL (PACL) filtering IPv4 traffic to a Layer 2 switchport interface?",
+    "choices": [
+      "ip access-class access-list-name {in|out}",
+      "vlan filter access-list-name vlan-list",
+      "mac access-group access-list-name in",
+      "ip access-group access-list-name {in|out}"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "How many access lists can be applied to a single interface, per protocol and per direction (inbound or outbound)?",
+    "choices": [
+      "Up to two",
+      "Up to four",
+      "An unlimited number",
+      "Only one"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which command applies a previously defined VLAN access-map to a specific VLAN or set of VLANs, creating a VACL?",
+    "choices": [
+      "vlan access-map map-name",
+      "ip access-group access-list-name {in|out}",
+      "vlan filter map-name vlan-list",
+      "ip access-class access-list-name {in|out}"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "To which of the following can a port ACL (PACL) be applied? (Choose two.)",
+    "choices": [
+      "A Layer 2 access switchport",
+      "A VLAN interface (SVI)",
+      "A Layer 3 routed subinterface",
+      "A trunk port"
+    ],
+    "answers": [
+      0,
+      3
+    ]
+  },
+  {
+    "question": "Which two types of access lists are specifically designed to filter traffic in a Layer 2 switching environment, as opposed to a routed Layer 3 interface?",
+    "choices": [
+      "Extended numbered ACLs",
+      "Port ACLs (PACLs)",
+      "Standard numbered ACLs",
+      "VLAN ACLs (VACLs)"
+    ],
+    "answers": [
+      1,
+      3
+    ]
+  },
+  {
+    "question": "Once an incoming packet matches an access control entry (ACE) within an ACL, what happens next?",
+    "choices": [
+      "The packet is queued until all ACEs have been checked for a possible better match",
+      "The permit or deny action for that ACE is applied, and evaluation of the remaining ACEs stops",
+      "Evaluation always continues through every remaining ACE regardless of the match",
+      "Only deny actions stop further evaluation; permit actions continue checking subsequent ACEs"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "A VLAN ACL's (VACL) VLAN list can reference all of the following EXCEPT:",
+    "choices": [
+      "Individual Layer 2 switchports",
+      "A range of VLANs",
+      "A single VLAN",
+      "A comma-separated list of multiple VLANs"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which Cisco IOS feature was developed specifically to protect a router's route processor (RP) or CPU from being overwhelmed by excessive or malicious traffic?",
+    "choices": [
+      "Control Plane Policing (CoPP)",
+      "AAA",
+      "Zone-Based Firewall (ZBFW)",
+      "Standard ACLs applied inbound on every interface"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "True or false: Control Plane Policing (CoPP) can apply separate service policies for traffic entering and traffic leaving the control plane.",
+    "choices": [
+      "False",
+      "True"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What is the primary reason an administrator would implement CoPP on a Cisco IOS router?",
+    "choices": [
+      "To translate private addresses destined to the control plane",
+      "To encrypt management traffic destined to the router itself",
+      "To load-balance traffic across multiple WAN links",
+      "To protect the route processor from unnecessary or denial-of-service traffic while prioritizing legitimate control-plane traffic"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which command displays whether a CoPP service policy has been successfully applied to the control plane, along with its matching statistics?",
+    "choices": [
+      "show access-lists control-plane",
+      "show ip interface control-plane",
+      "show running-config | include copp",
+      "show policy-map control-plane"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "In a CoPP configuration, which construct groups previously defined ACLs together in order to classify traffic before a policy action is applied?",
+    "choices": [
+      "A route map",
+      "A class map",
+      "A service map",
+      "The ACL itself, applied directly with ip access-group"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which command attaches a previously defined CoPP policy map to the control plane so it actually takes effect?",
+    "choices": [
+      "policy-map",
+      "ip access-group policy-name control-plane",
+      "service-policy {input|output} policy-name, entered in control-plane configuration mode",
+      "class-map"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "True or false: CoPP is configured and enforced on a per-interface basis, similar to a standard interface ACL.",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "In an SDN architecture, which API type does a controller use to expose network state and control to business applications and orchestration services running above it?",
+    "choices": [
+      "A dedicated management-only API separate from REST",
+      "East-West API",
+      "Northbound API",
+      "Southbound API"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "When Cisco ISE integrates with Cisco DNA Center to secure their communication channel, what type of credential does ISE present as its identity?",
+    "choices": [
+      "A Kerberos ticket",
+      "A self-signed PGP key",
+      "A shared pre-shared key (PSK) only, without certificates",
+      "An X.509 v3 certificate"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What is the name of the overarching Cisco security architecture framework used to design secure solutions across different places in the network (PINs)?",
+    "choices": [
+      "Cisco Validated Design (CVD)",
+      "Cisco Threat Response",
+      "Cisco Secure Malware Analytics",
+      "Cisco SAFE"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which three of the following are recognized \"Places in the Network\" (PINs) in the Cisco SAFE framework?",
+    "choices": [
+      "Data center",
+      "Internet",
+      "Campus",
+      "Edge"
+    ],
+    "answers": [
+      0,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "Which three of the following are secure domains defined within the Cisco SAFE framework?",
+    "choices": [
+      "Threat defense",
+      "Compliance",
+      "Segmentation",
+      "Segregation"
+    ],
+    "answers": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "question": "Which Cisco organization is dedicated to threat intelligence research, tracking threats across endpoints, networks, cloud, web, and email?",
+    "choices": [
+      "Cisco Secure Network Analytics",
+      "The standalone Cisco TRAC team",
+      "Cisco Talos",
+      "Cisco Secure Malware Analytics"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What best describes Cisco Secure Malware Analytics (formerly Threat Grid)?",
+    "choices": [
+      "The organization that produces Cisco's global threat intelligence feeds",
+      "The overarching Cisco security architecture framework",
+      "A NetFlow-based network traffic analytics tool",
+      "A sandboxing solution that performs static and dynamic (behavioral) analysis of files to determine whether they are malicious"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which Cisco solution primarily relies on NetFlow telemetry from the network infrastructure to detect anomalous or malicious behavior?",
+    "choices": [
+      "Cisco Secure Network Analytics",
+      "Cisco Secure Web Appliance",
+      "Cisco Talos",
+      "Cisco Secure Malware Analytics"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which two of the following discovery protocols are commonly disabled on infrastructure devices as a hardening best practice, since they advertise device and topology information? (Choose two.)",
+    "choices": [
+      "Zone-Based Firewall (ZBFW)",
+      "Cisco Discovery Protocol (CDP)",
+      "Control Plane Policing (CoPP)",
+      "Link Layer Discovery Protocol (LLDP)"
+    ],
+    "answers": [
+      1,
+      3
+    ]
+  },
+  {
+    "question": "Within the Cisco SAFE PIN model, in which PIN are the majority of an organization's critical information assets typically located?",
+    "choices": [
+      "WAN",
+      "Data center",
+      "Edge",
+      "Branch"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which Cisco SAFE PIN is generally considered the highest-risk location because it is the primary point where public Internet traffic enters and corporate traffic exits?",
+    "choices": [
+      "Campus",
+      "WAN",
+      "Branch",
+      "Edge"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which Cisco security solution is agentless and relies on machine learning and behavioral modeling of network telemetry to detect emerging threats?",
+    "choices": [
+      "Cisco Umbrella",
+      "Cisco Secure Client (AnyConnect)",
+      "Cisco Secure Network Analytics",
+      "Cisco AMP"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which Cisco SAFE secure domain focuses on the global detection and aggregation of emerging malware intelligence?",
+    "choices": [
+      "Security intelligence",
+      "Segmentation",
+      "Threat defense",
+      "Compliance"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which Cisco cloud security solution blocks connections to malware, ransomware, phishing sites, and botnet command-and-control infrastructure at the DNS and IP layers, before a session is even established?",
+    "choices": [
+      "Cisco Secure Client (AnyConnect)",
+      "Cisco Umbrella",
+      "Cisco Secure Network Analytics",
+      "Cisco AMP"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "True or false: Cisco pxGrid functionality requires Cisco ISE, since ISE hosts the pxGrid controller that shares contextual data with integrated security platforms.",
+    "choices": [
+      "False",
+      "True"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which EAP method supports EAP chaining, allowing both machine and user credentials to be validated within a single authentication exchange?",
+    "choices": [
+      "EAP-GTC",
+      "EAP-TTLS",
+      "PEAP",
+      "EAP-FAST"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which authentication mechanism is typically used as a fallback for devices that cannot perform 802.1X supplicant-based authentication?",
+    "choices": [
+      "Central Web Authentication",
+      "TACACS+ authorization",
+      "EAP-TLS",
+      "MAC Authentication Bypass (MAB)"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which type of web authentication supports advanced services such as client provisioning, posture assessment, acceptable-use-policy acknowledgment, and self- or device-registration?",
+    "choices": [
+      "Guest Web Authentication configured directly on the switch",
+      "Open Authentication with WebAuth passthrough",
+      "Central Web Authentication",
+      "Local Web Authentication"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "True or false: A Security Group Tag (SGT) is propagated all the way down into the endpoint's own network stack or software.",
+    "choices": [
+      "False",
+      "True"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which three phases make up the Cisco TrustSec model?",
+    "choices": [
+      "Distribution",
+      "Classification",
+      "Propagation",
+      "Enforcement"
+    ],
+    "answers": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "What is the name of Cisco's software-defined segmentation technology that dynamically groups endpoints into logical Security Groups instead of relying on IP addresses or VLANs?",
+    "choices": [
+      "Cisco SD-Access Fabric",
+      "Cisco TrustSec",
+      "Cisco DNA Center Assurance",
+      "Cisco ACI"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "In the Cisco TrustSec model, which phase is responsible for actually restricting or permitting traffic based on the SGT carried by a packet?",
+    "choices": [
+      "Assignment",
+      "Enforcement",
+      "Classification",
+      "Propagation"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "In the Cisco TrustSec model, during which phase are users or devices assigned to a Security Group as they connect to the network?",
+    "choices": [
+      "Classification",
+      "Propagation",
+      "Enforcement",
+      "Assignment"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "True or false: MACsec encryption is enabled on a per-link (per-port) basis rather than applied globally across an entire switch.",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "In Cisco TrustSec, which SGT classification method downloads the tag dynamically from ISE as part of an 802.1X, MAB, or WebAuth authentication exchange?",
+    "choices": [
+      "Static assignment",
+      "Dynamic assignment",
+      "SXP-based mapping",
+      "Inline tagging"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "True or false: \"Downlink\" MACsec refers to encrypting the link between two switches in the network core.",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which of the following best describes how CoPP determines whether traffic is allowed to reach a router's control plane?",
+    "choices": [
+      "It is enabled by default on all Cisco platforms and requires no configuration",
+      "It relies on the forwarding ASIC to silently drop any packet addressed to the router's own IP address",
+      "It filters traffic using a standard ACL applied inbound on every physical interface",
+      "It applies a policy-map, attached to the control-plane interface, that classifies and rate-limits or drops traffic destined to the route processor's CPU"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "In a TACACS+ deployment, what does 'authorization' typically control that plain authentication does not?",
+    "choices": [
+      "Whether a user's identity is verified against a username and password",
+      "Which encryption algorithm is used to protect the TACACS+ packet body",
+      "Which specific commands or services an already-authenticated user is permitted to use",
+      "How long the TCP session to the TACACS+ server stays open"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "In Cisco Firepower/FTD, what is the primary role of Application Visibility and Control (AVC)?",
+    "choices": [
+      "Identifying and classifying traffic by the actual application generating it, regardless of port number, so policy can be applied based on that application",
+      "Automatically patching vulnerable applications running on protected hosts",
+      "Load-balancing traffic across multiple FTD appliances in a cluster",
+      "Encrypting all traffic that passes through the firewall using TLS 1.3"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which type of ACL can filter traffic based on source IP, destination IP, protocol, and Layer 4 port number in a single statement?",
+    "choices": [
+      "Reflexive ACL only",
+      "VLAN ACL only",
+      "Standard ACL",
+      "Extended ACL"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What is the main purpose of using OAuth 2.0 access tokens with a short expiration time?",
+    "choices": [
+      "To reduce the impact of a leaked token, since it becomes unusable once it expires",
+      "To increase the amount of data that can be transmitted per API call",
+      "To eliminate the need for HTTPS on API endpoints",
+      "To allow a single token to authenticate an unlimited number of different users"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which statement correctly distinguishes TACACS+ from RADIUS in terms of packet encryption?",
+    "choices": [
+      "TACACS+ encrypts the entire packet body, while RADIUS encrypts only the password field",
+      "RADIUS encrypts the entire packet body, while TACACS+ encrypts only the password field",
+      "Both protocols encrypt the entire packet body identically",
+      "Neither protocol encrypts any part of the packet by default"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which traffic does Control Plane Policing (CoPP) protect, as opposed to a standard interface ACL?",
+    "choices": [
+      "Traffic destined to a specific VLAN's SVI only",
+      "Traffic destined to the device's own CPU/route processor, such as routing protocol or management traffic",
+      "Traffic transiting through the device from one interface to another",
+      "Traffic leaving the device toward an upstream ISP"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "In security operations, what does an 'Indicator of Compromise' (IoC) typically represent?",
+    "choices": [
+      "A forward-looking prediction of an attacker's future intentions",
+      "Observable evidence (such as a known-malicious file hash, IP, or domain) that a system may already have been compromised",
+      "A regulatory requirement for annual security audits",
+      "The physical location of a data center's backup site"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What is a 'downloadable ACL' (dACL) in a Cisco ISE authorization policy?",
+    "choices": [
+      "An ACL pushed from ISE to the switch as part of the RADIUS authorization result, applied to the specific authenticated session",
+      "An ACL that must be manually typed on each switch before ISE can reference it",
+      "A wireless-only ACL type with no wired equivalent",
+      "An ACL that only filters traffic between two ISE nodes in a distributed deployment"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "How many privilege levels does Cisco IOS support by default, and which is the highest?",
+    "choices": [
+      "2 levels only: user and admin",
+      "256 levels (0-255), with 255 being the highest",
+      "5 levels (1-5), with 5 being the highest",
+      "16 levels (0-15), with 15 being the highest (full access)"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which statements about SSH on Cisco devices are correct? (Choose three.)",
+    "choices": [
+      "It's enabled with 'ip ssh version 2'",
+      "It's less secure than Telnet",
+      "Credentials are never sent in plaintext",
+      "SSH version 2 is preferred over version 1"
+    ],
+    "answers": [
+      0,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "Which are Layer 2 switch security concerns? (Choose three.)",
+    "choices": [
+      "ARP spoofing",
+      "CAM table (MAC address table) overflow",
+      "Bluesnarfing",
+      "MAC address spoofing"
+    ],
+    "answers": [
+      0,
+      1,
+      3
+    ]
+  },
+  {
+    "question": "TrustSec relies on which mechanism to establish that traffic originates from a trusted device?",
+    "choices": [
+      "Certificate-based device identity",
+      "A shared static password",
+      "Source MAC address",
+      "Source IP address"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which is NOT a valid AAA accounting record type?",
+    "choices": [
+      "reverse access",
+      "stop-only",
+      "none",
+      "start-stop"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What does 'aaa authorization exec default local' configure?",
+    "choices": [
+      "Default authentication for EXEC sessions",
+      "Default authorization for privileged EXEC commands specifically",
+      "Default authorization for EXEC sessions, checked against the local database",
+      "Authentication for all AAA services, not just EXEC"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which UDP port does RADIUS use for authentication, in its standardized (modern) implementation?",
+    "choices": [
+      "UDP 1645",
+      "TCP 49",
+      "UDP 1812",
+      "UDP 1813"
+    ],
+    "answers": [
+      2
+    ]
+  }
+]

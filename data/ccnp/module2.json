@@ -1,0 +1,1476 @@
+[
+  {
+    "question": "What is the primary function of a virtual switch (vSwitch)?",
+    "choices": [
+      "Switches Ethernet frames between VMs on the same host, and between VMs and the physical network via NICs",
+      "Performs Layer 3 routing between subnets, with no Layer 2 switching",
+      "Provides storage replication between hosts, syncing VM disk files",
+      "It replaces the need for any physical switches, handling all WAN and internet edge connectivity too"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What does Open vSwitch (OVS) support that a very basic vSwitch doesn't?",
+    "choices": [
+      "It only works with a single hypervisor vendor and can't be programmed at all by any external tool",
+      "Advanced features like OpenFlow programmability, VXLAN/GRE tunneling, and flow-based forwarding",
+      "Proprietary Cisco hardware, unlike a standard software vSwitch",
+      "No VLAN tagging at all, limiting it to one flat broadcast domain"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "In VMware vSphere, what's the difference between a Standard and a Distributed vSwitch (vDS)?",
+    "choices": [
+      "A vDS can't support port groups; VLANs must be set manually per host instead",
+      "They're functionally identical, differing only in licensing cost",
+      "A Standard vSwitch is per-host; a vDS gives centralized config across a cluster",
+      "A Standard vSwitch automatically syncs its config across every host in the cluster"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What is a 'port group' on a VMware vSwitch?",
+    "choices": [
+      "A routing table entry forwarding traffic between two port groups",
+      "A physical NIC port reserved for management, vMotion, and storage traffic between hosts across the entire cluster",
+      "A group of physical switches stacked into one logical switch",
+      "A logical grouping of virtual ports sharing the same network policy (VLAN, security)"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which security feature, when disabled, lets a VM send frames claiming a different MAC than its vNIC?",
+    "choices": [
+      "NIC teaming load balancing policy",
+      "Forged Transmits protection",
+      "VLAN tagging in VST mode",
+      "Jumbo frame support on the uplink"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What's correct about VLAN tagging on a vSwitch port group (VST mode)?",
+    "choices": [
+      "The VM's guest OS must add/remove its own VLAN tag on every frame",
+      "VLAN tagging is impossible without a Distributed vSwitch",
+      "The physical switch removes the VLAN tag before it reaches the vSwitch, which never sees any tagging",
+      "The vSwitch tags/untags frames per port group; the guest OS never sees VLAN tagging"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What's the primary purpose of teaming multiple physical NICs as a vSwitch uplink?",
+    "choices": [
+      "To convert the vSwitch into a full Layer 3 router",
+      "To provide redundancy and/or load balancing for outbound traffic",
+      "To eliminate MAC learning on the vSwitch entirely",
+      "To disable all outbound VM traffic until manually re-enabled"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Why can't a physical firewall inspect traffic between two VMs on the same vSwitch/port group without extra config?",
+    "choices": [
+      "The vSwitch always performs a full Layer 3 routing lookup for every single frame, even within the same subnet",
+      "vSwitches encrypt all intra-host traffic by default",
+      "VMs on the same port group can't communicate with each other at all",
+      "That traffic switches locally inside the vSwitch and never reaches the physical network"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "In a VXLAN EVPN fabric, what distributes MAC-to-VTEP mapping, replacing flood-and-learn?",
+    "choices": [
+      "BGP EVPN control plane, advertising MAC and MAC/IP routes between VTEPs",
+      "Spanning Tree Protocol running across the overlay",
+      "ARP flooding sent to every VTEP in the flood-and-learn domain for that VNI, regardless of any BGP control plane",
+      "OSPF acting as the overlay's MAC learning mechanism"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What does 'BUM' traffic stand for in VXLAN, and why is it a design challenge?",
+    "choices": [
+      "Bidirectional Unicast Messaging; it refers only to control-plane BGP sessions between VTEPs, unrelated to any flooding or replication behavior",
+      "Backup Unicast Mode — a failover mechanism used only when a VTEP goes down",
+      "Bandwidth Usage Monitoring — relevant only to QoS marking, not flooding",
+      "Broadcast, Unknown-unicast, and Multicast — needs replication via multicast underlay or ingress replication"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "With ingress replication instead of a multicast underlay, how is BUM traffic handled?",
+    "choices": [
+      "It's simply dropped, since multicast is unavailable",
+      "The underlay auto-enables PIM regardless of configuration",
+      "BUM traffic is converted to unicast ARP requests only, with absolutely no other flooding",
+      "The ingress VTEP makes a separate unicast copy for each remote VTEP that needs it"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What's the function of a VTEP (VXLAN Tunnel Endpoint)?",
+    "choices": [
+      "Encapsulates/decapsulates Ethernet frames into/from VXLAN, bridging overlay to underlay",
+      "It replaces the need for an IP underlay entirely, using only Layer 2 flooding and MAC learning",
+      "A pure L3 routing protocol with no encapsulation role at all",
+      "Performs only Layer 1 signal regeneration between two links"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "How does EVPN Type-2 route advertisement reduce unknown-unicast flooding?",
+    "choices": [
+      "It advertises MAC/IP plus originating VTEP via BGP, so remotes learn reachability without flood-and-learn",
+      "It only advertises IP prefixes, not MAC addresses",
+      "It disables all flooding permanently across the entire fabric, even for brand-new hosts never seen before",
+      "It's used for multicast group membership announcements"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What's the purpose of the VNI field in a VXLAN header?",
+    "choices": [
+      "Identifies the L2 overlay segment, like a VLAN ID but with a 24-bit space",
+      "Identifies the underlay routing protocol used between VTEPs",
+      "Used only for QoS marking of VXLAN-encapsulated frames",
+      "It specifies the destination VTEP's physical MAC address for the outer header, recomputed at every hop"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "In a multicast-based VXLAN underlay, how is BUM traffic delivered to interested VTEPs?",
+    "choices": [
+      "It's dropped, since VXLAN can't use multicast in the underlay",
+      "It's always sent unicast to every VTEP, even with multicast configured",
+      "It uses OSPF flooding instead of multicast",
+      "Each VNI maps to a multicast group; PIM replicates to VTEPs that joined it"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which EVPN route type advertises IP prefix reachability for inter-subnet routing?",
+    "choices": [
+      "Type 5 (IP Prefix route)",
+      "Type 1 (Ethernet Auto-Discovery)",
+      "Type 2 (MAC/IP Advertisement)",
+      "Type 3 (Inclusive Multicast Ethernet Tag)"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What advantage does BGP EVPN give for ARP suppression in a VXLAN fabric?",
+    "choices": [
+      "ARP suppression only works with IPv6, never IPv4",
+      "Local VTEPs answer ARP for known remote hosts using Type-2 routes, avoiding flooding",
+      "It requires disabling EVPN entirely before configuring it",
+      "EVPN uses Type-5 routes to build static ARP entries needing manual refresh whenever any host happens to roam or move"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Why does VXLAN encapsulate frames over UDP rather than another transport?",
+    "choices": [
+      "UDP's source port (hashed from the inner frame) enables good ECMP load balancing in the underlay",
+      "UDP is required since VXLAN can't run over IP any other way",
+      "UDP encrypts the payload automatically by default",
+      "It provides connection-oriented, guaranteed delivery that VXLAN fundamentally requires for reliable overlay transport"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What's the key architectural difference between a Type 1 and Type 2 hypervisor?",
+    "choices": [
+      "Type 2 can't run more than one VM at a time on the same host",
+      "Type 1 runs bare-metal on hardware; Type 2 runs as an app on a host OS",
+      "Type 1 requires a host OS; Type 2 does not",
+      "They're functionally identical, differing only in branding and licensing"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Why are Type 1 hypervisors generally preferred for production data centers?",
+    "choices": [
+      "Better performance and lower overhead, interacting directly with hardware",
+      "Type 1 can't support more than one guest OS per host",
+      "Type 1 hypervisors are always free while Type 2 always requires a paid license, even for one server",
+      "Type 2 can't support any virtual networking at all"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What's the primary benefit of VM encapsulation (a VM as a set of files)?",
+    "choices": [
+      "It locks the VM to always run on the host it was created on",
+      "It lets a VM be easily copied, moved, or migrated between hosts",
+      "It eliminates the need for a hypervisor to run the VM",
+      "It prevents the VM from ever being backed up or snapshotted"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What does live migration (e.g. vMotion) let an administrator do?",
+    "choices": [
+      "Convert a running VM into a physical server automatically",
+      "Move a running VM between hosts with minimal to no downtime",
+      "Permanently delete a VM's disk after migration completes",
+      "Disable all networking on a VM permanently during migration"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What's the primary purpose of a VRF on a router?",
+    "choices": [
+      "Multiple independent routing tables on one device, allowing overlapping IPs and isolation",
+      "Replacing the need for VLANs on switches entirely",
+      "It encrypts all router traffic using IPsec by default, regardless of VRF or interface, needing no crypto configuration at all",
+      "Providing Layer 2 switching only, with no routing"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What's a key characteristic of GRE tunneling?",
+    "choices": [
+      "It encapsulates many protocols but provides no encryption or authentication itself",
+      "It requires IPsec to be fully configured before it can function at all as a tunnel of any kind whatsoever",
+      "It only works with IPv4 payloads, never IPv6",
+      "It always encrypts the payload with AES by default"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "How do the IPsec protocols AH and ESP differ?",
+    "choices": [
+      "AH gives authentication/integrity only; ESP gives encryption plus authentication/integrity",
+      "AH is tunnel-mode only; ESP is transport-mode only",
+      "AH provides encryption only; ESP provides authentication only",
+      "Both can encrypt, but AH also authenticates the outer IP header, preferred for NAT traversal"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "In LISP, what's the function of the ETR (Egress Tunnel Router)?",
+    "choices": [
+      "Decapsulates LISP traffic for its site and registers EID-to-RLOC mappings with the Map-Server",
+      "Replaces the Map-Resolver in the LISP control plane",
+      "It only originates encapsulated traffic, never receives any, since receiving is reserved for the Map-Resolver",
+      "Performs no role in the LISP control plane"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What's the role of the Map-Resolver in a LISP architecture?",
+    "choices": [
+      "Receives map-requests from ITRs and forwards them to the right Map-Server",
+      "Performs the actual data-plane encapsulation between sites",
+      "It performs the same encapsulation as an ETR, but only for multicast traffic, never for unicast",
+      "Stores end-user application data for later retrieval"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What does a hypervisor fundamentally do with a server's hardware resources?",
+    "choices": [
+      "Virtualizes CPU, memory, storage, and network, partitioning them into isolated VMs",
+      "It removes the need for any physical hardware at all to run VMs, replacing servers entirely",
+      "Physically duplicates the server hardware for each VM",
+      "Only virtualizes storage, never CPU or memory"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What does Fault Tolerance (FT) provide, as distinct from live migration (vMotion)?",
+    "choices": [
+      "It eliminates the need for any shared storage infrastructure",
+      "A live secondary VM copy running in lockstep, taking over instantly with zero downtime if the primary host fails",
+      "FT is identical to vMotion in every respect, just marketed under a completely different product name for licensing",
+      "It only protects against app crashes, not hardware failures"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What is 'VRF-lite,' and how does it differ from a full MPLS VPN using VRFs?",
+    "choices": [
+      "There's no meaningful difference between the two",
+      "It requires MPLS labels exactly like a full VPN deployment would need across every hop, with no simpler alternative",
+      "VRF-lite only works on a single interface, never across devices",
+      "It implements VRFs without MPLS labels, using separate interfaces per VRF between hops instead"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What's a key benefit of VRFs for multi-tenancy on one physical router?",
+    "choices": [
+      "Each tenant still needs a completely separate physical router",
+      "VRFs eliminate the need for any IP addressing plan across tenants entirely, since every VRF gets its own space automatically",
+      "VRFs can only support a single tenant per physical device",
+      "Multiple tenants share one device with fully isolated tables, even with overlapping IPs"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What's the key difference between IPsec tunnel mode and transport mode?",
+    "choices": [
+      "Tunnel mode encrypts the whole original packet and adds a new outer IP header; transport mode only encrypts the payload",
+      "Tunnel mode can only use AH, never ESP",
+      "They're functionally identical, just named differently",
+      "Transport mode encrypts the entire packet including the header; tunnel mode only encrypts the payload, the reverse of reality"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What's the core conceptual separation LISP introduces versus traditional IP addressing?",
+    "choices": [
+      "Identity (EID) from location (RLOC), allowing mobility without renumbering",
+      "LISP only applies to Layer 2 MAC addresses, never IP",
+      "LISP merges identity and location into one address, unlike traditional IP",
+      "LISP eliminates the need for any IP addressing scheme"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "In vSphere, what does Fault Tolerance (FT) provide?",
+    "choices": [
+      "Encryption of VM network traffic between hosts",
+      "A live, synced secondary VM copy that takes over instantly with zero downtime if the primary host fails",
+      "Scheduled nightly backups of VM disk images",
+      "Automatic load balancing of VMs across hosts based on current resource usage, migrating them live"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What's the purpose of Distributed Resource Scheduler (DRS) in a cluster?",
+    "choices": [
+      "It performs VM backups on a fixed schedule",
+      "It provides zero-downtime failover identical to Fault Tolerance",
+      "It manages physical firewall rules on the network perimeter",
+      "It automatically balances VM workloads across hosts by migrating them"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What distinguishes a Type 1 (bare-metal) hypervisor from a Type 2 (hosted) hypervisor?",
+    "choices": [
+      "There's no meaningful architectural difference between them at all in any real deployment",
+      "Type 1 runs directly on hardware; Type 2 runs as an app on a host OS",
+      "Type 1 requires a host OS; Type 2 doesn't need one",
+      "Type 2 always performs better than Type 1"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Why are Type 1 hypervisors generally preferred in enterprise data centers?",
+    "choices": [
+      "Better performance and lower overhead, without an extra host-OS layer",
+      "Type 1 hypervisors are always free to license",
+      "Type 1 hypervisors do not support live migration between hosts, unlike Type 2 which fully supports it natively",
+      "Type 2 can't run more than one VM at a time on a host"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What does it mean for a service like DHCP relay or NTP to be 'VRF-aware'?",
+    "choices": [
+      "VRF-awareness has no practical effect on how these services work",
+      "The service can only operate in the global table, never a VRF",
+      "It auto-replicates identically into every VRF with no customization",
+      "The service can be configured to operate within a specific VRF's context"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "For two devices in different VRFs on the same router to communicate, what's typically required?",
+    "choices": [
+      "VRFs automatically bridge all instances at Layer 2",
+      "Nothing extra; VRFs share the router's single global table underneath",
+      "Both devices must be in the same VLAN",
+      "Route leaking or an intermediate device, since VRFs are isolated by design"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "In LISP, what do EID and RLOC represent?",
+    "choices": [
+      "EID identifies the device's identity; RLOC identifies where it's topologically reachable",
+      "EID is IPv6-only; RLOC is IPv4-only",
+      "EID and RLOC are simply two different names for the exact same underlying address",
+      "RLOC identifies identity; EID identifies location"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What's the role of the LISP Map Server/Map Resolver system?",
+    "choices": [
+      "It encrypts LISP-encapsulated packets between sites",
+      "It performs NAT translation for all LISP-encapsulated data-plane traffic between every pair of sites",
+      "It replaces BGP in the underlay entirely",
+      "It answers mapping queries between EIDs and RLOCs, like DNS maps names to IPs"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which statement about GRE tunnels is correct?",
+    "choices": [
+      "GRE requires IPsec to be fully configured and functioning before any GRE tunnel can be established",
+      "GRE encapsulates many protocols (including multicast) inside IP, but provides no encryption",
+      "GRE can only encapsulate TCP traffic",
+      "GRE encrypts the payload by default using AES"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Why is GRE often combined with IPsec instead of using IPsec alone?",
+    "choices": [
+      "IPsec can't encrypt any IP traffic at all without GRE",
+      "GRE improves the encryption strength IPsec uses",
+      "GRE is required for IPsec to establish a Security Association at all, since IPsec can't negotiate one alone",
+      "IPsec alone doesn't transport multicast/dynamic routing well; GRE can encapsulate it first"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which of these is a Type 1 (bare-metal) hypervisor commonly used in data centers?",
+    "choices": [
+      "VMware ESXi, installed directly on server hardware with no separate host OS",
+      "A standard web browser, since browsers can virtualize an OS natively",
+      "VMware Workstation, which needs a full desktop OS first",
+      "Oracle VirtualBox, designed to run as a desktop app on a host OS"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What resource-management responsibility does a hypervisor take on with multiple VMs?",
+    "choices": [
+      "None at all; each VM owns a physically separate copy of CPU/memory",
+      "It only manages network connectivity and has almost no role in CPU or memory allocation at all",
+      "It's handled entirely by the guest OS, with no hypervisor role",
+      "It schedules CPU, memory, storage, and I/O among VMs, giving each the illusion of dedicated hardware"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which scenario is a more typical use case for a Type 2 hypervisor than Type 1?",
+    "choices": [
+      "A developer running a single test VM on their laptop alongside normal apps",
+      "Running dozens of production VMs in an enterprise data center",
+      "Providing the virtualization layer for a public cloud provider's compute service",
+      "Hosting a large-scale, highly available private cloud for an organization"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What does hardware-assisted virtualization (Intel VT-x/AMD-V) provide?",
+    "choices": [
+      "It eliminates the need for a hypervisor altogether",
+      "A dedicated physical network card reserved only for hypervisor management traffic, unrelated to CPU virtualization at all",
+      "A guarantee every VM runs at the same clock speed as the host",
+      "CPU-level extensions that let the processor trap/handle privileged instructions more efficiently"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What is a 'virtual machine monitor' (VMM), and how does it relate to 'hypervisor'?",
+    "choices": [
+      "They're essentially synonymous — the software layer creating/managing VMs",
+      "A VMM is a guest OS that can only run inside a Type 2 hypervisor",
+      "A VMM is a dedicated physical hardware device unrelated to hypervisors",
+      "A VMM is a guest-side driver translating hardware calls to hypervisor API calls"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "How does managing a Type 1 hypervisor typically differ from managing a Type 2 hypervisor?",
+    "choices": [
+      "Both can only be managed via a physically attached keyboard and monitor",
+      "There's no actual difference in management interface between the two",
+      "Type 1 is managed remotely (client/web/platform); Type 2 through a window in the host OS's desktop",
+      "Type 1 hypervisors can never be managed remotely and always require physical console access for every operation"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What's the difference between a 'cold migration' and a 'live migration' of a VM?",
+    "choices": [
+      "Live migration can only move a VM across hypervisor vendors; cold migration only within one vendor",
+      "They're the same process, distinguished only by time of day performed",
+      "Cold migration moves a powered-off VM (downtime); live migration moves a running VM with minimal downtime",
+      "Cold migration is always faster, since powered-off VMs transfer instantly"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What does a DRS affinity or anti-affinity rule let an admin configure?",
+    "choices": [
+      "Affinity rules apply only to network switch port configuration, unrelated to VM placement",
+      "Affinity keeps certain VMs on the same host; anti-affinity keeps them on separate hosts",
+      "Anti-affinity forces every VM in the cluster onto the same single host",
+      "They only control a cosmetic color label in the management console"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "How does VM encapsulation benefit disaster recovery strategies?",
+    "choices": [
+      "It has little relevance to DR, only day-to-day operations",
+      "A VM's files can be replicated to a secondary site and powered on quickly, without shipping/rebuilding hardware",
+      "Encapsulated VMs can't be replicated to any other site",
+      "It requires physically shipping the host server's hard drive to the DR site by courier, since a VM's files are assumed permanently bound to that disk"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What does 'promiscuous mode' on a vSwitch port group mean, and why is it disabled by default?",
+    "choices": [
+      "It encrypts all traffic on the port group and is disabled to save CPU",
+      "It only affects physical switches, with no vSwitch equivalent",
+      "It has little security implication and is disabled by default only to save a small amount of power, since copying frames to every vNIC uses extra CPU",
+      "It lets a VM's vNIC see all port-group traffic, not just its own; disabled since it'd expose other VMs' traffic"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "In Open vSwitch, what is a 'bridge,' and how does it relate to physical/virtual interfaces?",
+    "choices": [
+      "OVS bridges have no relation to VM networking; used only for cable labeling",
+      "An OVS bridge is a physical cable connecting two data centers",
+      "A logical switch instance to which vNICs and physical NICs attach as ports",
+      "It can only ever have exactly one port attached, like a single cable"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "How does a router with multiple VRFs decide which routing table to use for an incoming packet?",
+    "choices": [
+      "It uses the RIB associated with the VRF the packet's ingress interface belongs to",
+      "It's based on the packet's source subnet, not the ingress interface's VRF, so two interfaces sharing a subnet would collide",
+      "It depends solely on the destination MAC address",
+      "The router randomly picks one of the configured VRF tables"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Why would a provider use VRFs to offer MPLS L3VPN to multiple customers on shared infrastructure?",
+    "choices": [
+      "VRFs keep each customer's routes/traffic logically isolated on the same shared PE routers",
+      "VRFs are used purely for internal management labeling with no effect at all on traffic isolation whatsoever",
+      "A provider can only support one customer VRF per chassis",
+      "VRFs require a completely separate physical network per customer"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which command shows the routing table specific to a particular VRF on IOS/IOS-XE?",
+    "choices": [
+      "VRF-specific tables can never be viewed independently",
+      "'show vlan brief' is the only command that shows VRF routing info",
+      "'show ip route vrf &lt;name&gt;', as distinct from the global 'show ip route'",
+      "'show interfaces status' shows per-VRF routing table contents"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Why place guest wireless traffic into its own VRF, separate from the corporate VRF?",
+    "choices": [
+      "VRFs have no relevance to guest isolation at all; they're used only for voice traffic prioritization on switch uplinks",
+      "Guest VRF isolation requires physically separate cabling to every AP",
+      "Guest devices can't route to corporate resources via that VRF's table by default, a strong baseline of isolation",
+      "A separate VRF guarantees guest devices get faster internet than corporate"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What happens to global routing table entries once some interfaces move into custom VRFs?",
+    "choices": [
+      "A router can only ever have VRFs or a global table, never both",
+      "Interfaces left outside any VRF keep using the global table as before; only VRF-assigned interfaces use that VRF's table",
+      "Every interface, whether assigned to a VRF or not, is forced to share one combined table the moment any VRF exists anywhere on the device",
+      "Moving an interface into a VRF deletes every route in the global table"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "How does a VRF relate to the broader idea of Layer 3 network virtualization?",
+    "choices": [
+      "A VRF is Layer 3 network virtualization: a logically separate routing instance on one device, like a hypervisor's VMs",
+      "Network virtualization and VRF are mutually exclusive concepts",
+      "A VRF creates a separate L2 domain, but all VRFs continue to share one single L3 table when making any forwarding decision at all",
+      "VRF is a physical hardware add-on card unrelated to virtualization"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What does the GRE header primarily contain, and what's its main function?",
+    "choices": [
+      "It carries routing protocol hellos and can't encapsulate anything else",
+      "It's functionally identical to a standard Ethernet header and operates only at Layer 2, indistinguishable from plain framing",
+      "It contains full encryption key material, making GRE as secure as IPsec",
+      "It identifies the encapsulated payload's protocol type and provides basic framing, with no encryption/authentication"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "In IPsec, what's the role of IKE relative to AH and ESP?",
+    "choices": [
+      "IKE negotiates the Security Associations (keys, parameters) that AH/ESP then use to protect traffic",
+      "IKE encrypts user data directly; AH and ESP only negotiate keys",
+      "IKE, AH, and ESP are three interchangeable names for the same protocol",
+      "IKE encrypts data directly once a tunnel is established; AH/ESP only agree on the algorithm during initial negotiation"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What is a Security Association (SA) in IPsec?",
+    "choices": [
+      "A bidirectional relationship needing only one instance total",
+      "A physical fiber-optic cable connector standard for IPsec links",
+      "A single globally shared encryption key used identically by every IPsec deployment worldwide, requiring no per-session negotiation at all",
+      "A unidirectional relationship defining security parameters for one traffic direction; a session needs at least two SAs"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What does Perfect Forward Secrecy (PFS) provide in an IPsec IKE negotiation?",
+    "choices": [
+      "Past sessions stay undecryptable even if a later key is compromised, since each session derives fresh key material",
+      "A guarantee that IPsec traffic will never experience any packet loss under any network condition or configuration",
+      "It eliminates the need for any encryption key at all",
+      "A physical security camera feature unrelated to cryptography"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Why is MTU/fragmentation a concern with GRE and/or IPsec tunnels?",
+    "choices": [
+      "Encapsulation always reduces the total packet size, so MTU concerns only apply to native unencapsulated traffic",
+      "Fragmentation concerns only apply to IPv6 tunnels, not IPv4",
+      "MTU has no relevance; tunnel interfaces are exempt from fragmentation rules",
+      "Each encapsulation layer adds overhead that can push the packet above the path MTU, causing fragmentation or drops"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Why does LISP maintain a map-cache on ITRs, and what happens on a cache miss?",
+    "choices": [
+      "It stores only local ETRs' RLOCs, for picking a local egress interface",
+      "It caches EID-to-RLOC mappings for fast reuse; on a miss, the ITR sends a map-request before encapsulating",
+      "It's purely optional and provides no benefit, since every packet always triggers a fresh lookup regardless of any prior mapping",
+      "A cache miss permanently blocks all future traffic to that EID"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What's the general structure of a LISP-encapsulated data packet?",
+    "choices": [
+      "LISP uses TCP as its outer transport, never UDP",
+      "The original EID-addressed packet is wrapped in UDP/IP with RLOC outer addressing, plus a LISP header",
+      "LISP discards the original packet entirely, generating a brand new one",
+      "LISP packets carry no outer IP header at all, transported purely using Layer 2 MAC addressing between ITR and ETR"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What does an ETR do once it receives a LISP-encapsulated packet for one of its local EIDs?",
+    "choices": [
+      "It can only process plain unencapsulated IP, never decapsulate LISP",
+      "It decapsulates the LISP header and forwards the original packet to its local EID destination",
+      "It re-encapsulates the packet a second time with an entirely new destination before forwarding it anywhere at all",
+      "It discards every LISP packet it receives without processing"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Why is LISP described as more scalable than injecting every endpoint's host route into the global table?",
+    "choices": [
+      "LISP still injects every single host route into the global routing table exactly the same way, providing zero scalability benefit",
+      "LISP keeps per-host EID-to-RLOC mapping in its own mapping system, avoiding bloating the core table with host routes",
+      "LISP eliminates the need for any routing table on any device",
+      "LISP's scalability claim has no technical basis"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "In SD-Access, how does LISP's ITR/ETR/Map-Server architecture map onto fabric roles?",
+    "choices": [
+      "LISP concepts apply only to wireless roaming between access points, not wired endpoints anywhere in the fabric",
+      "The Fabric Edge Node performs the Map-Server/Map-Resolver role",
+      "LISP roles apply only to wireless SD-Access, with no relevance to wired fabric roles",
+      "The Fabric Control Plane node takes the Map-Server/Map-Resolver role; Edge/Border Nodes act as xTRs"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "How does EVPN's BGP control plane help detect duplicate/flapping MAC addresses in a VXLAN fabric?",
+    "choices": [
+      "Duplicate MAC detection relies on manually configured static MAC tables at every VTEP",
+      "EVPN prevents duplicate MACs by permanently disabling any VNI that has ever contained more than one host, regardless of configuration",
+      "Type-2 routes (with sequence numbers) let the control plane spot the same MAC advertised from two VTEPs nearly at once",
+      "EVPN's control plane has no ability to detect duplicate MACs at all"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which two protocols make up the IPsec header options used to protect a packet? (Select two)",
+    "choices": [
+      "ESP (Encapsulating Security Payload)",
+      "AH (Authentication Header)",
+      "DES",
+      "AES"
+    ],
+    "answers": [
+      0,
+      1
+    ]
+  },
+  {
+    "question": "What IP protocol number is assigned to ESP (Encapsulating Security Payload)?",
+    "choices": [
+      "51",
+      "50",
+      "47",
+      "89"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Type 2 hypervisors (such as VMware Fusion or VMware Workstation) are typically deployed in which kind of environment?",
+    "choices": [
+      "Production data center environments hosting business-critical VMs",
+      "Test/development environments",
+      "Cloud service provider environments offering IaaS to external customers",
+      "Large-scale service provider multi-tenant environments"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What is the primary benefit of achieving a higher server consolidation ratio (more VMs per physical host)?",
+    "choices": [
+      "Higher return on investment (ROI), since fewer physical hosts are needed to run the same overall workload",
+      "It allows each individual VM to be provisioned with unlimited vCPUs regardless of the host's physical core count",
+      "Higher power consumption per rack, which is treated as inherently desirable regardless of cost",
+      "It reduces the licensing cost of the hypervisor software itself, since most hypervisor vendors charge per physical host rather than per VM, independent of any actual hardware consolidation benefit achieved"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which of these is NOT a valid way to manage a VMware ESXi host or vCenter Server environment?",
+    "choices": [
+      "vCenter Server (a centralized management server for multiple ESXi hosts)",
+      "Microsoft Remote Desktop Protocol (RDP) client",
+      "The VMware Host Client (an HTML5-based client for managing a single ESXi host directly)",
+      "The vSphere HTML5 Web Client"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "How does the Cisco Nexus 1000VE virtual switch improve on its predecessor, the Nexus 1000V?",
+    "choices": [
+      "It removes support for VMware vSphere environments entirely, targeting only KVM and Hyper-V instead",
+      "It can only be deployed with Open vSwitch as its underlying data plane, unlike the original Nexus 1000V which ran independently",
+      "It no longer depends on in-kernel hypervisor platform APIs (such as VMware's own APIs), unlike the original Nexus 1000V",
+      "It drops NX-OS CLI support entirely in favor of a GUI-only management model"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which Cisco virtual switch is specifically used to provide switching and policy enforcement within a Cisco ACI environment?",
+    "choices": [
+      "vSphere Distributed Switch (vDS)",
+      "Cisco Nexus 1000V",
+      "Open vSwitch",
+      "Cisco ACI Virtual Edge"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Is Cisco NFV (Network Functions Virtualization) infrastructure restricted to specialized, vendor-proprietary hardware?",
+    "choices": [
+      "Yes, NFV strictly requires Cisco-proprietary ASICs and cannot run on generic hardware",
+      "No, NFV infrastructure can be deployed on any general-purpose x86 platform, and can mix virtual and physical, Cisco and third-party devices and network services",
+      "No, but only ARM-based server platforms are supported, not x86",
+      "Yes, NFV requires SR-IOV-capable network interface cards in every host to achieve line-rate packet forwarding, since a purely software-based virtual switch data path is not considered viable for production NFV deployments"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What distinguishes Cisco FlexVPN from a single specific VPN topology like DMVPN or a site-to-site VPN?",
+    "choices": [
+      "FlexVPN replaces IPsec entirely with a proprietary Cisco encryption scheme incompatible with standard IKE",
+      "FlexVPN is a unified solution/framework that simplifies deploying multiple different VPN types (site-to-site, hub-and-spoke, remote access) using a common IKEv2-based configuration model",
+      "FlexVPN is strictly limited to remote-access VPNs and cannot be used for any site-to-site topology",
+      "FlexVPN only operates over GRE tunnels and has no direct IPsec-only mode"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which IKE version introduced native support for NAT traversal (NAT-T)?",
+    "choices": [
+      "NAT-T is unrelated to IKE and is instead a function of ESP alone, independent of which IKE version negotiates the security association",
+      "IKEv1, with IKEv2 later dropping the feature for security reasons",
+      "Neither version supports NAT-T; it is implemented entirely outside of IKE",
+      "IKEv2"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Virtual Routing and Forwarding (VRF) can be used to segment routing tables for which type(s) of addressing?",
+    "choices": [
+      "IPv4 addresses only",
+      "IPv6 addresses only",
+      "Both IPv4 and IPv6 addresses",
+      "MAC addresses only"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "When you deploy path isolation with VRF-based virtualization on a network device, which two planes of operation are being virtualized? (Choose two.)",
+    "choices": [
+      "Management plane",
+      "Control plane",
+      "Physical plane",
+      "Data plane"
+    ],
+    "answers": [
+      1,
+      3
+    ]
+  },
+  {
+    "question": "Which of the following is NOT one of the core components that make up a VRF instance?",
+    "choices": [
+      "A derived forwarding table",
+      "An access control list bound to the instance",
+      "An IP routing table",
+      "The interface(s) assigned to the instance"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which plane of operation is responsible for the protocols, databases, and tables used to compute loop-free paths and make forwarding decisions?",
+    "choices": [
+      "Management plane",
+      "Services plane",
+      "Control plane",
+      "Data plane"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "True or false: VRF-Lite provides genuine separation of the control and data planes between virtual networks on the same device.",
+    "choices": [
+      "Only the data plane is separated, not the control plane",
+      "False",
+      "True",
+      "This is true only when combined with MPLS"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "When configuring a point-to-point GRE tunnel interface, which two of the following configuration items are optional rather than mandatory?",
+    "choices": [
+      "keepalive",
+      "tunnel source",
+      "tunnel mode",
+      "tunnel destination"
+    ],
+    "answers": [
+      0,
+      2
+    ]
+  },
+  {
+    "question": "True or false: GRE was originally developed to let networks carry protocols that could not be natively routed across an IP backbone.",
+    "choices": [
+      "True, but only for IPv6 traffic",
+      "True",
+      "False",
+      "False, GRE was originally created specifically to encapsulate IPX and AppleTalk traffic between Cisco routers, not as a general-purpose, protocol-agnostic tunneling mechanism for arbitrary payloads"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which of the following should generally NOT be advertised dynamically via an IGP running inside a GRE tunnel?",
+    "choices": [
+      "Connected LAN interfaces",
+      "The tunnel source interface or its underlying IP address",
+      "The IP address assigned to the GRE tunnel interface itself",
+      "Loopback interfaces used by internal networks"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which two packet transport modes are defined for IPsec?",
+    "choices": [
+      "Tunnel mode",
+      "Transparent mode",
+      "Crypto mode",
+      "Transport mode"
+    ],
+    "answers": [
+      0,
+      3
+    ]
+  },
+  {
+    "question": "Which two encryption algorithms are now considered weak and should be avoided in modern IPsec deployments?",
+    "choices": [
+      "DES",
+      "3DES",
+      "AES-GCM",
+      "AES"
+    ],
+    "answers": [
+      0,
+      1
+    ]
+  },
+  {
+    "question": "In IKEv1, which exchange negotiates the actual IPsec data-plane security association after the ISAKMP SA has already been established?",
+    "choices": [
+      "Quick mode",
+      "Main mode",
+      "CREATE_CHILD_SA",
+      "Aggressive mode"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Because GRE adds extra header overhead to every encapsulated packet, which interface parameter often needs adjustment to avoid fragmentation issues along the tunnel path?",
+    "choices": [
+      "The bandwidth",
+      "The tunnel checksum",
+      "The keepalive interval",
+      "The MTU"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which IPsec security service ensures that data was not altered or tampered with while in transit?",
+    "choices": [
+      "Anti-replay protection",
+      "Peer authentication",
+      "Confidentiality",
+      "Data integrity"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which of the following statements about GRE tunnels is NOT actually true?",
+    "choices": [
+      "GRE has weak native security features",
+      "GRE can carry routing protocol traffic across the tunnel",
+      "GRE can encapsulate virtually any Layer 3 protocol",
+      "GRE tunnels are stateful and track the remote peer's status"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which of the following is NOT required to bring up a basic GRE tunnel?",
+    "choices": [
+      "A configured tunnel source",
+      "An IP address on the tunnel interface",
+      "A configured tunnel destination",
+      "A dynamic routing protocol running over the tunnel"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What do the transit (intermediate) routers along the underlay path between two GRE tunnel endpoints do with the tunneled traffic?",
+    "choices": [
+      "They forward the packet based only on the outer IP header",
+      "They inspect and route based on the encapsulated payload",
+      "They decapsulate the GRE header before forwarding",
+      "They re-encapsulate the packet with a new GRE header"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which VPN technology dynamically builds IPsec tunnels between spoke sites on demand, without requiring a permanently configured tunnel to every peer?",
+    "choices": [
+      "DMVPN",
+      "A static IPsec VTI",
+      "A dedicated point-to-point GRE tunnel over IPsec",
+      "Cisco FlexVPN with only static crypto maps"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which Cisco VPN solution acts as a unifying framework capable of implementing site-to-site, hub-and-spoke, and remote-access VPNs under a common IKEv2-based configuration model?",
+    "choices": [
+      "GRE tunnels secured with static crypto maps",
+      "Cisco FlexVPN",
+      "Classic crypto maps",
+      "Static VTI deployments only"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Built-in support for NAT traversal (NAT-T) was introduced as a native capability of which key management protocol version?",
+    "choices": [
+      "ESP",
+      "IKEv2",
+      "AH",
+      "IKEv1"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which technology provides multi-hop path isolation, as opposed to hop-by-hop isolation, for extending virtual networks across an IP infrastructure?",
+    "choices": [
+      "Static routing between VRF instances",
+      "Per-hop VRF-Lite with subinterfaces",
+      "802.1Q trunking",
+      "Multipoint GRE (mGRE)"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which IP protocol number is used to identify GRE-encapsulated packets?",
+    "choices": [
+      "IP protocol 43",
+      "IP protocol 51",
+      "IP protocol 47",
+      "IP protocol 50"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which of the following is NOT one of the core protocols that make up the IPsec suite?",
+    "choices": [
+      "Extensible Authentication Protocol (EAP)",
+      "Internet Key Exchange (IKE)",
+      "Authentication Header (AH)",
+      "Encapsulating Security Payload (ESP)"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "LISP's core design principle splits an endpoint's IP addressing into which two distinct namespaces?",
+    "choices": [
+      "Routing locators (RLOCs)",
+      "Subnet and host portions",
+      "Endpoint identifiers (EIDs)",
+      "LISP site identifiers"
+    ],
+    "answers": [
+      0,
+      2
+    ]
+  },
+  {
+    "question": "What destination UDP port does the LISP data plane use for encapsulated traffic?",
+    "choices": [
+      "UDP 4342",
+      "UDP 4143",
+      "UDP 4341",
+      "UDP 4142"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "True or false: an ETR is the only type of device that can ever be involved in responding to a map request originated by an ITR.",
+    "choices": [
+      "True, only the authoritative ETR ever replies",
+      "False, only the Map Resolver itself replies directly with the mapping",
+      "True, because Map Servers never communicate with ITRs",
+      "False, other elements such as a Map Resolver forwarding to an ETR or a Proxy ETR can be involved in the reply path"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "In Cisco's SD-Access fabric architecture, which technology serves as the control plane for tracking endpoint location?",
+    "choices": [
+      "EIGRP",
+      "VXLAN",
+      "LISP",
+      "Multiprotocol BGP"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which UDP port has IANA officially assigned for VXLAN traffic?",
+    "choices": [
+      "UDP 4789",
+      "UDP 4987",
+      "UDP 8472",
+      "UDP 8947"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "True or false: the original VXLAN specification defines both a standardized data plane and a standardized control plane.",
+    "choices": [
+      "False, VXLAN defines only a control plane and relies on other protocols for data encapsulation",
+      "False, the original specification defines only the data-plane encapsulation, leaving the control plane open",
+      "True, but only for multicast-based deployments",
+      "True, VXLAN mandates a specific control plane protocol"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What is the name of the identifier that uniquely designates a virtual Layer 2 segment within a VXLAN overlay?",
+    "choices": [
+      "VTEP address",
+      "VXLAN Network Identifier (VNI)",
+      "Endpoint identifier (EID)",
+      "VLAN tag"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which type of hypervisor is most commonly deployed in enterprise production data centers?",
+    "choices": [
+      "A nested hypervisor that runs inside another virtual machine",
+      "A Type 2 hypervisor, because it integrates directly with the desktop operating system",
+      "A hosted hypervisor that runs as an application on top of Windows Server",
+      "A Type 1 (bare-metal) hypervisor, because it runs directly on the physical hardware"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which statement best defines a virtual machine (VM)?",
+    "choices": [
+      "A software emulation of a physical server that never includes an operating system",
+      "An isolated file-system namespace used only to package application dependencies",
+      "A lightweight process that shares the host kernel and never emulates hardware",
+      "A software emulation of a physical server, including its own guest operating system"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "In the context of server virtualization, what does the term \"consolidation ratio\" describe?",
+    "choices": [
+      "The ratio of physical NICs to virtual NICs configured on a hypervisor",
+      "The number of virtual CPUs allocated to a single virtual machine",
+      "The ratio of virtual machines running on a single physical host compared to that host",
+      "The percentage of a VM's allocated memory that is actively in use"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "From the perspective of the hypervisor, how is a virtual machine's virtual disk typically represented?",
+    "choices": [
+      "As a reserved block of host RAM used for the VM's storage I/O",
+      "As one or more files stored on the storage attached to the hypervisor host",
+      "As a remote iSCSI target that bypasses the hypervisor's file system entirely",
+      "As a dedicated physical disk partition mapped directly to the VM through raw device mapping, bypassing the hypervisor's own file system for that VM's storage I/O"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which statement best describes a virtual switch (vSwitch)?",
+    "choices": [
+      "A software-based Layer 2 switch that lets VMs communicate with each other and with the physical network",
+      "A clustering technology that binds several physical switches into one logical switching system",
+      "A software-based Layer 3 device that routes traffic between VM subnets",
+      "A dedicated hardware NIC that offloads all switching decisions from the hypervisor's CPU"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "True or false: A virtualized server can have only a single virtual switch instance running on it at any given time.",
+    "choices": [
+      "True, because the hypervisor kernel exposes only one virtual switch port group per host",
+      "True, because a physical NIC can only ever be bound to one vSwitch across the whole data center",
+      "False, a virtualized server can run multiple vSwitches, although traffic cannot flow directly between them",
+      "False, but only when the host is running a Type 2 hypervisor instead of Type 1"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Do containerized workloads sharing the same host still need a virtual switch or virtual bridge to communicate with each other and with the outside network?",
+    "choices": [
+      "No, containers attach directly to the host's physical NIC and bypass any virtual switching layer",
+      "No, containers exchange traffic only through shared memory segments, so no switching layer is involved",
+      "Yes, containers rely on a virtual switch or bridge, such as Docker's default bridge, much like VMs rely on a vSwitch",
+      "Yes, but only when the containers are being managed by a Kubernetes orchestrator"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What does 'VRF-lite' specifically refer to, as opposed to a full MPLS VPN-based VRF deployment?",
+    "choices": [
+      "A cloud-only version of VRF available exclusively on virtual routers",
+      "A VRF implementation limited to exactly two routes per table",
+      "A VRF that only supports IPv6 addressing",
+      "Running VRFs on a router without requiring MPLS or a dedicated PE/CE architecture to exchange routes between VRFs and the rest of the network"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What does a vSwitch's 'uplink' port typically connect to?",
+    "choices": [
+      "The physical NIC(s) of the hypervisor host, providing external connectivity for the virtual network",
+      "The hypervisor's own console port",
+      "Another VM's virtual NIC on the same host",
+      "A dedicated management-only VLAN with no external connectivity"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What term describes a network function (like a virtual router or firewall) running as a VM on a hypervisor?",
+    "choices": [
+      "NFVI",
+      "NFVIS",
+      "NFV",
+      "VNF"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Why combine GRE with IPsec instead of using IPsec alone? (Choose three.)",
+    "choices": [
+      "IPsec adds data-origin authentication and integrity checking",
+      "IPsec adds encryption for confidentiality",
+      "GRE alone already provides encryption",
+      "GRE can carry multicast and routing-protocol traffic that plain IPsec tunnel mode can't"
+    ],
+    "answers": [
+      0,
+      1,
+      3
+    ]
+  },
+  {
+    "question": "Which are true about multipoint GRE (mGRE)? (Choose three.)",
+    "choices": [
+      "One tunnel interface can reach multiple remote peers",
+      "It requires NHRP to map peers dynamically",
+      "It supports unicast, multicast, and broadcast traffic",
+      "It supports unicast traffic only"
+    ],
+    "answers": [
+      0,
+      1,
+      2
+    ]
+  }
+]

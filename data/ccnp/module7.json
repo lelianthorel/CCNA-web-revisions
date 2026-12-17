@@ -1,0 +1,1965 @@
+[
+  {
+    "question": "An engineer must ensure all traffic leaving AS 200 chooses Link 2 as the exit point. AS 100: R1,R2. AS 200: R3,R4. Link 1: R1-R3. Link 2: R2-R4. Which configuration accomplishes this?",
+    "choices": [
+      "R3(config-router)#neighbor 10.1.1.1 weight 200",
+      "R3(config-router)#bgp default local-preference 200",
+      "R4(config-router)#bgp default local-preference 200",
+      "R4(config-router)#neighbor 10.2.2.2 weight 200"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "An engineer must configure R1 to allow only NETCONF connections from the management VLAN (172.16.2.0/24). The ACL \"netconfacl\" already exists. Which command completes this?",
+    "choices": [
+      "R1(config)# netconf-yang ssh ipv4 access-list name netconfacl",
+      "R1(config-if)# ip access-group netconfacl out",
+      "R1(config)# ip http secure-server<br>R1(config)# ip http accounting commands 12 default",
+      "R1(config-if)# ip access-group netconfacl in"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which technology provides an overlay fabric to connect remote locations utilizing commodity data paths and improves network performance, boosts security and reduces costs?",
+    "choices": [
+      "InfiniBand",
+      "VXLAN",
+      "VTEP",
+      "SD-WAN"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Why would an engineer use YANG?",
+    "choices": [
+      "to translate JSON into an equivalent XML syntax",
+      "to access data using SNMP",
+      "to model data for NETCONF",
+      "to transport data between a controller and a network device"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "An engineer must configure EXEC authorization that first checks a AAA server then local username. If both fail, user is denied. Which configuration?",
+    "choices": [
+      "aaa authorization exec default local group radius none",
+      "aaa authorization exec default group radius local none",
+      "aaa authorization exec default local group tacacs+",
+      "aaa authorization exec default group radius local"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which action is the vSmart controller responsible for in an SD-WAN deployment?",
+    "choices": [
+      "distribute security information for tunnel establishment between vEdge routers",
+      "onboard vEdge nodes into the SD-WAN fabric",
+      "gather telemetry data from vEdge routers",
+      "manage, maintain, and gather configuration and status for nodes within the SD-WAN fabric"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "In a Cisco SD-Access solution, what is the role of the Identity Services Engine?",
+    "choices": [
+      "It manages the LISP EID database.",
+      "It is used to analyze endpoint to app flows and monitor fabric status.",
+      "It is leveraged for dynamic endpoint to group mapping and policy definition.",
+      "It provides GUI management and abstraction via apps that share context."
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which function is performed by vSmart in the Cisco SD-WAN architecture?",
+    "choices": [
+      "redistribution between OMP and other routing protocols",
+      "facilitation of NAT detection and traversal",
+      "execution of localized policies",
+      "aggregation and distribution of VPN routing information"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "When using BFD in a network design, which consideration must be made?",
+    "choices": [
+      "BFD is used with first hop routing protocols to provide subsecond convergence.",
+      "BFD is used with dynamic routing protocols to provide subsecond convergence.",
+      "BFD is used with NSF and graceful to provide subsecond convergence.",
+      "BFD is more CPU-intensive than using reduced hold timers with routing protocols."
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which two characteristics apply to the endpoint security aspect of the Cisco Threat Defense architecture? (Choose two)",
+    "choices": [
+      "blocking of fileless malware in real time",
+      "outbound URL analysis and data transfer controls",
+      "cloud-based analysis of threats",
+      "user context analysis",
+      "detect and block ransomware in email attachments"
+    ],
+    "answers": [
+      0,
+      2
+    ]
+  },
+  {
+    "question": "Which JSON syntax is valid?",
+    "choices": [
+      "{\"switch\":{\"name\":\"dist1\",\"interfaces\":[\"gig1\",\"gig2\",\"gig3\"]}}",
+      "{\"switch\":\"name\":\"dist1\",\"interfaces\":[\"gig1\",\"gig2\",\"gig3\"]}",
+      "{/\"switch/\":{/\"name/\":\"dist1\",/\"interfaces/\":[\"gig1\",\"gig2\",\"gig3\"]}}",
+      "{'switch':('name':'dist1','interfaces':['gig1','gig2','gig3'])}"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which JSON syntax is derived from a data structure with a \"Person\" key containing a list of two people, each with First Name, Last Name, and a Hobbies array?",
+    "choices": [
+      "Option A: {'Person': [{'First Name': 'Johnny', 'Last Name': 'Table', 'Hobbies': ['Running', 'Video games']}, {'First Name': 'Billy', 'Last Name': 'Smith', 'Hobbies': ['Napping', 'Reading']}]}",
+      "Option B: {[{'First Name': 'Johnny', 'Last Name': 'Table', 'Hobbies': 'Running', 'Hobbies': 'Video games'}, ...]}",
+      "Option C: {'Person': [{'First Name':'Johnny', 'Last Name': 'Table', 'Hobbies': 'Running', 'Video games'}, ...]}",
+      "Option D: {[{'First Name': 'Johnny', 'Last Name': 'Table', 'Hobbies': ['Running', 'Video games']}, ...]}"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which two new security capabilities are introduced by using a next-generation firewall at the Internet edge? (Choose two)",
+    "choices": [
+      "integrated intrusion prevention",
+      "DVPN",
+      "application-level inspection",
+      "stateful packet inspection",
+      "NAT"
+    ],
+    "answers": [
+      0,
+      2
+    ]
+  },
+  {
+    "question": "What is the function of vBond in a Cisco SD-WAN deployment?",
+    "choices": [
+      "pushing of configuration toward SD-WAN routers",
+      "initiating connections with SD-WAN routers automatically",
+      "onboarding of SDWAN routers into the SD-WAN overlay",
+      "gathering telemetry data from SD-WAN routers"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which protocol is used to encrypt control plane traffic between SD-WAN controllers and SD-WAN endpoints?",
+    "choices": [
+      "DTLS",
+      "IPsec",
+      "PGP",
+      "HTTPS"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What is a characteristic of MACsec?",
+    "choices": [
+      "802.1AE is built between the host and switch using the MKA protocol, which negotiates encryption keys based on the master session key from a successful 802.1X session",
+      "802.1AE is built between the host and switch using the MKA protocol using keys generated via the Diffie-Hellman algorithm (anonymous encryption mode)",
+      "802.1AE is negotiated using Cisco AnyConnect NAM and the SAP protocol",
+      "802.1AE provides encryption and authentication services"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "A network engineer must use a Python script to convert data received from a network device. Which type of data is printed to the console when the script runs? The script defines a vlan() function that splits lines by newline, skips empty lines, splits each line by '=&gt;' into key-value pairs, stores them in a dictionary called vlan_list_dict, and returns it. The main() function calls vlan() and prints the result.",
+    "choices": [
+      "a tuple list",
+      "list of strings",
+      "list of lists",
+      "dictionary with a key-value pair"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "A server running Linux is providing support for virtual machines along with DNS and DHCP services for a small business. Which technology does this represent?",
+    "choices": [
+      "Type 1 hypervisor",
+      "hardware pass-through",
+      "Type 2 hypervisor",
+      "container"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which LISP device is responsible for publishing EID-to-RLOC mappings for a site?",
+    "choices": [
+      "ITR",
+      "MS",
+      "ETR",
+      "MR"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "An engineer configured TACACS+ to authenticate remote users but the configuration is not working. The debug output shows: \"Invalid AUTHEN packet (check keys)\". Which configuration must be applied to enable access?",
+    "choices": [
+      "R1(config)#tacacs-server prod<br>R1(config-server-tacacs)#port 1020",
+      "R1(config)#tacacs-server prod<br>R1(config-server-tacacs)#key cisco123",
+      "R1(config)#aaa authorization exec default group tacacs+ local",
+      "R1(config)#ip tacacs source-interface Gig0/0"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What is a TLOC in a Cisco SD-WAN deployment?",
+    "choices": [
+      "identifier that represents a specific service offered by nodes within the Cisco SD-WAN overlay",
+      "component set by the administrator to differentiate similar nodes that offer a common service",
+      "value that identifies a specific tunnel within the Cisco SD-WAN overlay",
+      "attribute that acts as a next hop for network prefixes"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which feature does Cisco Catalyst Center Assurance provide?",
+    "choices": [
+      "application policy configuration",
+      "data correlation and analysis",
+      "software upgrade and management",
+      "device onboarding and configuration"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What does a next-generation firewall that is deployed at the data center protect against?",
+    "choices": [
+      "DMZ web server vulnerabilities",
+      "zero-day attacks",
+      "signature-based malware",
+      "DDoS"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which next generation firewall feature supports separate security services for multiple departments?",
+    "choices": [
+      "multicontext mode with specific logical or physical interface allocation within each context and grouped into security zones",
+      "state sharing mode to trade the user data sessions and replication to the neighbor firewall using a failover link",
+      "virtual switch mode to provide traffic inspection capabilities for the flows entering the firewall and dropping packets based on policy configuration",
+      "Layer 3 mode with resource tracking capabilities and automatic configuration synchronization between the nodes and security zones"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "R1 is configured with: ntp server 192.168.1.1, ntp server 172.16.10.1, interface GigabitEthernet 0/1 with ip address 192.168.100.1 255.255.255.248 and ntp broadcast. What is the result of the configuration?",
+    "choices": [
+      "It enables NTP in client mode",
+      "It allows interface g0/1 to receive NTP broadcast packets",
+      "It allows interface g0/1 to send and receive NTP broadcast packets",
+      "It allows interface g0/1 to send NTP broadcast packets"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What is the purpose of data modeling languages?",
+    "choices": [
+      "to translate encoded data for interoperability between different CPU architectures",
+      "to provide a framework to describe data flow patterns in networks",
+      "to describe a data schema convertible into any data encoding format",
+      "to specify algorithms necessary to decode binary-encoded protocol data units"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What is a characteristic of SD-WAN Manager?",
+    "choices": [
+      "It requires a public IP address to allow WAN Edge devices to discover fabric components.",
+      "It uses NETCONF to configure vSmart devices to build the overlay network data plane.",
+      "It supports protocols such as OSPF to integrate with legacy network devices.",
+      "It leverages the overlay management protocol to interface with WAN Edge devices."
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "How can an engineer prevent basic replay attacks from people who try to brute force a system via REST API?",
+    "choices": [
+      "Use HTTPS",
+      "Add OAuth to the request in the API header",
+      "Add a timestamp to the request in the API header",
+      "Use a password hash"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What is the role of the SD-WAN Controller in a Cisco Catalyst SD-WAN environment?",
+    "choices": [
+      "It is the centralized network management system.",
+      "It performs authentication and authorization.",
+      "It manages the data plane.",
+      "It manages the control plane."
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which two actions are recommended as security best practices to protect REST API? (Choose two)",
+    "choices": [
+      "Enable out-of-band authentication",
+      "Use SSL for encryption",
+      "Enable dual authentication of the session",
+      "Use TACACS+ authentication",
+      "Use a password hash"
+    ],
+    "answers": [
+      1,
+      4
+    ]
+  },
+  {
+    "question": "Which security option protects credentials from sniffer attacks in a basic API authentication?",
+    "choices": [
+      "AAA services to authenticate the API",
+      "TLS or SSL for communication",
+      "VPN connection between client and server",
+      "next-generation firewall"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "High bandwidth utilization is occurring on interface Gig0/1 of a router. An engineer must identify the flows that are consuming the most bandwidth. Cisco Catalyst Center is used as a flow exporter and is configured with the IP address 192.168.23.1 and UDP port 23000. Which configuration must be applied to set NetFlow data export and capture on the router?",
+    "choices": [
+      "Option A:<br>R1(config)# ip flow-export<br>R1(config)# ip flow-export destination 192.168.23.1 23000<br>R1(config)# interface Gig0/1<br>R1(config-if)# ip flow monitor",
+      "Option B:<br>R1(config)# ip flow-export<br>R1(config)# ip flow-export destination 192.168.23.1<br>R1(config)# interface Gig0/1<br>R1(config-if)# collect counter bytes<br>R1(config-if)# collect counter packets",
+      "Option C:<br>R1(config)# ip flow-export version 9<br>R1(config)# ip flow-export destination 192.168.23.1 23000<br>R1(config)# interface Gig0/1<br>R1(config-if)# ip flow ingress<br>R1(config-if)# ip flow egress",
+      "Option D:<br>R1(config)# ip flow-export version 9<br>R1(config)# ip flow-export destination 192.168.23.1 23000<br>R1(config)# interface Gig0/1<br>R1(config-if)# ip flow-top-talkers"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which technique is used to protect end user devices and data from unknown file behavior?",
+    "choices": [
+      "crypto file ransomware protection using a file hash calculation",
+      "phishing file quarantine using an internal environment to store attached files",
+      "file retrospection using continuous scan and analyses",
+      "file sandboxing using a protected environment to analyze and simulate the behavior of unknown files"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "When firewall capabilities are considered, which feature is found only in Cisco next-generation firewalls?",
+    "choices": [
+      "active/standby high availability",
+      "malware protection",
+      "stateful inspection",
+      "traffic filtering"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which nodes require VXLAN encapsulation support in a Cisco SD-Access deployment?",
+    "choices": [
+      "aggregation nodes",
+      "distribution nodes",
+      "border nodes",
+      "core nodes"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which design principle states that a user has no access by default to any resource, and unless a resource is explicitly granted, it should be denied?",
+    "choices": [
+      "economy of mechanism",
+      "complete mediation",
+      "least privilege",
+      "fail-safe defaults"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What is one characteristic of Cisco SD-Access networks?",
+    "choices": [
+      "Virtual networks are used for microsegmentation.",
+      "Devices are assigned to virtual networks based on their VLAN membership.",
+      "All traffic is Layer 3 within the fabric.",
+      "Scalable group tags are used for macrosegmentation."
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which element is unique to a Type 2 hypervisor?",
+    "choices": [
+      "VM OS",
+      "memory",
+      "host OS",
+      "host hardware"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What is a common trait between Ansible and Chef?",
+    "choices": [
+      "Both rely on a declarative approach.",
+      "Both require a client to be installed on hosts.",
+      "Both rely on NETCONF.",
+      "Both are used for mutable infrastructure."
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which two features are available only in next-generation firewalls? (Choose two)",
+    "choices": [
+      "virtual private network",
+      "stateful inspection",
+      "packet filtering",
+      "application awareness",
+      "deep packet inspection"
+    ],
+    "answers": [
+      3,
+      4
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. An engineer is creating a Python script to fetch the BGP configuration from a device using RESTCONF. The script gets a 404 Not Found response with error-message \"uri keypath not found\" and error-tag \"invalid-value\". What does the output indicate?<br><br>Script uses: BASEURI=\"restconf/data/Cisco-IOS-XE-native:native\", SUBURI=\"router/router-bgp\", requests.get with HTTPBasicAuth.",
+    "choices": [
+      "There is no BGP process running on the device.",
+      "The HTTPS connection to the device could not be established.",
+      "The BGP data resource identifier in the URL is incorrect.",
+      "RESTCONF is not enabled on the device."
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "A customer deployed an ISE solution that allows for web authentication and URL redirect enforced from the access layer. Due to control plane security concerns, only host IP 10.0.1.25 should have HTTP access to these switches. Which configuration must be applied to the switches?",
+    "choices": [
+      "Option A:<br>ip access-list standard 10<br>&nbsp;deny 10.0.1.25 0.0.0.0<br>&nbsp;permit any<br>ip http server<br>ip http secure-server<br>class-map CoPP_Class<br>&nbsp;match access_group 10<br>policy-map CoPP_Policy<br>&nbsp;class CoPP_Class<br>&nbsp;&nbsp;police 100000 conform-action permit exceed-action drop violate-action drop<br>control-plane<br>&nbsp;service-policy input CoPP_Policy",
+      "Option B:<br>ip access-list standard 10<br>&nbsp;permit 10.0.1.25 0.0.0.0<br>ip http server<br>ip http secure-server<br>ip http secure-active-session<br>ip http access-class 10",
+      "Option C:<br>ip access-list extended HOST-ACL<br>&nbsp;10 permit host 10.0.1.25 any<br>&nbsp;20 deny any any<br>no ip http server<br>ip http secure-server<br>class-map CoPP_Class<br>&nbsp;match access_group HOST-ACL<br>policy-map CoPP_Policy<br>&nbsp;class CoPP_Class<br>&nbsp;&nbsp;police 100000 conform-action permit exceed-action drop violate-action drop<br>control-plane<br>&nbsp;service-policy input CoPP_Policy",
+      "Option D:<br>ip access-list extended HOST-ACL<br>&nbsp;10 permit host 10.0.1.25 any<br>&nbsp;20 deny any any<br>ip http server<br>ip http secure-server<br>ip http secure-active-session<br>ip http active-session-modules none<br>ip http access-class HOST-ACL"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What is a difference between OSPF and EIGRP?",
+    "choices": [
+      "OSPF is an advanced distance vector protocol, EIGRP is a link-state protocol.",
+      "OSPF is a hybrid routing protocol, EIGRP is a link-state routing protocol.",
+      "OSPF uses the DUAL algorithm, EIGRP uses the SPF algorithm.",
+      "OSPF uses an administrative distance of 110, internal EIGRP routes use 90 (external EIGRP: 170)."
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which two items are found in YANG data models? (Choose two)",
+    "choices": [
+      "rpc statements",
+      "XML schema",
+      "HTTP return codes",
+      "JSON schema",
+      "container statements"
+    ],
+    "answers": [
+      0,
+      4
+    ]
+  },
+  {
+    "question": "An engineer adds a new switch to a Cisco StackWise stack. The switch that was active before the switch was added is elected as the active switch again. Which action does the active switch take?",
+    "choices": [
+      "It suspends traffic forwarding until the new switch is updated with the current running configuration of the stack.",
+      "It clears the MAC table of the stack and relearns the attached devices.",
+      "It checks the IOS and running configuration of the new switch and updates them if necessary to match the other switches in the stack.",
+      "It removes any Layer 3 configuration on the new switch to maintain normal Layer 2 functionality on the stack."
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "By default, which virtual MAC address does HSRP group 41 use?",
+    "choices": [
+      "00:00:0c:07:ac:29",
+      "004:41:73:18:84:29",
+      "0c:5e:ac:07:0c:29",
+      "00:05:0c:07:ac:41"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. An EEM applet CONFIG_BACKUP runs actions 1.0 (enable), 3.0 (end), 4.0 (exit). A Tcl script write_backup.tcl copies the running config to flash:/backup.txt then TFTP. Which statement is needed to complete the EEM applet and use the Tcl script to store the backup file?",
+    "choices": [
+      "action 2.0 cli command \"flash:write_backup.tcl\"",
+      "action 2.0 cli command \"tclsh flash:write_backup.tcl\"",
+      "action 2.0 cli command \"write_backup.tcl tcl\"",
+      "action 2.0 cli command \"write_backup.tcl\""
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "An engineer must configure a router to allow users to run specific configuration commands by validating the user against the router database. Which configuration must be applied?",
+    "choices": [
+      "aaa authorization network default local",
+      "aaa authentication exec default local",
+      "aaa authorization exec default local",
+      "aaa authentication network default local"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What is the architectural difference between the MAC address table and TCAM?",
+    "choices": [
+      "TCAM entries consist of VLAN port ID and source MAC Address, and MAC address table entries consist of source MAC address and port ID",
+      "TCAM entries are stored for 600 seconds, and MAC address table entries are kept for 200 seconds",
+      "TCAM entries are populated using the ARP table and the MAC address table is populated dynamically from outgoing frames",
+      "TCAM entries are composed of value, mask, and result and MAC address table entries are composed of value and results"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which two advanced security features are available in next-generation firewalls but were not provided by standard firewalls? (Choose two)",
+    "choices": [
+      "stateful traffic inspection",
+      "remote access VPN",
+      "network telemetry",
+      "intrusion prevention",
+      "application control"
+    ],
+    "answers": [
+      3,
+      4
+    ]
+  },
+  {
+    "question": "What is a characteristic of the HSRP SSO process?",
+    "choices": [
+      "It reduces the amount of time routing table updates take when a failure occurs.",
+      "It decrements standby router priority if the HSRP group active router fails.",
+      "It enables MD5 authentication within the HSRP group.",
+      "It allows the router IOS to detect an installed standby RP."
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What are two benefits of using Cisco TrustSec? (Choose two)",
+    "choices": [
+      "end-to-end traffic encryption",
+      "advanced endpoint protection against malware",
+      "simplified management of network access",
+      "unknown file analysis using sandboxing",
+      "consistent network segmentation"
+    ],
+    "answers": [
+      2,
+      4
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. A Python script uses NETCONF (port 830) with a get-config RPC to retrieve the extended ACL named \"flp\" from a Cisco IOS-XE device. The result is parsed with xmltodict.parse() into d1 which navigates to the access-list-seq-rule. What is achieved by this Python script?",
+    "choices": [
+      "It configures access list statements.",
+      "It reads access list statements into a dictionary list.",
+      "It displays access list statements on a terminal screen.",
+      "It converts access list statements to a human-readable format."
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which two management protocols can be used to modify a network device configuration by using YANG data models? (Choose two)",
+    "choices": [
+      "CLI",
+      "SNMP",
+      "CMIP",
+      "NETCONF",
+      "RESTCONF"
+    ],
+    "answers": [
+      3,
+      4
+    ]
+  },
+  {
+    "question": "What do Chef and Ansible have in common?",
+    "choices": [
+      "They rely on a declarative approach.",
+      "They use YAML as their primary configuration syntax.",
+      "They rely on a procedural approach.",
+      "They are clientless architectures."
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What is used by SD-WAN Manager to interact with Cisco SD-WAN devices in the fabric?",
+    "choices": [
+      "northbound API",
+      "RESTCONF",
+      "southbound API",
+      "IPsec"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What is a characteristic of VXLAN?",
+    "choices": [
+      "Its frame encapsulation is performed by MAC-in-UDP.",
+      "It uses TCP for transport.",
+      "It has a 12-byte packet header.",
+      "It extends Layer 2 and Layer 3 overlay networks over a Layer 2 underlay."
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which device, in a LISP routing architecture, receives and de-encapsulates LISP traffic for endpoints within a LISP-capable site?",
+    "choices": [
+      "OMS",
+      "ITR",
+      "MR",
+      "ETR"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "A script contains the statement \"while loop != 999:\". Which value terminates the loop?",
+    "choices": [
+      "A value not equal to 999",
+      "A value equal to 999",
+      "A value greater than or equal to 999",
+      "A value less than or equal to 999"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which two benefits result from a network design that uses small and repeatable sections? (Choose two)",
+    "choices": [
+      "lower monitoring requirements",
+      "quick failure isolation",
+      "scalability",
+      "low latency",
+      "improved throughput"
+    ],
+    "answers": [
+      1,
+      2
+    ]
+  },
+  {
+    "question": "Which characteristic applies to Cisco SD-Access?",
+    "choices": [
+      "It uses VXLAN for the control plane.",
+      "It uses VXLAN for the data plane.",
+      "It uses dynamic routing to discover and provision border switches.",
+      "It uses dynamic routing to discover and provision access switches."
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What is one advantage of using a data modeling language to develop an API client application?",
+    "choices": [
+      "increase in compatibility",
+      "lower resource requirements",
+      "stronger security properties",
+      "easier feature extensibility"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What is required for a VXLAN tunnel endpoint to operate?",
+    "choices": [
+      "a VXLAN tunnel endpoint identifier",
+      "at least one IP for the transit network and one IP for endpoint connectivity",
+      "a VXLAN network identifier",
+      "at least one Layer 2 interface and one Layer 3 interface"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. A CPE router acts as a DHCP server for the locally attached LAN. After DHCP snooping is enabled on the switch where the DHCP clients are connected, clients are unable to obtain their configuration from the DHCP server. The debug shows: \"DHCPD: inconsistent relay information\" and \"relay information option exists, but giaddr is zero.\" What is the cause of this issue?",
+    "choices": [
+      "The configuration of Gi0/1 is missing the ip helper-address 192.168.255.1 command.",
+      "The excluded DHCP range contains the subnet address of the entire LAN network.",
+      "The IP address of the DHCP server is in the excluded DHCP range.",
+      "The DHCP server drops DHCP packets carrying Option 82 and an empty relay agent IP address."
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "An engineer applies this configuration to router R1:<br>username cisco privilege 15 noescape secret 5 [hash]<br>username cisco autocommand show startup-config<br>aaa authentication login default local-case enable<br>aaa authorization exec default local<br><br>How does R1 respond when the user \"cisco\" logs in?",
+    "choices": [
+      "It displays the startup config and then terminates the session.",
+      "It displays the startup config and then permits the user to execute commands.",
+      "It places the user into EXEC mode and permits the user to execute any command.",
+      "It places the user into EXEC mode but permits the user to execute only the show startup-config command."
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What is the intent API in Cisco Catalyst Center (formerly DNA Center)?",
+    "choices": [
+      "westbound interface, which allows the exchange of data such as ITSM, IPAM, and reporting information",
+      "southbound consumer-facing RESTful API, which enables network discovery and configuration management",
+      "northbound consumer-facing RESTful API, which enables network discovery and configuration management",
+      "interface between the controller and the network devices, which enables network discovery and configuration management"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "How does NETCONF YANG represent data structures?",
+    "choices": [
+      "as modules within a tree",
+      "as strict data structures defined by RFC 6020",
+      "in an HTML format",
+      "in an XML tree format"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. A Python script defines dnac_login() to POST credentials and return a token, and network_device_list() to GET devices and populate a PrettyTable. Which code results in the working Python script displaying a list of network devices from Cisco Catalyst Center?",
+    "choices": [
+      "Option A:<br>login = dnac_login(dnac[\"host\"], dnac[\"username\"], dnac[\"password\"])<br>network_device_list(dnac, login)<br>for item in dnac_devices:<br>&nbsp;&nbsp;print(dnac_devices.item)",
+      "Option B:<br>login = dnac_login(dnac[\"host\"], dnac[\"username\"], dnac[\"password\"])<br>network_device_list(dnac, login)<br>print(dnac_devices)",
+      "Option C:<br>network_device_list(dnac[\"host\"], dnac[\"username\"], dnac[\"password\"])<br>login = dnac_login(dnac)<br>print(dnac_devices)",
+      "Option D:<br>network_device_list(dnac[\"host\"], dnac[\"username\"],dnac[\"password\"])<br>login = dnac_login(dnac)<br>for item in dnac_devices:<br>&nbsp;&nbsp;print(dnac_devices.item)"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. R1 has: standby 100 priority 105, standby 100 preempt, standby 100 track 26 (Serial0/0.1). R2 has only: standby 100 ip 10.10.10.1. An engineer must modify the existing configuration so R2 can take over as primary router when serial interface 0/0.1 on R1 goes down. Which command must the engineer apply?",
+    "choices": [
+      "R2# standby 100 priority 100",
+      "R2# standby 100 preempt",
+      "R2# track 26 interface Serial0/0.1 line-protocol",
+      "R2# standby 100 track 26 decrement 10"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. A Python dictionary \"Devices\" contains switch and router data with IPv6 addresses. Which Python snippet stores the data structure in JSON format to a file called devices.json?",
+    "choices": [
+      "Option A:<br>with open(\"devices.json\",\"w\") as OutFile:<br>&nbsp;&nbsp;Devices = json.load(OutFile)",
+      "Option B:<br>OutFile = open(\"devices.json\",\"w\")<br>json.dump(Devices, OutFile)<br>OutFile.close()",
+      "Option C:<br>with open(\"devices.json\",\"w\") as OutFile:<br>&nbsp;&nbsp;json.dumps(Devices)",
+      "Option D:<br>OutFile = open(\"devices.json\",\"w\")<br>OutFile.write(str(Devices))<br>OutFile.close()"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "An engineer must configure a multicast UDP jitter operation. Which configuration should be applied?",
+    "choices": [
+      "Router(config)#ip sla 1<br>Router(config)#udp-jitter 192.0.2.115 65051 num-packets 20",
+      "Router(config)#ip sla 1<br>Router(config)#udp-jitter 192.0.2.115 65051",
+      "Router(config)#ip sla 1<br>Router(config)#udp jitter 10.0.0.1 source-ip 192.168.1.1",
+      "Router(config)#ip sla 1<br>Router(config)#udp jitter 239.1.1.1 65051 end-point list List source-ip 192.168.1.1"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. A Python interactive session defines: customer1 = {\"inventory\": {\"device\": [{\"hostname\": \"asr9k-01\", \"ver\": \"16.09\", \"vendor\": \"Cisco\", ...}]}}. Which class type is returned for the command \"type(customer1)\"?",
+    "choices": [
+      "str",
+      "tuple",
+      "list",
+      "dict"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "In Cisco Catalyst Center (formerly DNA Center) Inventory, the Software Version of a network device displays a status of OUTDATED. What does it mean?",
+    "choices": [
+      "The current software image does not match the selected Golden Image for this type of network device.",
+      "The current type of software image does not match the type of the network device.",
+      "There is a later software version available at www.cisco.com website.",
+      "There is a later software version available on Cisco Catalyst Center."
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which algorithms are used to secure REST API from brute force attacks and minimize the impact?",
+    "choices": [
+      "MD5 algorithm-128 and SHA-384",
+      "SHA-1, SHA-256, and SHA-512",
+      "SHA-512 and SHA-384",
+      "PBKDF2, BCrypt, and SCrypt"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which configuration enables a Cisco router to send information to a TACACS+ server for individual EXEC commands associated with privilege level 15?",
+    "choices": [
+      "Router(config)# aaa authorization exec default group tacacs+",
+      "Router(config)# aaa authorization commands 15 default group tacacs+",
+      "Router(config)# aaa accounting exec default start-stop group tacacs+",
+      "Router(config)# aaa accounting commands 15 default start-stop group tacacs+"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "A network engineer is enabling HTTPS access to a core switch, which requires a certificate signed by the corporate CA. Which configuration commands are required to issue a certificate signing request from the core switch?",
+    "choices": [
+      "Core-Switch(config)#crypto pki trustpoint Core-Switch<br>Core-Switch(ca-trustpoint)#enrollment terminal<br>Core-Switch(config)#crypto pki enroll Core-Switch",
+      "Core-Switch(config)#ip http secure-trustpoint Core-Switch<br>Core-Switch(config)#crypto pki enroll Core-Switch",
+      "Core-Switch(config)#crypto pki enroll Core-Switch<br>Core-Switch(config)#ip http secure-trustpoint Core-Switch",
+      "Core-Switch(config)#crypto pki trustpoint Core-Switch<br>Core-Switch(ca-trustpoint)#enrollment terminal<br>Core-Switch(config)#ip http secure-trustpoint Core-Switch"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which NGFW mode blocks flows crossing the firewall?",
+    "choices": [
+      "Tap",
+      "Inline tap",
+      "Inline",
+      "Passive"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which feature does Cisco TrustSec use to provide scalable, secure communication throughout a network?",
+    "choices": [
+      "security group tag ACL assigned to each router on a network",
+      "security group tag number assigned to each user on a switch",
+      "security group tag ACL assigned to each port on a switch",
+      "security group tag number assigned to each port on a network"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. Router B connects to Router A (G0/0/0), Router C (G0/0/1), Network 10.100.2.0/24 (G0/0/2), and Network 10.100.3.0/24 (G0/0/3). A network administrator must configure Router B to allow traffic only from network 10.100.2.0 to networks outside of Router B. Which configuration must be applied?",
+    "choices": [
+      "Option A:<br>access-list 101 permit ip 10.100.2.0 0.0.0.255 any<br>access-list 101 deny any<br>int g0/0/0<br>ip access-group 101 out",
+      "Option B:<br>access-list 101 permit ip 10.100.3.0 0.0.0.255 any<br>access-list 101 deny any<br>int g0/0/0<br>ip access-group 101 out<br>int g0/0/1<br>ip access-group 101 out",
+      "Option C:<br>access-list 101 permit ip 10.100.2.0 0.0.0.255 any<br>access-list 101 deny any<br>int g0/0/2<br>ip access-group 101 in",
+      "Option D:<br>access-list 101 permit ip 10.100.2.0 0.0.0.255 any<br>access-list 101 deny any<br>int g0/0/0<br>ip access-group 101 out<br>int g0/0/1<br>ip access-group 101 out"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. An EEM applet \"config-alert\" triggers on \"event cli pattern conf t.* sync yes\". A network engineer must be notified when a user switches to configuration mode via SNMP trap AND a critical-level log message. Which script should be applied?",
+    "choices": [
+      "action 1.0 snmp-trap strdata \"Configuration change alarm\"<br>action 1.1 syslog priority critical msg \"Configuration change alarm\"",
+      "action 1.0 snmp-trap strdata \"Configuration change critical alarm\"",
+      "action 1.0 snmp-trap strdata \"Configuration change alarm\"<br>action 1.0 syslog priority critical msg \"Configuration change alarm\"",
+      "action 1.0 snmp-trap strdata \"Configuration change alarm\"<br>action 2.0 syslog msg \"Configuration change alarm\""
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which security feature does stateless authentication and authorization use for REST API calls?",
+    "choices": [
+      "API keys",
+      "Cookie-based session authentication",
+      "SSL/TLS certificate encryption",
+      "OAuth 2 token"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Refer to the exhibit.<br>flow record NetFlow-Record<br>&nbsp;match ipv4 protocol<br>&nbsp;match ipv4 source address<br>&nbsp;match ipv4 destination address<br>&nbsp;match transport source-port<br>&nbsp;match transport destination-port<br>&nbsp;collect counter bytes<br>&nbsp;collect counter packets<br><br>flow exporter NetFlow-Exporter<br>&nbsp;destination 192.168.0.254<br>&nbsp;transport udp 2055<br><br>flow monitor NetFlow-Monitor<br>&nbsp;exporter NetFlow-Exporter<br>&nbsp;record NetFlow-Record<br><br>interface GigabitEthernet0/0<br>&nbsp;ip flow monitor NetFlow-Monitor input<br><br>The DevOps team noticed missing NetFlow data during peak utilization times for remote branches. Which configuration allows for this issue to be minimized or resolved?",
+    "choices": [
+      "Change the transport type from UDP to TCP.",
+      "Configure long byte counters when specifying a flow record.",
+      "Change the flow monitor to IPv6 from IPv4.",
+      "Configure NetFlow on the in and outbound directions."
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Refer to the exhibit.<br>vlan 222<br>&nbsp;remote-span<br>!<br>vlan 223<br>&nbsp;remote-span<br>!<br>monitor session 1 source interface FastEthernet0/1 tx<br>monitor session 1 source interface FastEthernet0/2 rx<br>monitor session 1 source interface port-channel 5<br>monitor session 1 destination remote vlan 222<br><br>What happens to access interfaces where VLAN 222 is assigned?",
+    "choices": [
+      "STP BPDU guard is enabled",
+      "They cannot provide PoE",
+      "A description \"RSPAN\" is added",
+      "They are placed into an inactive state"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which two mechanisms are available to secure NTP? (Choose two)",
+    "choices": [
+      "IPsec",
+      "IP access list-based",
+      "Encrypted authentication",
+      "TACACS-based authentication",
+      "IP prefix list-based"
+    ],
+    "answers": [
+      1,
+      2
+    ]
+  },
+  {
+    "question": "When is GLBP preferred over HSRP?",
+    "choices": [
+      "When encrypted helms are required between gateways in a single group",
+      "When clients need the gateway MAC address to be the same between multiple gateways",
+      "When the traffic load needs to be shared between multiple gateways using a single virtual IP",
+      "When the gateway routers are a mix of Cisco and non-Cisco routers"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which two threats does AMP4E have the ability to block? (Choose two)",
+    "choices": [
+      "ransomware",
+      "SQL injection",
+      "Microsoft Word macro attack",
+      "email phishing",
+      "DDoS"
+    ],
+    "answers": [
+      0,
+      2
+    ]
+  },
+  {
+    "question": "Which two features does the Cisco SD-Access architecture add to a traditional campus network? (Choose two)",
+    "choices": [
+      "private VLANs",
+      "modular QoS",
+      "identity services",
+      "software-defined segmentation",
+      "SD-WAN"
+    ],
+    "answers": [
+      2,
+      3
+    ]
+  },
+  {
+    "question": "An engineer must export the contents of the devices object in JSON format. Which statement must be used?<br><br>import json<br>from json import dumps, loads<br><br>Devices=[<br>{<br>&nbsp;&nbsp;'name' : 'distsw1',<br>&nbsp;&nbsp;'ip' : '192.168.255.1',<br>&nbsp;&nbsp;'type' : 'Catalyst C9407R',<br>&nbsp;&nbsp;'user' : 'netadmin',<br>&nbsp;&nbsp;'pass' : '383847459c9484940373dc038484943'<br>}]",
+    "choices": [
+      "json.loads(Devices)",
+      "json.dumps(Devices)",
+      "json.repr(Devices)",
+      "json.print(Devices)"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which language can be used to model configuration and state data?",
+    "choices": [
+      "JSON",
+      "XML",
+      "YANG",
+      "XDR"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Refer to the exhibit.<br>vlan 222<br>&nbsp;remote-span<br>!<br>vlan 223<br>&nbsp;remote-span<br>!<br>monitor session 1 source interface FastEthernet0/1 tx<br>monitor session 1 source interface FastEthernet0/2 rx<br>monitor session 1 source interface port-channel 5<br>monitor session 1 destination remote vlan 222<br><br>These commands have been added to the configuration of a switch. Which command flags an error if it is added to this configuration?",
+    "choices": [
+      "monitor session 1 source interface port-channel 7, port-channel 8",
+      "monitor session 1 source vlan 10",
+      "monitor session 1 source interface FastEthernet0/1 rx",
+      "monitor session 1 source interface port-channel 6"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "An engineer must create an EEM script to enable OSPF debugging in the event the OSPF neighborship goes down. Which script must the engineer apply?<br><br>Option A:<br>event manager applet ENABLE_OSPF_DEBUG<br>event syslog pattern \"%OSPF-5-ADJCHG: Process 6, Nbr 1.1.1.1 on Serial0/0 from FULL to DOWN\"<br>action 1.0 cli command \"enable\"<br>action 2.0 cli command \"debug ip ospf event\"<br>action 3.0 cli command \"debug ip ospf adj\"<br>action 4.0 syslog priority informational msg \"ENABLE_OSPF_DEBUG\"<br><br>Option B:<br>event manager applet ENABLE OSPF_DEBUG<br>event syslog pattern \"%OSPF-5-ADJCHG: Process 5, Nbr 1.1.1.1 on Serial0/0 from LOADING to FULL\"<br>action 1.0 cli command \"debug ip ospf event\"<br>action 2.0 cli command \"debug ip ospf adj\"<br>action 3.0 syslog priority informational msg \"ENABLE_OSPF_DEBUG\"<br><br>Option C:<br>event manager applet ENABLE_OSPF_DEBUG<br>event syslog pattern \"%OSPF-1-ADJCHG: Process 5, Nbr 1.1.1.1 on Serial0/0 from FULL to DOWN\"<br>action 1.0 cli command \"debug ip ospf event\"<br>action 2.0 cli command \"debug ip ospf adj\"<br>action 3.0 syslog priority informational msg \"ENABLE_OSPF_DEBUG<br><br>Option D:<br>event manager applet ENABLE_OSPF_DEBUG<br>event syslog pattern \"%OSPF-5-ADJCHG: Process 5, Nbr 1.1.1.1 on Serial0/0 from LOADING to FULL\"<br>action 1.0 cli command \"enable\"<br>action 2.0 cli command \"debug ip ospf event\"<br>action 3.0 cli command \"debug ip ospf adj\"<br>action 4.0 syslog priority informational msg \"ENABLE_OSPF_DEBUG\"",
+    "choices": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What are the main components of Cisco TrustSec?",
+    "choices": [
+      "Cisco ISE, network switches, firewalls, and routers",
+      "Cisco ISE and TACACS+",
+      "Cisco ISE and Enterprise Directory Services",
+      "Cisco ASA and Cisco Firepower Threat Defense"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "When should the MAC authentication bypass feature be used on a switch port?",
+    "choices": [
+      "when the attached host supports limited 802.1X",
+      "when authentication should be bypassed for select hosts based on their MAC address",
+      "when authentication is required, but the attached host does not support 802.1X",
+      "when the attached host supports 802.1X and must authenticate itself based on its MAC address instead of user credentials"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which mechanism does OAuth use to strengthen REST API security when compared to BasicAuth?",
+    "choices": [
+      "Token",
+      "SSL",
+      "TLS",
+      "Authentication"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "To which category does a REST API that has been developed for IP address management integration belong?",
+    "choices": [
+      "southbound",
+      "westbound",
+      "northbound",
+      "eastbound"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What is a characteristic of a virtual machine?",
+    "choices": [
+      "It provides an environment completely isolated from the host OS.",
+      "It shares the host OS kernel, binaries, and libraries.",
+      "It is more lightweight than a container.",
+      "It is more resource efficient than a container."
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which encoding is used to protect a username and login with RESTful API basic authentication?",
+    "choices": [
+      "MD5",
+      "Type-7",
+      "SHA-1",
+      "Base64"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Refer to the exhibit.<br>https://192.168.43.103/restconf/data/ietf-interfaces/interfaces/interface-Loopback100<br><br>What does the response \"204 No Content\" mean for the REST API request?",
+    "choices": [
+      "The DELETE method is not supported.",
+      "Interface loopback 100 is not found in the configuration.",
+      "Interface loopback 100 is removed from the configuration.",
+      "Interface loopback 100 is not removed from the configuration."
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What is the primary responsibility of the SD-WAN Validator?",
+    "choices": [
+      "to facilitate start-up by performing authentication and authorization of all elements into the network",
+      "to provide centralized management and provisioning of all elements into the network",
+      "to provide configuration synchronization of an WAN Edge devices",
+      "to configure NAT communication on WAN Edge routers"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Refer to the exhibit.<br>&lt;?xml version=\"1.0\"?&gt;<br>&lt;nc:rpc message-id=\"101\" xmlns:nc=\"urn:ietf:params:xml:ns:netconf:base:1.0\"&gt;<br>&nbsp;&nbsp;&lt;nc:get&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;nc:filter type=\"subtree\"&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;native xmlns=\"http://cisco.com/ns/yang/ned/ios\"&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;interface&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;GigabitEthernet&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;name&gt;1&lt;/name&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;ip&gt;&lt;/ip&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/GigabitEthernet&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/interface&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/native&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;/nc:filter&gt;<br>&nbsp;&nbsp;&lt;/nc:get&gt;<br>&lt;/nc:rpc&gt;<br>]]&gt;]]<br><br>The NETCONF object is sent to a Cisco IOS XE switch. What is the purpose of the object?",
+    "choices": [
+      "Set the description of interface GigabitEthernet1 to \"1\".",
+      "Discover the IP address of interface GigabitEthernet.",
+      "Remove the IP address from interface GigabitEthernet1.",
+      "View the configuration of all GigabitEthernet interfaces."
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. An engineer is configuring an ERSPAN session on a switch. The session has \"origin ip address 10.10.0.1\" configured but the session is not functioning. Which set of commands must the engineer apply inside the ERSPAN destination section to fix the issue?",
+    "choices": [
+      "ip address 10.10.0.1",
+      "no origin ip address 10.10.0.1<br>&nbsp;ip address 10.10.0.1",
+      "no ip address 10.10.0.1<br>&nbsp;origin ip address 10.10.0.1",
+      "origin ip address 10.10.0.2<br>&nbsp;ip address 10.10.0.1"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "In which two ways does PIM dense mode function in the network? (Choose two)",
+    "choices": [
+      "It waits to forward multicast traffic until a downstream router requests the traffic.",
+      "It utilizes the designated forwarder election to avoid multicast packet loops.",
+      "It received traffic from only one Reverse Path Forwarding interface.",
+      "It forwards multicast traffic on all interfaces until a downstream router requests that forwarding stop.",
+      "It uses a push method, and fallback occurs when RP information is lost."
+    ],
+    "answers": [
+      2,
+      3
+    ]
+  },
+  {
+    "question": "What is the function of an RP in a PIM-SM network?",
+    "choices": [
+      "to connect multicast sources with receivers",
+      "to automate the distribution of group-to-rendezvous point mappings",
+      "to provide routing to the PIM leaf routers",
+      "to track sources and receivers on the shared distribution tree"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "An engineer must configure router R1 to validate user logins via RADIUS and fall back to the local user database if the RADIUS server is not available. Which configuration must be applied?",
+    "choices": [
+      "aaa authentication login default group radius local",
+      "aaa authorization exec default group radius",
+      "aaa authorization exec default group radius local",
+      "aaa authentication login default group radius"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What is a consideration when designing a Cisco SD-Access underlay network?",
+    "choices": [
+      "End user subnets and endpoints are part of the underlay network",
+      "It must support IPv4 and IPv6 underlay networks",
+      "The underlay switches provide endpoint physical connectivity for users",
+      "Static routing is a requirement"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. An administrator writes a Python script to fetch the list of devices registered with Cisco DNA Center. The script POSTs credentials to \"https://dna-center/dna/system/api/v1/auth/token\" with verify=False and receives status code 401. Why does the execution abort?",
+    "choices": [
+      "The \"dna-center\" hostname cannot be resolved to an IP address",
+      "The authentication URL is incorrect",
+      "The TLS certificate of DNA Center is invalid",
+      "The username or the password is incorrect"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "An engineer must configure interface and sensor monitoring on a router. The NMS server is at IP 10.15.2.19 in a trusted zone. Communication must be encrypted and password-protected using the most secure algorithms. Access must be allowed only for the NMS server and with minimum permission levels. Which configuration must the engineer apply?",
+    "choices": [
+      "Option A:<br>ip access-list extended nms<br>&nbsp;permit 1 host 10.15.2.19 any<br>snmp-server view ro internet included<br>snmp-server view ro ifEntry included<br>snmp server group nms v3 priv notify ro access nms<br>snmp-server user user1 nms v3 encrypted auth md5 Password1 pri 3des Password123",
+      "Option B:<br>ip access-list standard nms<br>&nbsp;permit 10.15.2.19 0.0.0.0<br>snmp-server view ro iso included<br>snmp-server view ro ifEntry included<br>snmp server group nms v3 priv read ro access nms<br>snmp-server user user1 nms v3 auth sha Password1 pri aes 256 Password123",
+      "Option C:<br>ip access-list standard nms<br>&nbsp;permit 10.15.2.19 0.0.0.0<br>snmp-server view rw iso included<br>snmp view rw ifEntry included<br>snmp-server group nms v3 priv write rw access nms<br>snmp server user user1 nms v3 auth des Password1 pri des Password123",
+      "Option D:<br>ip access list standard nms<br>&nbsp;permit 10.15.2.19 255.255.255.255<br>snmp server view ro cisco included<br>snmp server view ro ifEntry included<br>snmp server group nms v3 priv read ro access nms<br>snmp server user user1 nms v3 auth 3des Password1 pri aes 192 Password123"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What is a characteristic of the Cisco Catalyst Center (formerly DNA Center) Template Editor feature?",
+    "choices": [
+      "It provides a high-level overview of the health of every network device.",
+      "It uses a predefined configuration through parameterized elements or variables.",
+      "It facilitates software upgrades to network devices from a central point.",
+      "It facilitates a vulnerability assessment of the network devices."
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What is provided by the Stealthwatch component of the Cisco Cyber Threat Defense solution?",
+    "choices": [
+      "real-time awareness of users, devices and traffic on the network",
+      "real-time threat management to stop DDoS attacks to the core and access networks",
+      "malware control",
+      "dynamic threat control for web traffic"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "A Python script uses the ncclient library to establish a NETCONF connection to a network device. Running the script produces the expected output. What should be the first line of the script?",
+    "choices": [
+      "import manager",
+      "import ncclient manager",
+      "from ncclient import manager",
+      "from ncclient import *"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "After a redundant route processor failure occurs on a Layer 3 device, which mechanism allows for packets to be forwarded from a neighboring router based on the most recent tables?",
+    "choices": [
+      "RP failover",
+      "NSF",
+      "RPVST+",
+      "BFD"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. Which action does the Python script accomplish?<br><br>client.connect(ip, port=22, username=usr, password=pswd)<br>stdin, stdout, stderr = client.exec_command(\"show ip bgp 192.168.10.100 bestpath\\n\")<br>print(stdout)",
+    "choices": [
+      "connects to a Cisco device using Telnet and exports the routing table information",
+      "displays the output of the show command in a formatted way",
+      "connects to a Cisco device using SSH and exports the routing table information",
+      "displays the output of the show command in an unformatted way"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which method does Cisco Catalyst Center use to allow management of non-Cisco devices through southbound protocols?",
+    "choices": [
+      "It uses an API call to interrogate the devices and register the returned data.",
+      "It imports available APIs for the non-Cisco device in a CSV format.",
+      "It creates device packs through the use of an SDK.",
+      "It obtains MIBs from each vendor that details the APIs available."
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What are two characteristics of vManage APIs? (Choose two)",
+    "choices": [
+      "Northbound API is RESTful, using JSON",
+      "Northbound API is based on RESTCONF and JSON",
+      "Southbound API is based on RESTCONF and JSON",
+      "Southbound API is based on OMP and DTLS",
+      "Southbound API is based on NETCONF and XML"
+    ],
+    "answers": [
+      0,
+      4
+    ]
+  },
+  {
+    "question": "Which Cisco DNA Center application is responsible for group-based access control permissions?",
+    "choices": [
+      "Policy",
+      "Assurance",
+      "Design",
+      "Provision"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which network devices secure API platform?",
+    "choices": [
+      "next-generation intrusion detection systems",
+      "web application firewalls",
+      "content switches",
+      "Layer 3 transit network devices"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Why does the vBond orchestrator have a public IP?",
+    "choices": [
+      "to provide access to Cisco Smart Licensing servers for license enablement",
+      "to facilitate downloading and distribution of operational and security patches",
+      "to allow for global reachability from all WAN Edges in the Cisco SD-WAN and to facilitate NAT traversal",
+      "to enable vBond to learn the public IP of WAN Edge devices that are behind NAT gateways or in private address space"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "A Cisco Catalyst Center (formerly DNA Center) REST API sends a PUT to the /dna/intent/api/v1/network-device endpoint. A response code of 504 is received. What does the code indicate?",
+    "choices": [
+      "The response timed out based on a configured interval",
+      "The user does not have authorization to access this endpoint",
+      "The web server is not available",
+      "The username and password are not correct"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What is a characteristic of VXLAN?",
+    "choices": [
+      "It has a 12-bit network identifier",
+      "It extends Layer 2 and Layer 3 overlay networks over a Layer 2 underlay",
+      "It uses TCP for transport",
+      "It uses VTEPs to encapsulate and de-encapsulate frames"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which method displays text directly into the active console with a synchronous EEM applet policy?",
+    "choices": [
+      "event manager applet boom<br>event syslog pattern \"UP\"<br>action 1.0 string \"logging directly to console\"",
+      "event manager applet boom<br>event syslog pattern \"UP\"<br>action 1.0 puts \"logging directly to console\"",
+      "event manager applet boom<br>event syslog pattern \"UP\"<br>action 1.0 gets \"logging directly to console\"",
+      "event manager applet boom<br>event syslog pattern \"UP\"<br>action 1.0 syslog priority direct msg \"log directly to console\""
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "When the \"deny\" statement is used within a route map that is used for policy-based routing, how is the traffic that matches the deny route-map line treated?",
+    "choices": [
+      "An additional sequential route-map line is needed to policy route this traffic.",
+      "Traffic is routed to the null 0 interface of the router and discarded.",
+      "Traffic is returned to the normal forwarding behavior of the router.",
+      "An additional sequential route-map line is needed to divert the traffic to the router's normal forwarding behavior."
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "How does the Cisco SD-Access control plane simplify traditional routing environments?",
+    "choices": [
+      "Separation of EID and RLOC reduces the size of routing tables.",
+      "Routers query all routes to the map server.",
+      "Routing adjacencies are no longer required.",
+      "Full routing tables are shared and ensure that all routers know all paths within the underlay fabric and overlay."
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "How does a Type 2 hypervisor function?",
+    "choices": [
+      "It enables other operating systems to run on it.",
+      "It runs directly on a physical server and includes its own operating system.",
+      "It runs on a virtual server and includes its own operating system.",
+      "It is installed as an application on an already installed operating system."
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What is a characteristic of the overlay network in the Cisco SD-Access architecture?",
+    "choices": [
+      "It consists of a group of physical routers and switches that are used to maintain the network",
+      "It provides multicast support to enable Layer 2 flooding capability in the Underlay",
+      "It provides isolation among the virtual networks and independence from the physical network",
+      "It uses a traditional routed access design to provide performance and high availability to the network"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which characteristic applies to the endpoint security aspect of the Cisco Threat Defense architecture?",
+    "choices": [
+      "cloud-based analysis of threats",
+      "user context analysis",
+      "outbound URL analysis and data transfer controls",
+      "detect and block ransomware in email attachments"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "The login method is configured on the VTY lines of a router with these parameters: the first method for authentication is TACACS, and if TACACS is unavailable, login is allowed without any provided credentials. Which configuration accomplishes this task?",
+    "choices": [
+      "aaa new-model<br>aaa authentication login VTY group tacacs+ none<br>aaa session-id common<br><br>line vty 0 4<br>&nbsp;password 7 0202039485748<br><br>(no username configured)",
+      "aaa new-model<br>aaa authentication login default group tacacs+ none<br>aaa session-id common<br><br>line vty 0 4<br>&nbsp;password 7 0202039485748",
+      "aaa new-model<br>aaa authentication login default group tacacs+<br>aaa session-id common<br><br>line vty 0 4<br>&nbsp;transport input none<br>&nbsp;R1#",
+      "aaa new-model<br>aaa authentication login telnet group tacacs+ none<br>aaa session-id common<br><br>line vty 0 4"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. A web server at 10.1.1.100/24 is connected to Gi0/0 (inside). Gi0/1 (outside) is 172.16.1.3/31 facing the Internet. The web server listens only on TCP port 8080. Which command allows Internet users to access the web server on HTTP port 80?",
+    "choices": [
+      "ip nat outside source static tcp 10.1.1.100 8080 172.16.1.3 80",
+      "ip nat outside source static tcp 10.1.1.100 80 172.16.1.3 8080",
+      "ip nat inside source static tcp 10.1.1.100 8080 172.16.1.3 80",
+      "ip nat inside source static tcp 10.1.1.100 80 172.16.1.3 8080"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Drag and drop the Cisco Catalyst Center (formerly DNA Center) northbound API characteristics from the list onto the right. Which three items apply? (Choose three)<br><br>1. referred to as Intent API<br>2. multivendor focus<br>3. uses JSON exclusively<br>4. RESTful API based on HTTP methods<br>5. supports NETCONF, SSH, SNMP, and others",
+    "choices": [
+      "referred to as Intent API",
+      "multivendor focus",
+      "uses JSON exclusively",
+      "RESTful API based on HTTP methods",
+      "supports NETCONF, SSH, SNMP, and others"
+    ],
+    "answers": [
+      0,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "What is a characteristic of Catalyst Center Northbound APIs?",
+    "choices": [
+      "They enable automation of network infrastructure based on intent",
+      "They simplify the management of network infrastructure devices",
+      "They utilize RESTCONF",
+      "They utilize multivendor support APIs"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which feature is offered by the Secure Endpoint solution?",
+    "choices": [
+      "TrustSec",
+      "File Sandboxing",
+      "DNS Protection",
+      "NetFlow"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which two characteristics apply to Type 1 hypervisors? (Choose two)",
+    "choices": [
+      "They provide a platform for running bare metal operating systems.",
+      "They provide a platform for running guest operating systems.",
+      "They can be used to create and manage virtual storage.",
+      "They are widely available to license for free.",
+      "They are a software layer that runs on top of a virtual server."
+    ],
+    "answers": [
+      1,
+      2
+    ]
+  },
+  {
+    "question": "Which technology is used to provide Layer 2 and Layer 3 logical networks in the Cisco SD-Access architecture?",
+    "choices": [
+      "overlay network",
+      "easy virtual network",
+      "VPN routing/forwarding",
+      "underlay network"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. An engineer must create a manually triggered EEM applet to enable the R2 router interface and assign an IP address to it. What is required to complete this configuration?<br><br>R2(config)#event manager applet script_1<br>R2(config-applet)#action 1 cli command 'enable'<br>R2(config-applet)#action 2 cli command 'config t'<br>R2(config-applet)#action 3 cli command 'interface ge0/0'<br>R2(config-applet)#action 4 cli command 'ip add 172.16.1.1 255.255.255.0'<br>R2(config-applet)#action 5 cli command 'no sh'<br>R2(config-applet)#action 6 cli command 'end'<br>R2(config-applet)#exit",
+    "choices": [
+      "R2(config-applet)# event oir",
+      "R2(config-applet)# event none sync yes",
+      "R2(config)# event manager session cli username",
+      "R2(config-applet)#action 4 cli command \"ip add 172.16.1.1 0.0.0.255\""
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Refer to the exhibit. After running the code in the exhibit, which step reduces the amount of data that the NETCONF server returns to the NETCONF client, to only the interface's configuration?<br><br>import ncclient<br><br>with ncclient.manager.connect(host='192.168.1.1', port=830, username='root',<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;password='test123!', allow_agent=False) as m:<br>&nbsp;&nbsp;&nbsp;&nbsp;print(m.get_config('running').data_xml)",
+    "choices": [
+      "Use the JSON library to parse the data returned by the NETCONF server for the interface's configuration",
+      "Create a JSON filter as a string and pass it to the get_config() method as an argument",
+      "Use the txml library to parse the data returned by the NETCONF server for the interface's configuration",
+      "Create an XML filter as a string and pass it to the get_config() method as an argument"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which action is a LISP ITR responsible for?",
+    "choices": [
+      "responding to map-request messages",
+      "finding EID-to-RLOC mappings",
+      "accepting registration requests from ETRs",
+      "forwarding user data traffic"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which data is properly formatted with JSON?<br><br>Option A:<br>{<br>&nbsp;&nbsp;\"name\": Peter,<br>&nbsp;&nbsp;\"age\": 25,<br>&nbsp;&nbsp;\"likesJson\": true,<br>&nbsp;&nbsp;\"characteristics\": [\"small\",\"strong\",\"18\"],<br>}<br><br>Option B:<br>{<br>&nbsp;&nbsp;\"name\": \"Peter\"<br>&nbsp;&nbsp;\"age\": \"25\"<br>&nbsp;&nbsp;\"likesJson\": true<br>&nbsp;&nbsp;\"characteristics\": [\"small\",\"strong\",18]<br>}<br><br>Option C:<br>{<br>&nbsp;&nbsp;\"name\": \"Peter\",<br>&nbsp;&nbsp;\"age\": \"25\",<br>&nbsp;&nbsp;\"likesJson\": true,<br>&nbsp;&nbsp;\"characteristics\": [\"small\",\"strong\",18]<br>}<br><br>Option D:<br>{<br>&nbsp;&nbsp;\"name\": \"Peter\",<br>&nbsp;&nbsp;\"age\": \"25\",<br>&nbsp;&nbsp;\"likesJson\": true,<br>&nbsp;&nbsp;\"characteristics\": [\"small\",\"strong\",\"18\"],<br>}",
+    "choices": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What is the API keys option for REST API authentication?",
+    "choices": [
+      "a one-time encrypted token",
+      "a username that is stored in the local router database",
+      "a credential that is transmitted unencrypted",
+      "a predetermined string that is passed from client to server"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which two solutions are used for backing up a Cisco DNA Center Assurance database? (Choose two)",
+    "choices": [
+      "local server",
+      "non-linux server",
+      "NFS share",
+      "bare metal server",
+      "remote server"
+    ],
+    "answers": [
+      2,
+      4
+    ]
+  },
+  {
+    "question": "What is one benefit of implementing a data modeling language?",
+    "choices": [
+      "accuracy of the operations performed",
+      "machine-oriented logic and language-facilitated processing",
+      "conceptual representation to simplify interpretation",
+      "uses XML style of data formatting"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which framework is used for third-party authorization?",
+    "choices": [
+      "SOAP",
+      "API keys",
+      "OAuth",
+      "custom tokens"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What occurs when a Cisco SD-Access fabric is connected to a traditional campus network?",
+    "choices": [
+      "A fabric intermediate node is used to connect the fabric with the traditional campus network.",
+      "All clients must be migrated to new IP addresses that match the IP pool within the fabric.",
+      "Traditional campus clients are seen as fabric clients when a Layer 2 border node is used for the VLAN segment.",
+      "Only Layer 3 connectivity is supported between the fabric and the traditional campus network."
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which two nodes comprise a collapsed core in a two-tier Cisco SD-Access design? (Choose two)",
+    "choices": [
+      "core nodes",
+      "border nodes",
+      "distribution nodes",
+      "edge nodes",
+      "extended nodes"
+    ],
+    "answers": [
+      1,
+      3
+    ]
+  },
+  {
+    "question": "Which architectural component enables a zero-trust security model?",
+    "choices": [
+      "data plane",
+      "plug-and-play",
+      "control plane",
+      "management plane"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which behavior can be expected when the HSRP version is changed from 1 to 2?",
+    "choices": [
+      "Each HSRP group reinitializes because the virtual MAC address has changed",
+      "Each HSRP group reinitializes because the multicast address has changed",
+      "No changes occur because version 1 and 2 use the same virtual MAC OUI",
+      "No changes occur because the standby router is upgraded before the active router"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which multicast operational mode sends a prune message to the source when there are no connected members or downstream neighbors?",
+    "choices": [
+      "IGMPv2",
+      "PIM sparse mode",
+      "IGMPv3",
+      "PIM dense mode"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What is MACsec?",
+    "choices": [
+      "technology that makes wired networks at least as secure as wireless networks",
+      "Layer 4 security protocol",
+      "technology that allows guest access to wireless networks without using a PSK",
+      "open-source link encryption technology"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What is a common capability of a zero-trust network?",
+    "choices": [
+      "Honeypot",
+      "insecure managed devices",
+      "Macrosegmentation",
+      "flow analytic"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which technology does REST-API security use?",
+    "choices": [
+      "HTTPS and SSL",
+      "HTTP and SSH",
+      "combination of XML encryption and signatures",
+      "built-in protocols known as Web Services Security"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What is the default behavior of a router in PIM sparse mode?",
+    "choices": [
+      "The router assumes that all other routers want to forward multicast packets.",
+      "The router assumes RFC-5015 operation mode.",
+      "The router assumes that other routers do not want to forward multicast packets.",
+      "The router automatically becomes an Auto-RP."
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which function do transit control plane nodes have in a SD-Access network?",
+    "choices": [
+      "site aggregate prefix registration",
+      "layer 2 border handoff",
+      "site-local control-plane signaling",
+      "IP-based transit peer network"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What is the purpose of a data modeling language?",
+    "choices": [
+      "to specify the rules for transcoding between text and binary data encodings",
+      "to describe the structure and meaning of exchanged data",
+      "to standardize the procedures that are executed when parsing sent and received data",
+      "to establish a framework to process data by using an object-oriented programming approach"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which two security mechanisms are used by Cisco Threat Defense to gain visibility into the most dangerous cyber threats? (Choose two)",
+    "choices": [
+      "file reputation",
+      "VLAN segmentation",
+      "virtual private networks",
+      "dynamic enforce policy",
+      "Traffic Telemetry"
+    ],
+    "answers": [
+      0,
+      4
+    ]
+  },
+  {
+    "question": "Which role does SD-WAN Validator (formerly vBond) perform in the Cisco Catalyst SD-WAN solution?",
+    "choices": [
+      "It distributes data plane traffic policies.",
+      "It exchanges the routing table with the vSmart controller.",
+      "It onboards devices into the Cisco Catalyst SD-WAN fabric during first-time boot-up.",
+      "It is responsible for enforcing policies."
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which two conditions occur when the primary route processor fails on a switch that is using dual route processors with stateful switchover? (Choose two)",
+    "choices": [
+      "The standby route processor initialization is started when the primary router processor fails.",
+      "The standby route processor is fully initialized and state information is maintained.",
+      "Data forwarding can continue along known paths until routing protocol information is restored.",
+      "User sessions are immediately recreated on the new active route processor.",
+      "Data forwarding is stopped until the routing protocols reconverge after the switchover."
+    ],
+    "answers": [
+      1,
+      2
+    ]
+  },
+  {
+    "question": "What is a benefit of YANG modules?",
+    "choices": [
+      "avoidance of ecosystem fragmentation by having fixed modules that cannot be changed",
+      "tightly coupled models with encoding to improve performance",
+      "single protocol and model coupling to simplify maintenance and support",
+      "easier multivendor interoperability provided by common or industry models"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which behavior can be expected when the HSRP version is changed from 1 to 2?",
+    "choices": [
+      "Each HSRP group reinitializes because the multicast address has changed",
+      "No changes occur because version 1 and 2 use the same virtual MAC OUI",
+      "Each HSRP group reinitializes because the virtual MAC address has changed",
+      "No changes occur because the standby router is upgraded before the active router"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "An engineer modifies the existing ISE guest portal URL to use a static FQDN. Users immediately report that they receive certificate errors when they are redirected to the new page. Which two additional configuration steps are needed to implement the change? (Choose two)",
+    "choices": [
+      "Manually configure the hosts file on each user device",
+      "Create and sign a new CSR that contains the static FQDN entry",
+      "Disable HTTPS on the WLC under the Management menu",
+      "Add a new DNS record to resolve the FQDN to the PSN IP address",
+      "Add the FQDN entry under the WLC virtual interface"
+    ],
+    "answers": [
+      1,
+      3
+    ]
+  },
+  {
+    "question": "Which function does a Cisco SD-Access extended node perform?",
+    "choices": [
+      "performs tunneling between fabric and nonfabric devices to route traffic over unknown networks",
+      "in charge of establishing Layer 3 adjacencies with nonfabric unmanaged node",
+      "provides fabric extension to nonfabric devices through remote registration and configuration",
+      "used to extend the fabric connecting to downstream nonfabric enabled Layer 2 switches"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which device is responsible for finding EID-to-RLOC mappings when traffic is sent to a LISP-capable site?",
+    "choices": [
+      "egress tunnel router",
+      "ingress tunnel router",
+      "map server",
+      "map resolver"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What is a characteristic of Cisco Catalyst Center southbound APIs?",
+    "choices": [
+      "simplifies management of network devices",
+      "implements monitoring by using the SOAP protocol",
+      "utilizes REST API",
+      "enables orchestration and automation of network devices based on intent"
+    ],
+    "answers": [
+      0
+    ]
+  }
+]

@@ -1,0 +1,2129 @@
+[
+  {
+    "question": "In a 3-tier campus design, what's the primary role of the distribution layer?",
+    "choices": [
+      "Connects end-user devices and APs directly, providing edge port density",
+      "Acts as a pure Layer 1 repeater, with no L2 or L3 capability",
+      "Aggregates access uplinks, applies policy/QoS, and routes between access blocks",
+      "Serves as the backbone linking distribution blocks, with almost no policy applied"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What characterizes a 'collapsed core' (2-tier) design versus a 3-tier design?",
+    "choices": [
+      "Distribution and core functions merge into one layer, suited to smaller networks",
+      "It's a pattern exclusive to SD-Access fabric, unusable in traditional campuses",
+      "It adds a dedicated core on top of distribution, increasing device count",
+      "It removes the access layer, wiring end devices straight into the core"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What's the primary purpose of Stateful Switchover (SSO) between redundant supervisors?",
+    "choices": [
+      "To load-balance traffic dynamically across redundant links between two devices",
+      "To provide default-gateway redundancy for end hosts via a backup router",
+      "To encrypt control-plane traffic between active and standby supervisors",
+      "To sync control-plane state between supervisors, so switchover skips a full reboot"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What problem do FHRPs like HSRP and VRRP primarily solve?",
+    "choices": [
+      "Redundancy for the default gateway seen by hosts, so one router failing doesn't break connectivity",
+      "Redundant paths across WAN links between remote sites",
+      "Replacing STP by eliminating Layer 2 loops at the gateway",
+      "Redundancy for DNS servers, so clients resolve names if one server fails"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "In Cisco Catalyst SD-WAN, what's the primary role of the vSmart controller?",
+    "choices": [
+      "It's the data-plane element at each branch, forwarding customer traffic over IPsec tunnels",
+      "It provides only DHCP/NTP services to branches, with no routing or policy role",
+      "It stages and pushes firmware upgrades to WAN Edge routers",
+      "It's the control-plane element distributing routing/policy to edge routers via OMP"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What's the role of the vBond orchestrator in Catalyst SD-WAN?",
+    "choices": [
+      "It stores all historical telemetry collected from every WAN Edge router",
+      "It replaces vManage as the source of configuration templates",
+      "It handles initial authentication/orchestration, helping devices discover each other and traverse NAT",
+      "It performs deep packet inspection and application-layer firewalling on all data-plane traffic before it's forwarded onward across the fabric"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which is a commonly cited benefit of Cisco Catalyst SD-WAN over traditional WAN?",
+    "choices": [
+      "Transport independence — mixing MPLS, broadband, and LTE under centrally managed policy",
+      "It eliminates the need for any dedicated WAN transport, relying solely on the LAN within one building",
+      "It guarantees zero packet loss regardless of the underlying transport's quality",
+      "It requires no controllers; policy is configured manually on each edge"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which is a legitimate limitation to consider when adopting SD-WAN?",
+    "choices": [
+      "SD-WAN can't support any encryption between sites, unlike a traditional MPLS L3VPN",
+      "It eliminates all need for staff to understand routing, since the overlay configures, tunes, and secures itself with zero operator input",
+      "It adds architectural complexity (controllers, overlay management) that must be operated correctly",
+      "It can't be used with more than one branch site"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "In Cisco SD-Access, what's the role of the Fabric Control Plane node?",
+    "choices": [
+      "Only onboarding wireless clients, with no role for wired endpoints",
+      "Replacing the border node, handling all external connectivity itself",
+      "Forwarding all data-plane traffic, VXLAN-encapsulating every packet",
+      "Maintaining a LISP-based host-tracking database mapping endpoint identity to location"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What's the function of a Fabric Border Node in SD-Access?",
+    "choices": [
+      "Connects the fabric to networks outside it, like the traditional network, WAN, or internet",
+      "It replaces external DHCP servers entirely, assigning IP addresses to every endpoint directly without any server",
+      "Encrypts all fabric traffic between edge nodes using MACsec",
+      "Only manages wireless SSIDs and AP radio configuration"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "When integrating a traditional segment with SD-Access, what device typically handles route leaking between fabric VRFs and the global table?",
+    "choices": [
+      "A wireless LAN controller, since it already maintains a mapping of client locations across the whole fabric",
+      "The Fabric Edge Node, since it already handles VXLAN encapsulation",
+      "The DHCP server, since it assigns addressing across every VRF",
+      "A Fusion Router, which handles route leaking between fabric VRFs and external networks"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which DSCP value should mark voice bearer (RTP) traffic per Cisco best practice?",
+    "choices": [
+      "CS3",
+      "EF",
+      "CS5",
+      "AF31"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What's the difference between traffic classification and traffic marking in QoS?",
+    "choices": [
+      "Classification identifies traffic by criteria; marking sets a field (DSCP/CoS) reflecting that classification",
+      "Marking always happens before classification, since the DSCP value written into the packet is what determines which traffic class it belongs to",
+      "They're the same operation, just given two different names by Cisco",
+      "Classification only applies to Layer 2 CoS; marking only to Layer 3"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "In Cisco SD-Access, what's the primary purpose of the underlay network?",
+    "choices": [
+      "Provides basic routed IP reachability between fabric nodes, under the VXLAN overlay",
+      "Replaces IP addressing entirely, relying only on MAC-based forwarding",
+      "Carries only wireless client traffic between APs and the WLC",
+      "To provide the policy and segmentation function of the fabric using Scalable Group Tags alone"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What defines a cloud-managed network design (e.g. Meraki-style, Catalyst Center cloud)?",
+    "choices": [
+      "A cloud/SaaS controller centralizes management, reducing on-prem infrastructure",
+      "All switching happens in the provider's data center; no local hardware is needed",
+      "It only applies to wireless; wired switches can't use a cloud dashboard",
+      "Every forwarding decision is made in the cloud, per packet"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "In a 3-tier campus design, what's the primary role of the core layer?",
+    "choices": [
+      "Connects end devices directly and enforces per-port security policy",
+      "Provides a high-speed backbone between distribution blocks, with minimal policy",
+      "Applies detailed per-user QoS and security policy between distribution blocks",
+      "Performs DHCP relay for every VLAN in the campus"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "How does GLBP differ from HSRP/VRRP in gateway utilization?",
+    "choices": [
+      "GLBP is just Cisco's name for VRRP, with no functional difference",
+      "GLBP load-balances actively across multiple routers at once; HSRP/VRRP use one active router per group",
+      "GLBP provides no redundancy on its own at all and requires a completely separate FHRP configured alongside it to work",
+      "GLBP can only have one router forwarding, exactly like HSRP"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What does 'preemption' mean for an FHRP (HSRP/VRRP/GLBP) group?",
+    "choices": [
+      "It permanently disables the group after a failover until manually re-enabled",
+      "It lets a higher-priority router reclaim the active role once it comes back online",
+      "It refers to encrypting the FHRP hello messages between routers",
+      "It prevents any router from ever becoming active again after a failure"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What's the difference between 'N+1' and 'active/active' redundancy?",
+    "choices": [
+      "N+1 keeps one spare standby unit ready; active/active runs multiple units handling traffic at once",
+      "N+1 always means at least two spare units per active unit",
+      "Active/active means only one unit is ever operational at a time",
+      "They're the exact same redundancy concept, just described using different vendor-specific marketing terminology for each acronym"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What's the primary function of Cisco vManage in SD-WAN?",
+    "choices": [
+      "A centralized dashboard for configuring, monitoring, and managing the whole fabric",
+      "The only device responsible for forwarding customer data-plane traffic",
+      "Performing NAT traversal and initial orchestration",
+      "Replacing vSmart as the control-plane element distributing OMP routes"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What information does OMP distribute in a Cisco SD-WAN fabric?",
+    "choices": [
+      "Primarily DHCP lease information for WAN Edge LAN hosts, synchronized between vSmarts for visibility",
+      "Only NTP time-sync data to keep WAN Edge clocks aligned",
+      "Routes, TLOC info, security keys, and policy between vSmart and WAN Edge routers",
+      "Only firmware update packages staged for WAN Edge routers"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What's the role of a WAN Edge router in Cisco SD-WAN?",
+    "choices": [
+      "It's identical in function to vManage, providing the dashboard, and never participates in the data plane at all, merely relaying vSmart stats",
+      "The data-plane element at branch/campus/DC sites, forwarding traffic over IPsec tunnels to other edges",
+      "Only control-plane functions; it never forwards actual traffic",
+      "Tracking and reporting software licensing compliance back to Cisco"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "How does centralized policy management in SD-WAN benefit segmentation across many sites?",
+    "choices": [
+      "It removes the need for any segmentation; every site shares one flat network",
+      "It only works for a single branch at a time, needing per-site policy management",
+      "Each branch requires its own unique, manually configured policy with no central coordination, leading to inconsistent segmentation and slower rollout",
+      "Consistent policy can be defined once and pushed to all sites, instead of configuring each router manually"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What's a common benefit of Direct Internet Access (DIA) at branch sites?",
+    "choices": [
+      "It's only relevant for MPLS-only deployments, since broadband circuits already provide direct access with no benefit at all for LTE branches",
+      "Internet-bound traffic goes straight out locally instead of backhauling through a data center, cutting latency",
+      "It disables all security inspection at the branch, sending traffic unfiltered",
+      "It forces all internet traffic through a single central hub, increasing latency"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Why is high-availability design for SD-WAN controllers an important consideration?",
+    "choices": [
+      "They're central to config, routing, and orchestration; their failure impairs managing the overlay",
+      "Controllers have no operational impact if they fail, since WAN Edges keep forwarding fully independently forever regardless of deployment size",
+      "SD-WAN controllers can't be made redundant regardless of deployment size",
+      "Only vManage needs redundancy; vSmart and vBond can be single points of failure"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What's the role of a Fabric Edge Node in Cisco SD-Access?",
+    "choices": [
+      "It replaces the control plane node, keeping its own host-tracking database independently",
+      "It's where endpoints connect, VXLAN-encapsulating/decapsulating their traffic into the fabric",
+      "It's the exclusive point of connection to external networks",
+      "It only manages the Map-Server database tracking EID-to-RLOC mappings"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What data-plane encapsulation does SD-Access use between fabric nodes?",
+    "choices": [
+      "MPLS labels, requiring every node to run a label distribution protocol",
+      "VXLAN, which also carries the SGT needed for policy enforcement",
+      "GRE with no VLAN or segmentation information",
+      "Plain 802.1Q tagging only, with no overlay encapsulation"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What does a 'fabric-enabled' WLC primarily allow in SD-Access?",
+    "choices": [
+      "Wireless traffic to bypass all fabric policy entirely, since access points forward it directly to the upstream router untouched",
+      "Eliminating the need for APs, with clients associating directly to the edge switch",
+      "Wireless traffic to integrate into the fabric overlay, with the WLC registering clients in the control plane",
+      "Wired traffic to tunnel over wireless links when a wired port is unavailable"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What's important about SD-Access's L2/L3 boundary when extending a traditional VLAN into the fabric?",
+    "choices": [
+      "VLANs can't exist in an SD-Access fabric at all; segmentation is purely SGT-based",
+      "SD-Access uses a routed access model with VXLAN overlay per VN, so VLANs must be mapped carefully into fabric VNs/IP pools",
+      "There's no need to consider Layer 2/Layer 3 boundaries in SD-Access at all, since the fabric flattens everything into one broadcast domain",
+      "SD-Access carries VLANs end-to-end via 802.1Q trunks between edge nodes"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What's the difference between congestion management (queuing) and congestion avoidance in QoS?",
+    "choices": [
+      "They're identical, both dropping packets proactively before a queue fills",
+      "Congestion avoidance only applies to UDP traffic, since TCP already handles its own flow control and never needs a separate avoidance mechanism",
+      "Management (LLQ/CBWFQ) schedules traffic during congestion; avoidance (WRED) drops proactively to prevent worse congestion",
+      "Congestion management only works on wireless interfaces"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What's the difference between traffic policing and traffic shaping?",
+    "choices": [
+      "Policing can only be applied outbound, shaping only inbound",
+      "They're functionally identical QoS mechanisms that both buffer excess traffic to smooth bursts without ever dropping a single packet",
+      "Shaping always drops traffic immediately, while policing buffers it",
+      "Policing drops/re-marks traffic exceeding a rate immediately; shaping buffers excess to smooth it over time"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What's a 'trust boundary' in QoS design?",
+    "choices": [
+      "The point (often the access edge) where the network decides whether to trust incoming QoS markings or re-mark them",
+      "A physical firewall between two QoS domains that inspects and re-marks traffic",
+      "The maximum bandwidth an interface allows before QoS starts dropping traffic",
+      "A boundary that only exists in wireless networks, since wired switches always trust incoming markings by default with no equivalent concept"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which device role connects a traditional campus segment with an SD-Access fabric?",
+    "choices": [
+      "Control Plane Node",
+      "Fabric WLC",
+      "Fabric Border Node",
+      "Fabric Edge Node"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "A host in a traditional VLAN needs to reach a host inside an SD-Access fabric. Which statement is correct?",
+    "choices": [
+      "The traditional host must also run LISP and register its EID with the fabric's Map Server",
+      "The Control Plane Node forwards all external packets itself, besides maintaining the host database",
+      "SD-Access can't interoperate with traditional networks without a full migration first",
+      "Traffic enters/exits through the Border Node, which translates between overlay and traditional routing"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "During a phased migration from 3-tier campus to SD-Access, which approach is commonly recommended?",
+    "choices": [
+      "Only wireless clients can be migrated to SD-Access; wired endpoints must remain on the traditional network permanently due to a hard platform limitation",
+      "Migration must start at the core/distribution, since access switches can't convert first",
+      "Migrate site by site or IP pool by IP pool, using the Border Node to bridge migrated and non-migrated segments",
+      "Migrate the entire campus in one maintenance window, all at once"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "In a spine-leaf (Clos) data center fabric, what's a defining architectural principle?",
+    "choices": [
+      "Only one spine switch is allowed, with every leaf connecting to it",
+      "Leaves mesh directly to each other; the spine is a passive patch panel",
+      "Every leaf connects to every spine, and leaves never connect to each other directly",
+      "Spine switches connect only to each other in a ring, forming a separate mesh apart from the leaves"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Why do data center fabrics favor spine-leaf over a traditional 3-tier design?",
+    "choices": [
+      "Spine-leaf eliminates Layer 3 routing, relying on a flat Layer 2 fabric with pure MAC learning at every leaf",
+      "It eliminates the need for any IP addressing in the data center",
+      "It always uses fewer total switch ports than an equivalent 3-tier design",
+      "It gives predictable, low-latency East-West bandwidth, matching server-to-server traffic"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What does 'oversubscription ratio' refer to in a spine-leaf or hierarchical design?",
+    "choices": [
+      "The ratio of IPv4 to IPv6 addresses on a given VLAN",
+      "The percentage of switch ports administratively shut down",
+      "The ratio of downlink bandwidth to uplink bandwidth toward the next layer",
+      "Switches purchased versus switches actually installed in the rack"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What distinguishes 'North-South' traffic from 'East-West' traffic?",
+    "choices": [
+      "North-South only occurs on IPv6; East-West only on IPv4",
+      "East-West traffic refers only to traffic between two data center sites; North-South only within one rack",
+      "North-South is between racks in the same row; East-West crosses sites",
+      "North-South flows client-to-server toward the edge; East-West flows server-to-server"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What best characterizes a 'hybrid cloud' deployment?",
+    "choices": [
+      "A mix of private and public cloud infrastructure, interconnected so workloads can move between them",
+      "On-premises infrastructure with no connection to any public cloud",
+      "A model defined solely by paying a subscription instead of buying hardware",
+      "A cloud model where a single provider hosts all workloads for unrelated customers on strictly isolated hardware, more accurately called single-tenant"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which statement about Cisco Validated Designs (CVDs) is accurate?",
+    "choices": [
+      "CVDs are a personal certification engineers must hold before deploying any design",
+      "CVDs eliminate the need for any site-specific customization",
+      "A CVD is a physical hardware component installed in every switch",
+      "CVDs are tested reference architectures published by Cisco, reducing design risk"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "In a 2-tier (collapsed core) design, what trade-off is typically accepted versus 3-tier?",
+    "choices": [
+      "Lower cost/complexity for smaller networks, but less failure-domain separation and scale headroom",
+      "A 2-tier design always provides strictly higher total bandwidth than any 3-tier design of equal size, regardless of how many access switches connect",
+      "It requires strictly more physical switches than an equivalent 3-tier design",
+      "It cannot support any form of Layer 3 routing"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What does IaaS (Infrastructure as a Service) refer to?",
+    "choices": [
+      "A cloud model where the provider delivers fully finished, ready-to-use applications with nothing at all for the customer to manage",
+      "A licensing term for a vendor's hardware warranty period",
+      "The provider offers compute/storage/network resources; the customer manages OS, apps, and much of the network",
+      "A protocol used to encrypt traffic between two IaaS providers"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What's the general idea behind expressing network configuration as 'intent' (IBN)?",
+    "choices": [
+      "An admin declares a high-level desired outcome, and the system translates and verifies it into low-level config",
+      "It eliminates the need for any network monitoring, since the network is assumed to always work once intent is declared",
+      "Every setting must still be typed manually into each device's CLI, with no automation",
+      "It refers to naming conventions used for VLAN IDs"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "How does a controller-based design approach compare to box-by-box CLI configuration?",
+    "choices": [
+      "A controller still requires configuring each device individually via CLI, just reviewing state after",
+      "A controller-based approach can only manage one device at a time, like box-by-box CLI",
+      "A controller centralizes config/policy, pushing consistency to many devices from one source of truth",
+      "Box-by-box CLI is always faster to deploy at scale than any controller-based approach"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Why might a designer keep certain workloads on-premises rather than moving them to public cloud?",
+    "choices": [
+      "On-premises infrastructure typically achieves lower total cost of ownership than public cloud once hardware is fully depreciated",
+      "Public cloud providers are legally barred from hosting business applications",
+      "On-prem infrastructure needs no operational staff once installed",
+      "Regulatory, data sovereignty, latency, or legacy compatibility requirements may block a public-cloud move"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What's the relationship between underlay and overlay in a fabric design (SD-Access, VXLAN DC)?",
+    "choices": [
+      "The overlay is the physical routed infrastructure; the underlay is the logical VXLAN on top",
+      "The underlay gives basic IP reachability between fabric nodes; the overlay builds segmented traffic on top of it",
+      "Underlay and overlay are unrelated networks that never interact",
+      "The overlay must be built first, and the underlay is generated automatically afterward with no IP addressing plan required at all"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What's the goal of deploying redundant links and devices at the distribution/core layer?",
+    "choices": [
+      "It's a purely cosmetic requirement with no real availability benefit",
+      "To intentionally create Layer 2 loops that STP is tested against during maintenance windows",
+      "To eliminate single points of failure, with automatic failover via STP, FHRP, or dynamic routing",
+      "To ensure the network requires manual intervention after every link failure"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "How do NSF (Non-Stop Forwarding) and SSO work together?",
+    "choices": [
+      "NSF replaces the need for SSO entirely, making SSO obsolete and unnecessary on any modern Cisco platform available today",
+      "SSO syncs control-plane state so switchover skips a reboot; NSF keeps the data plane forwarding meanwhile",
+      "NSF only applies to wireless controllers; SSO only to routers",
+      "They're unrelated and can't be used together on the same device"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "How many virtual MACs can GLBP use per group, compared to HSRP?",
+    "choices": [
+      "Up to four (one per AVF), letting client gateways load-balance across routers; HSRP uses just one",
+      "One unique virtual MAC per VLAN interface on every router, regardless of group membership",
+      "A single shared virtual MAC for the whole group, same as HSRP",
+      "No virtual MAC at all; it relies purely on virtual IP addressing"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What do the HSRP/VRRP 'hello timer' and 'hold timer' do?",
+    "choices": [
+      "Both control how often DHCP leases renew for hosts using the virtual gateway",
+      "The hello timer controls how often the port's link light blinks",
+      "The hello timer sets how often status messages are sent; the hold timer sets how long to wait before declaring a peer dead",
+      "The hold timer must always be set to a value smaller than the hello timer, or the protocol will fail to start entirely"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What does it mean for a router to be the VRRP 'IP address owner'?",
+    "choices": [
+      "It means the router has purchased a static public IP from a registry specifically for that VRRP group's address",
+      "It's the only device on the network permitted to send any traffic at all",
+      "It must be physically located in the same rack as every other group member",
+      "Its real interface IP matches the group's virtual IP, affecting default preemption/ping behavior"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "How does a client host typically use an FHRP virtual IP (HSRP/VRRP/GLBP)?",
+    "choices": [
+      "It must be manually reconfigured with a new gateway every time a failover occurs",
+      "It uses the virtual IP only for DNS resolution, never as a default gateway",
+      "FHRP virtual IPs can never be used as a default gateway; they exist purely for internal router-to-router hello negotiation of active/standby priority",
+      "It's configured as the client's default gateway, so off-subnet traffic always goes there regardless of which router is active"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What's a valid reason to prefer VRRP over HSRP in a design?",
+    "choices": [
+      "VRRP encrypts user data traffic far more strongly than HSRP in every configuration",
+      "VRRP eliminates the need for any IP addressing on the participating routers",
+      "VRRP is the only FHRP that supports more than two routers per group",
+      "The environment includes non-Cisco routers needing an open, multi-vendor FHRP standard"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What does FHRP authentication (HSRP/VRRP plaintext or MD5) actually do?",
+    "choices": [
+      "It only works over IPv6, with no IPv4 equivalent",
+      "It encrypts all user data traffic through the virtual gateway, like a full IPsec tunnel",
+      "It verifies hello/advertisement packets come from a legitimate group member, blocking rogue devices",
+      "It's mandatory; the protocol can't start without it configured"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What does OMP run over between vSmart and WAN Edge routers?",
+    "choices": [
+      "A separate physical out-of-band cable connecting every WAN Edge to vSmart directly",
+      "Only satellite links; it can't function over MPLS or broadband transport",
+      "Raw, unencrypted UDP with no session-layer protection",
+      "A DTLS- or TLS-secured control connection, similar in spirit to BGP over TCP"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What does the 'color' attribute of a TLOC represent in SD-WAN?",
+    "choices": [
+      "A tag identifying the transport type (mpls, biz-internet, lte), usable in policy to influence path selection",
+      "The physical LED color shown on the router's chassis",
+      "A field that determines the DSCP marking applied to packets leaving that TLOC, used by ISPs but not evaluated by vSmart policy at all",
+      "The IPsec cipher suite used for that TLOC's control connection"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Why is vBond often given a publicly reachable IP, even if vSmart/vManage sit behind NAT?",
+    "choices": [
+      "New WAN Edges (often behind branch NAT) must reach it for initial orchestration and NAT traversal",
+      "A public IP address is a licensing requirement unrelated to any functional need for orchestration or reachability at all",
+      "vBond is never deployed with a public IP; this scenario doesn't occur",
+      "Only vBond needs internet access for periodic software updates"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "How many vSmart controllers are typically deployed in production, and why?",
+    "choices": [
+      "Two or more, for redundancy, so losing one doesn't disrupt OMP distribution",
+      "None redundantly; OMP alone provides all needed control-plane redundancy",
+      "Exactly one per WAN Edge router, one vSmart per branch site",
+      "Exactly one only; the architecture forbids more than one"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "How do WAN Edge routers protect data-plane traffic between sites?",
+    "choices": [
+      "In plaintext by default, with encryption as a rarely-used optional add-on",
+      "They build IPsec tunnels between each other, keyed via information distributed through OMP",
+      "vManage handles all data-plane encryption; WAN Edges have no role in it",
+      "Only via GRE tunnels, with no encryption capability"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What role does a WAN Edge's local configuration still play alongside controller-pushed policy?",
+    "choices": [
+      "WAN Edge routers download their entire configuration fresh from vBond on every single reboot, discarding controller policy",
+      "Local config only matters for wireless APs, never for the router's own routing",
+      "It keeps some device-specific settings (interfaces, templates) that work alongside centralized policy",
+      "It has no role at all; everything comes from the controllers"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "How does a WAN Edge decide which remote TLOCs to build tunnels/BFD sessions with?",
+    "choices": [
+      "It builds a tunnel to literally every TLOC that has ever existed on the internet",
+      "Each edge is manually configured with every peer's IP; vSmart plays no role",
+      "Tunnel peers are chosen purely at random, with no controller influence",
+      "vSmart, via centralized policy, determines and advertises via OMP which TLOCs to connect to"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What is BFD used for between WAN Edge routers in an SD-WAN tunnel?",
+    "choices": [
+      "Rapidly detecting path failures or degraded conditions, enabling faster failover than routing-protocol timers alone",
+      "BFD only operates between vManage and a single WAN Edge, never between two WAN Edges directly, relying solely on OMP route withdrawal timers",
+      "Negotiating the initial IPsec encryption keys between two edges",
+      "Replacing the need for any IP addressing on transport interfaces"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "How does application-aware routing benefit a business-critical app like VoIP?",
+    "choices": [
+      "It monitors per-tunnel loss/latency/jitter and steers that app's traffic to whichever path meets its SLA",
+      "It requires disabling all encryption for the prioritized application",
+      "It eliminates the need for any WAN bandwidth at each site",
+      "It only works for file transfer protocols and has no effect on real-time applications like VoIP at all, since UDP flows are classified generically"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Why is centralized, template-based config a benefit over manual branch CLI configuration?",
+    "choices": [
+      "Templates let admins define config once and apply it consistently, cutting errors and provisioning time",
+      "Template-based config guarantees no branch will ever experience an outage",
+      "Templates eliminate the need for any IP addressing plan",
+      "Templates are purely cosmetic in the vManage GUI, with the actual running config still entered manually on each router"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What's a legitimate concern about SD-WAN controllers being a centralized dependency?",
+    "choices": [
+      "Controller unavailability has no effect on the network at all",
+      "Sustained controller outage can block new config/policy changes, though existing data tunnels usually keep forwarding for a while",
+      "There's no such concern; centralizing control has zero downside",
+      "If any controller goes down for even one second, every WAN Edge router immediately loses all connectivity to every other WAN Edge instantly"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "How does SD-WAN's transport independence help migrate away from expensive MPLS?",
+    "choices": [
+      "SD-WAN requires MPLS at every site and can't function if it's removed",
+      "Transport independence means no physical WAN circuit is needed at all",
+      "An org can gradually add broadband/LTE alongside or instead of MPLS, site by site",
+      "Transport independence only applies to data centers, not branch migrations"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Why prefer DIA with local security inspection over backhauling internet traffic centrally?",
+    "choices": [
+      "Backhauling internet traffic to a central site always provides lower latency than accessing the internet locally at the branch",
+      "DIA avoids the extra latency/WAN cost of backhauling every request, if security controls exist at each branch",
+      "Backhauling is never supported to configure in an SD-WAN environment",
+      "DIA eliminates the need for any firewall or security inspection anywhere"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What's a risk of enabling DIA at many branches without adequate local security?",
+    "choices": [
+      "DIA automatically disables all encryption for every branch application",
+      "There's no risk; DIA is always strictly safer than centralized internet access under every possible circumstance, regardless of local security posture",
+      "DIA can only be enabled if the branch site has zero connected users",
+      "Weak local security expands the attack surface, since each branch now has its own path to secure"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What TCO benefit does blending cheaper broadband with intelligent path selection offer over pure MPLS?",
+    "choices": [
+      "SD-WAN always costs more overall than an equivalent pure-MPLS design",
+      "SD-WAN guarantees that broadband internet will always be technically superior to MPLS in every performance metric, with zero trade-offs",
+      "TCO benefits only apply if an org eliminates all WAN circuits for satellite internet",
+      "Blending broadband/LTE with (or instead of) MPLS, plus app-aware routing, often cuts WAN spend while protecting key apps"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What benefit does zero-touch provisioning (ZTP) offer when deploying SD-WAN to new sites?",
+    "choices": [
+      "ZTP requires an experienced engineer physically on-site at every branch to manually type the full configuration before joining the overlay",
+      "A device can be shipped, powered on by non-technical staff, and auto-fetch its identity/config from vBond/vManage",
+      "ZTP only works for wireless access points, not WAN Edge routers",
+      "ZTP eliminates the need for the device to ever have IP addressing configured"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What happens when a wired endpoint first connects to a Fabric Edge Node?",
+    "choices": [
+      "The endpoint's traffic is immediately flooded unencapsulated to every other switch in the entire campus network, bypassing any authentication step",
+      "The edge node authenticates it (802.1X/MAB), then registers its identity and location with the control plane",
+      "The endpoint must manually register itself using a dedicated software client",
+      "The border node handles all registration; the edge node has no role"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What role does LISP play in the SD-Access control plane?",
+    "choices": [
+      "It provides the EID-to-RLOC mapping the control plane node uses to track endpoint location",
+      "It's used to assign VLAN IDs to fabric-enabled switch ports",
+      "It's been fully replaced by BGP EVPN in every SD-Access release",
+      "It only encrypts data-plane traffic between edge nodes, with no control-plane role"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What happens control-plane-wise when a wired endpoint roams between Fabric Edge Nodes?",
+    "choices": [
+      "The new edge node updates the control plane with the endpoint's new location, without changing its IP",
+      "The endpoint must obtain a completely new IP address every time it roams",
+      "The old Fabric Edge Node continues to receive all traffic for the endpoint indefinitely, with no update ever sent",
+      "Roaming isn't supported for wired endpoints; only wireless clients can move"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What does an 'anycast gateway,' configured identically on every Fabric Edge Node, mean?",
+    "choices": [
+      "It requires a different gateway IP configured per edge node",
+      "It's a wireless-only concept with no meaning for wired edge nodes",
+      "Every edge node shares the same gateway IP/MAC for a subnet, so endpoints keep the same gateway wherever they roam",
+      "An anycast gateway refers to one physically centralized router that all fabric traffic must always pass through, no matter where the endpoint is located"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "How does SD-Access integrate wireless traffic into the fabric data plane with a fabric-enabled WLC?",
+    "choices": [
+      "Wireless traffic is always sent unencapsulated onto the underlay",
+      "Wireless clients must obtain a completely separate, non-fabric IP addressing scheme entirely disconnected from any wired virtual network",
+      "Wireless traffic is VXLAN-encapsulated at the AP/edge node and carried over the same overlay as wired traffic",
+      "Wireless traffic can never be integrated into an SD-Access fabric"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What happens at the Fabric Border Node when the fabric advertises its VN subnets to a traditional routed core?",
+    "choices": [
+      "The Border Node requires every external router to run LISP natively first",
+      "The Border Node drops all traffic destined outside the fabric by default",
+      "The Border Node redistributes fabric routes into standard IP routing (BGP/OSPF) toward the external network",
+      "The Border Node converts all external traffic into VXLAN before it even reaches the fabric boundary regardless of support"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Why is careful IP addressing/subnet planning recommended before an SD-Access migration?",
+    "choices": [
+      "It's only necessary for IPv6 deployments, irrelevant to IPv4-only networks",
+      "IP addressing only matters for wireless clients in SD-Access, not wired migration",
+      "It has little bearing; the fabric renumbers every device automatically with no planning",
+      "SD-Access maps subnets to IP pools per VN, so clean planning simplifies grouping endpoints correctly"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What role can a traditional distribution switch play temporarily during a phased migration?",
+    "choices": [
+      "It must be powered off the instant any part of the campus starts migrating",
+      "It keeps serving non-migrated access switches/VLANs, connecting to the fabric via the Border Node",
+      "It can only interoperate if manually added as an unmanaged Fabric Edge Node",
+      "Traditional distribution switches automatically gain full fabric awareness the instant SD-Access is enabled anywhere in the campus"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What's a common design approach for reaching shared services (DNS, DHCP, ISE) from SD-Access VNs?",
+    "choices": [
+      "Route leaking (often via a Fusion device) lets each VN's VRF reach the shared-services subnet in the global table",
+      "Shared services must be physically duplicated inside every single VN",
+      "Shared services become reachable by extending each VN's VRF directly onto the same VLAN as the global table at Layer 2",
+      "Shared services can only be reached by a direct cable from every access switch"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "How does a Fabric Border Node typically handle internet-bound traffic from inside the fabric?",
+    "choices": [
+      "The Border Node requires every endpoint to manually configure its own static default route pointing directly at an ISP router with no dynamic option",
+      "It commonly advertises a default/external route into the fabric control plane, directing unknown traffic to itself",
+      "Internet-bound traffic from inside the fabric is always silently dropped",
+      "Every Fabric Edge Node needs its own direct physical internet connection"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What's the purpose of the DiffServ QoS model, versus IntServ?",
+    "choices": [
+      "DiffServ marks traffic into a few classes (DSCP) with per-hop behavior, scaling without per-flow signaling like IntServ's RSVP",
+      "Both models rely on RSVP to signal reservations hop-by-hop, differing only in how many priority levels each one happens to support",
+      "DiffServ requires reserving bandwidth per flow beforehand, exactly like IntServ",
+      "DiffServ only applies to wireless networks"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What's the purpose of NBAR as a QoS classification mechanism, versus port-based classification?",
+    "choices": [
+      "NBAR replaces the need for any QoS marking or queuing configuration entirely, automating end-to-end QoS with zero policy-map",
+      "It only classifies encrypted traffic, never unencrypted flows",
+      "It inspects traffic beyond the port number (payload signatures) to identify apps without a fixed port",
+      "It only works for traffic using fixed, well-known ports"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which queuing mechanism gives strict priority to a class like voice, ahead of other queues, up to a bandwidth limit?",
+    "choices": [
+      "WRED, a congestion-avoidance mechanism, is sometimes assumed to also grant priority queuing on lower-end platforms",
+      "FIFO queuing, which treats every packet from every class identically",
+      "Round-robin queuing, servicing every queue in strict rotation",
+      "LLQ, which adds a strict-priority queue on top of CBWFQ, policed to a configured bandwidth limit"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What does CBWFQ provide that basic WFQ doesn't?",
+    "choices": [
+      "CBWFQ removes any bandwidth guarantee entirely, while WFQ guarantees 100% of bandwidth to every flow at the exact same time",
+      "CBWFQ and WFQ are identical, differing only in the IOS command used",
+      "CBWFQ lets admins define classes and guarantee bandwidth per class; WFQ auto-classifies with no admin-defined guarantee",
+      "CBWFQ only applies to wireless interfaces, WFQ only to wired ones"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What's the general purpose of Cisco's 'AutoQoS' feature?",
+    "choices": [
+      "It disables all QoS functionality to simplify troubleshooting",
+      "It auto-generates a baseline QoS config (classification, marking, queuing) from best practices",
+      "It only applies to wireless controllers, with no wired equivalent",
+      "It automatically detects and blocks all non-business traffic with no configuration"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which DSCP class typically marks call-signaling traffic (SCCP/SIP), distinct from voice bearer?",
+    "choices": [
+      "Signaling can't be marked with DSCP at all; it relies on Layer 2 CoS only",
+      "Signaling is always marked best-effort (0), same as web browsing",
+      "CS3 is the commonly recommended marking, lower priority than EF but still preferential over best-effort",
+      "Signaling traffic is typically marked AF31 rather than a Class Selector value, placing it in the multimedia streaming band instead"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What's the recommended DSCP marking for interactive video, distinct from voice?",
+    "choices": [
+      "CS4, giving it the same strict-priority scheduling as voice",
+      "Best-effort (0), identical to ordinary web browsing",
+      "AF41 — strong preferential treatment, though not strict-priority like EF",
+      "No DSCP value at all; it relies solely on physical bandwidth reservation"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "What's the relationship between a class-map, policy-map, and service-policy in Cisco QoS?",
+    "choices": [
+      "A policy-map can only be applied globally, never to an individual interface",
+      "A class-map defines what to match; a policy-map defines actions per class; a service-policy applies it to an interface",
+      "A service-policy defines classification; class-map/policy-map handle speed/duplex only",
+      "Class-map and policy-map are configured together as one combined statement, while service-policy actually defines the match criteria itself"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What does 'admission control' (CAC) refer to in voice/video QoS design?",
+    "choices": [
+      "It guarantees unlimited simultaneous calls of any quality on any link",
+      "It refers to which VLANs are permitted to trunk across a switch port",
+      "It refers to a physical badge reader granting building access to equipment, unrelated to any bandwidth-based limiting function at all",
+      "It limits simultaneous voice/video sessions on a constrained link, rejecting new calls once bandwidth is exceeded"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Why is marking most traffic as high priority or EF considered a QoS design mistake?",
+    "choices": [
+      "There's no downside; it always improves every application's performance",
+      "It mainly changes how traffic is displayed in NetFlow and monitoring tools, while actual queuing keeps using the default FIFO regardless",
+      "QoS marking is limited to one traffic class per router globally",
+      "Priority loses meaning as a differentiator — an oversubscribed priority queue can't protect truly latency-sensitive traffic"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What is 'tail drop,' and why is it less desirable than WRED for TCP-heavy traffic?",
+    "choices": [
+      "It discards new packets once a queue is full, and can trigger many TCP flows to slow down simultaneously (global synchronization)",
+      "It refers to physically disconnecting the last centimeters of a cable to intentionally reduce signal quality for lab testing on shared-media Ethernet",
+      "It guarantees TCP flows never reduce their sending rate, no matter how full the queue is",
+      "It only occurs on wireless interfaces, with no wired equivalent"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Why is preserving DSCP markings important as traffic crosses from LAN into WAN?",
+    "choices": [
+      "DSCP markings are automatically regenerated identically at every hop, making preservation an automatic behavior needing no design at all",
+      "If markings are stripped at the boundary, the WAN edge and downstream devices can't apply the correct treatment",
+      "DSCP markings only matter within a single VLAN, not once traffic leaves it",
+      "Preserving DSCP across the LAN/WAN boundary is prohibited by RFC 2474"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What are 'conform-action' and 'exceed-action' in a Cisco policing configuration (CIR)?",
+    "choices": [
+      "Conform-action handles traffic within the committed rate; exceed-action handles traffic above it (drop/re-mark)",
+      "Conform-action only applies inbound; exceed-action only to already-dropped traffic, making it moot",
+      "They determine which egress queue a packet enters based on VLAN tag, not measured rate",
+      "Both apply only to traffic exceeding CIR, differing in whether they re-mark DSCP or CoS"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What role does the SD-Access Border Node play in interoperability with external networks?",
+    "choices": [
+      "A border node can only exist in a fabric with zero external connectivity",
+      "Border node functionality is only relevant to SD-WAN, not SD-Access",
+      "It advertises fabric routes outward and imports external routes in, translating fabric traffic to/from traditional traffic",
+      "The border node's primary role is providing extra port density for endpoint connections, with route advertisement handled elsewhere entirely"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "In HSRP, if two routers end up with the same configured priority, which additional attribute breaks the tie to elect the active router?",
+    "choices": [
+      "Neither router becomes active until an administrator manually breaks the tie by adjusting priority",
+      "The router that has been up the longest (highest uptime) always wins, regardless of IP addressing",
+      "The router with the lowest configured interface bandwidth wins, since HSRP favors conserving faster links for user traffic",
+      "The router with the higher primary IP address on the HSRP interface wins"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "What is the distinction between Cisco Cloud OnRamp for SaaS and Cloud OnRamp for IaaS?",
+    "choices": [
+      "OnRamp for SaaS chooses the optimal network path for a given SaaS application's traffic; OnRamp for IaaS automatically deploys WAN Edge router instances in the public cloud to join the SD-WAN overlay",
+      "OnRamp for SaaS and OnRamp for IaaS both function by deploying WAN Edge router instances directly inside the public cloud provider, differing mainly in which cloud marketplace listing each one is published and licensed through",
+      "OnRamp for SaaS and OnRamp for IaaS both only apply to on-premises data center connectivity and have no relationship to any public cloud provider",
+      "OnRamp for SaaS automatically deploys WAN Edge router instances inside the public cloud provider; OnRamp for IaaS instead chooses the best path for SaaS application traffic"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Can a Cisco SD-WAN WAN Edge router be deployed as something other than a dedicated physical appliance?",
+    "choices": [
+      "Yes — it can also be deployed as a software-based virtual router, hosted in a private cloud (e.g., VMware ESXi, KVM) or a public cloud (e.g., AWS, Azure)",
+      "Yes, but only as a container running directly inside vManage itself, sharing vManage's own compute resources rather than running as an independent router instance",
+      "No, a WAN Edge router must always be a dedicated physical hardware appliance; software-based deployment is not supported by the SD-WAN architecture",
+      "Yes, but only when paired with a physical vSmart controller located at the same site, since virtual WAN Edge routers cannot reach a cloud-hosted vSmart"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Of the four SD-WAN planes of operation (control, data, orchestration, management), which one is responsible for the automatic onboarding of WAN Edge routers into the SD-WAN overlay fabric?",
+    "choices": [
+      "Orchestration plane",
+      "Data plane",
+      "Management plane",
+      "Control plane"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "In the four SD-Access operational planes (control, data, policy, management), which plane does VXLAN encapsulation belong to?",
+    "choices": [
+      "Data plane",
+      "Policy plane, since the VXLAN header's reserved bits carry the SGT used for segmentation",
+      "Control plane, since VXLAN headers also carry the LISP mapping information used for control-plane lookups",
+      "Management plane, since Cisco DNA Center generates the VXLAN configuration pushed to fabric nodes"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "In SD-Access, assigning a Security Group Tag (SGT) to a packet as it enters the fabric is a function of which operational plane?",
+    "choices": [
+      "Policy plane",
+      "Control plane",
+      "Management plane",
+      "Data plane"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "In an SD-Access fabric, which fabric role does a fabric-mode access point directly connect to?",
+    "choices": [
+      "The control plane node, so it can register endpoints directly into the host-tracking database itself",
+      "The border node, since APs need direct reachability to the fabric's external connections",
+      "The intermediate node, bypassing the edge layer entirely to reduce hop count for wireless traffic",
+      "The fabric edge node"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which type of network delay specifically accounts for the time a router or switch takes to move a packet from an input interface into the output queue of the outbound interface?",
+    "choices": [
+      "Processing delay",
+      "Queuing delay, the time a packet waits inside the output queue before being transmitted",
+      "Propagation delay, the time for a signal to physically travel across the transmission medium",
+      "Serialization delay, the time to clock all the bits of a frame onto the physical link"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which three of the following are commonly cited as leading causes of QoS problems on a network? (Choose three.)",
+    "choices": [
+      "Packet loss",
+      "Excessive latency and jitter",
+      "Insufficient available bandwidth",
+      "Use of copper cabling instead of fiber"
+    ],
+    "answers": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "question": "Which three of the following are classified as fixed (constant) components of end-to-end network delay? (Choose three.)",
+    "choices": [
+      "Queuing delay",
+      "Propagation delay",
+      "Processing delay",
+      "Serialization delay"
+    ],
+    "answers": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "Which of the following is not one of the three QoS implementation models?",
+    "choices": [
+      "Differentiated Services (DiffServ)",
+      "Integrated Services (IntServ)",
+      "Expedited Forwarding",
+      "Best effort"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which QoS implementation model requires end hosts and network devices to use a signaling protocol to reserve resources for a flow before transmitting?",
+    "choices": [
+      "RSVP",
+      "Differentiated Services (DiffServ)",
+      "Integrated Services (IntServ)",
+      "Best effort"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which QoS implementation model is the most widely deployed in modern enterprise networks?",
+    "choices": [
+      "Differentiated Services (DiffServ)",
+      "Integrated Services (IntServ)",
+      "RSVP-based reservation",
+      "Best effort"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "In the Modular QoS CLI (MQC), which command is used, while inside policy-map configuration mode, to reference a previously defined class map?",
+    "choices": [
+      "class class-map-name",
+      "class-map match-any class-map-name",
+      "policy-map class-map-name",
+      "match class class-map-name"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which command attaches a policy map to an interface within the Modular QoS CLI framework?",
+    "choices": [
+      "apply-policy output policy-map-name",
+      "class-map input policy-map-name",
+      "service-policy {input | output} policy-map-name",
+      "policy-map input policy-map-name"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "True or false: Traffic classification for QoS purposes should ideally be performed in the core of the network.",
+    "choices": [
+      "True",
+      "Only when trust boundaries are disabled",
+      "Only on core routers with hardware-based CEF",
+      "False"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "True or false: The Differentiated Services (DS) field in the IP header is an 8-bit DSCP field that provides 64 possible classification values (0 through 63).",
+    "choices": [
+      "True, but only in IPv6 headers",
+      "True",
+      "True, but only the 4 most significant bits are used",
+      "False"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which two MQC configuration snippets correctly mark traffic matched by class VOIP-TELEPHONY with DSCP EF? (Choose two.)",
+    "choices": [
+      "policy-map INBOUND-MARKING-POLICY / class VOIP-TELEPHONY / set ip dscp ef",
+      "policy-map INBOUND-MARKING-POLICY / class VOIP-TELEPHONY / set ip precedence ef",
+      "policy-map INBOUND-MARKING-POLICY / class VOIP-TELEPHONY / set dscp ef",
+      "policy-map INBOUND-MARKING-POLICY / class VOIP-TELEPHONY / mark dscp ef"
+    ],
+    "answers": [
+      0,
+      2
+    ]
+  },
+  {
+    "question": "Which traffic-conditioning mechanism drops or re-marks packets that exceed a configured traffic rate?",
+    "choices": [
+      "Policers",
+      "Weighted round robin (WRR)",
+      "Class-based weighted fair queuing (CBWFQ)",
+      "Shapers"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "In traffic-policing terminology, what does the variable Tc represent?",
+    "choices": [
+      "The committed time interval used to measure the committed burst",
+      "The number of unused token credits carried over from the previous interval",
+      "A counter used strictly for traffic-control accounting",
+      "The size, in bytes, of the committed burst (Bc) bucket"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which two congestion-management (queuing) mechanisms are recommended for modern networks carrying converged voice, video, and data traffic? (Choose two.)",
+    "choices": [
+      "Low-latency queuing (LLQ)",
+      "Class-based weighted fair queuing (CBWFQ)",
+      "Weighted random early detection (WRED)",
+      "Legacy priority queuing (PQ)"
+    ],
+    "answers": [
+      0,
+      1
+    ]
+  },
+  {
+    "question": "Which congestion-avoidance mechanism is recommended for modern rich-media networks?",
+    "choices": [
+      "First-in, first-out (FIFO) queuing",
+      "Tail drop",
+      "Plain random early detection (RED)",
+      "Weighted random early detection (WRED)"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Given the configuration below, which two statements correctly describe the effect of \"percent 30\"? (Choose two.)\npolicy-map QUEUING\n class VOIP\n  priority level 1 percent 30",
+    "choices": [
+      "Priority traffic is allowed to exceed 30 percent whenever additional bandwidth is available",
+      "The priority class can never consume more than 30 percent of the interface bandwidth, even when spare capacity exists",
+      "The priority queue is policed to 30 percent of interface bandwidth at all times, regardless of congestion",
+      "The priority queue is capped at 30 percent only while the interface is congested"
+    ],
+    "answers": [
+      1,
+      2
+    ]
+  },
+  {
+    "question": "Which type of network delay accounts for the time a router or switch takes to move a packet from an input interface to the output queue of the outbound interface?",
+    "choices": [
+      "Serialization delay",
+      "Queuing delay",
+      "Processing delay",
+      "Propagation delay"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which QoS process examines fields within a packet to distinguish one type of traffic from another so it can be treated differently downstream?",
+    "choices": [
+      "Shaping",
+      "Policing",
+      "Marking",
+      "Classification"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which of the following is NOT generally considered a benefit of the hierarchical (multi-layer) LAN design model?",
+    "choices": [
+      "It simplifies troubleshooting by isolating faults to a specific layer",
+      "It is the design of choice for modern data center fabrics",
+      "It scales more easily as the campus grows",
+      "It speeds up problem isolation during outages"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "In hierarchical campus design terminology, the access layer is also commonly referred to as the ____.",
+    "choices": [
+      "policy boundary layer",
+      "aggregation layer",
+      "end-user layer",
+      "network edge"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "In a hierarchical LAN design building block, how many distribution switches are typically deployed for redundancy?",
+    "choices": [
+      "There is no practical limit",
+      "Six",
+      "Two",
+      "Four"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which enterprise campus architecture is also commonly known as the collapsed-core design?",
+    "choices": [
+      "Leaf-spine design",
+      "SD-Access fabric design",
+      "Two-tier design",
+      "Three-tier design"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which two network blocks are typically used to provide end users with access to public cloud providers? (Choose two.)",
+    "choices": [
+      "WAN edge block",
+      "Network services block",
+      "Internet edge block",
+      "Data center block"
+    ],
+    "answers": [
+      0,
+      2
+    ]
+  },
+  {
+    "question": "Which of the following is NOT a recommended technique for building a simplified (collapsed) two-tier campus design?",
+    "choices": [
+      "Daisy-chaining access switches to each other",
+      "StackWise Virtual (SWV)",
+      "Switch stacking",
+      "Virtual Switching System (VSS)"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which layer of the hierarchical LAN design model defines the Layer 3 summarization boundary for routing protocols and acts as the network's policy enforcement boundary?",
+    "choices": [
+      "WAN edge layer",
+      "Distribution layer",
+      "Access layer",
+      "Core layer"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "What is the primary motivation for choosing a two-tier (collapsed-core) design over a three-tier design?",
+    "choices": [
+      "It provides greater overall scalability than a three-tier design",
+      "It reduces cost while retaining most of the benefits of a three-tier design",
+      "It is mandatory for deploying first-hop redundancy protocols",
+      "It removes the need for any Layer 3 boundary in the campus"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which of the following is NOT one of the five essential characteristics of cloud computing as defined by NIST?",
+    "choices": [
+      "On-demand self-service",
+      "Measured service",
+      "Customer-provided software licensing",
+      "Rapid elasticity"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which NIST essential characteristic of cloud computing refers to the provider's ability to monitor, control, and report resource consumption on a per-consumer basis?",
+    "choices": [
+      "Broad network access",
+      "Rapid elasticity",
+      "Resource pooling",
+      "Measured service"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which three cloud service models are defined by NIST? (Choose three.)",
+    "choices": [
+      "Platform as a Service (PaaS)",
+      "Backend as a Service (BaaS)",
+      "Infrastructure as a Service (IaaS)",
+      "Software as a Service (SaaS)"
+    ],
+    "answers": [
+      0,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "Which cloud service model gives the consumer the ability to provision compute, storage, and network resources while the consumer retains control over the operating systems and applications deployed on top?",
+    "choices": [
+      "Function as a Service (FaaS)",
+      "Infrastructure as a Service (IaaS)",
+      "Software as a Service (SaaS)",
+      "Platform as a Service (PaaS)"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which cloud service model allows consumers to build and run applications using the provider's programming languages, libraries, and tools, without having to manage the underlying compute, network, or storage?",
+    "choices": [
+      "Colocation services",
+      "Software as a Service (SaaS)",
+      "Platform as a Service (PaaS)",
+      "Infrastructure as a Service (IaaS)"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which three of the following are cloud deployment models, as opposed to cloud service models? (Choose three.)",
+    "choices": [
+      "Public cloud",
+      "Private cloud",
+      "Software as a Service (SaaS)",
+      "Hybrid cloud"
+    ],
+    "answers": [
+      0,
+      1,
+      3
+    ]
+  },
+  {
+    "question": "Which cloud deployment model is characterized by dedicating the infrastructure to a single organization, giving that organization a greater sense of control and security?",
+    "choices": [
+      "Public cloud",
+      "Hybrid cloud",
+      "Private cloud",
+      "Community cloud"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which cloud deployment model is provisioned for a specific group of organizations that share common concerns, such as compliance, security requirements, or mission, without being dedicated to a single tenant?",
+    "choices": [
+      "Public cloud",
+      "Private cloud",
+      "Hybrid cloud",
+      "Community cloud"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Compared to a fully on-premises deployment, which of the following is a key advantage typically associated with cloud infrastructure?",
+    "choices": [
+      "It automatically guarantees compliance with all regulatory requirements",
+      "It removes any dependency on the cloud provider's own infrastructure",
+      "It offers a pay-as-you-go billing model that avoids large upfront capital expenses",
+      "It eliminates the need for any network connectivity to reach applications"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which cloud service model gives a consumer the ability to use applications that run entirely on the provider's infrastructure, without managing servers, storage, or the underlying platform?",
+    "choices": [
+      "Backend as a Service (BaaS)",
+      "Platform as a Service (PaaS)",
+      "Infrastructure as a Service (IaaS)",
+      "Software as a Service (SaaS)"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which three characteristics does NIST associate with cloud services? (Choose three.)",
+    "choices": [
+      "Resource reservation",
+      "On-demand self-service",
+      "Resource pooling",
+      "Broad network access"
+    ],
+    "answers": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "Which type of private cloud deployment can be hosted off-premises by a third-party provider rather than inside the organization's own data center?",
+    "choices": [
+      "Community cloud",
+      "Internal private cloud",
+      "Hybrid cloud",
+      "Hosted private cloud"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which of the following is a common consideration in favor of keeping an infrastructure on-premises rather than moving it to the cloud?",
+    "choices": [
+      "Faster time to market for new applications",
+      "A sense of near-unlimited scaling capacity",
+      "Regulatory requirements that mandate hosting data on-premises",
+      "Support for a pay-as-you-go consumption model"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which statement correctly describes the relationship between Stateful Switchover (SSO) and Nonstop Forwarding (NSF) on a Cisco device?",
+    "choices": [
+      "NSF requires SSO to be enabled and operational first",
+      "SSO requires NSF to be enabled before it can synchronize state",
+      "SSO and NSF are unrelated features that cannot be used together",
+      "NSF can operate fully independently, with no dependency on SSO"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which high-availability mechanism requires that neighboring routers support specific routing protocol extensions in order to preserve routes during a control-plane restart?",
+    "choices": [
+      "Graceful Restart (GR)",
+      "Nonstop Routing (NSR)",
+      "Stateful Switchover with Nonstop Forwarding (SSO/NSF)",
+      "Route Processor Redundancy (RPR)"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "In HSRP, when two routers are configured with the same priority value, which factor breaks the tie to determine which router becomes active?",
+    "choices": [
+      "The router with the higher IP address configured on the HSRP interface",
+      "The router that has been up the longest",
+      "The router with the lowest configured hello timer",
+      "The router with the lowest interface IP address"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which hardware redundancy mechanism allows a standby supervisor engine to immediately take over Layer 2 and Layer 3 forwarding state if the active supervisor engine fails?",
+    "choices": [
+      "Stateful Switchover (SSO)",
+      "Gateway Load Balancing Protocol (GLBP)",
+      "Nonstop Forwarding (NSF)",
+      "Virtual Switching System (VSS)"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which of the following is NOT one of the mandatory components of the Cisco SD-WAN architecture?",
+    "choices": [
+      "vAnalytics",
+      "vBond orchestrator",
+      "vManage NMS",
+      "vSmart controller"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What type of permanent secure connection does a vSmart controller establish with each SD-WAN router (WAN edge) in the fabric?",
+    "choices": [
+      "A GRE tunnel protected by IPsec",
+      "A DTLS (or TLS) tunnel",
+      "An IPsec tunnel",
+      "A plain SSH session"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which Cisco SD-WAN component serves as the single pane of glass for centralized configuration, monitoring, and management of the fabric?",
+    "choices": [
+      "vManage",
+      "Cisco DNA Center",
+      "vBond orchestrator",
+      "vSmart controller"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "What is the main function of the vBond orchestrator in the Cisco SD-WAN architecture?",
+    "choices": [
+      "To authenticate the vSmart controllers and the SD-WAN routers and orchestrate connectivity between them",
+      "To authenticate the vManage NMS and the SD-WAN routers and orchestrate connectivity between them",
+      "To advertise OMP routes between SD-WAN routers directly, bypassing vSmart",
+      "To authenticate the vSmart controllers and the vManage NMS and orchestrate connectivity between them"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which two router platform options can serve as WAN edge routers in a Cisco SD-WAN fabric? (Choose two.)",
+    "choices": [
+      "vEdge routers",
+      "cEdge routers (IOS XE SD-WAN)",
+      "vBond routers",
+      "Standalone ASR 1000 routers running only classic IOS XE"
+    ],
+    "answers": [
+      0,
+      1
+    ]
+  },
+  {
+    "question": "In a Cisco SD-WAN solution, which plane of operation is responsible for the automatic onboarding of new SD-WAN routers into the fabric?",
+    "choices": [
+      "Control plane",
+      "Management plane",
+      "Data plane",
+      "Orchestration plane"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which statement about WAN edge router deployment options in Cisco SD-WAN is correct?",
+    "choices": [
+      "WAN edge routers require specialized ASICs that are not available in any virtualized form",
+      "WAN edge routers can only be deployed as dedicated physical appliances",
+      "WAN edge routers can be deployed as physical appliances or as virtual/software-based routers in a private or public cloud",
+      "Only the vSmart controller can be virtualized; WAN edge routers cannot"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which Cisco SD-WAN component provides the single pane of glass for the solution?",
+    "choices": [
+      "Cisco ISE",
+      "vSmart controller",
+      "Cisco DNA Center",
+      "vManage"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "In an SD-WAN solution, which plane of operation is responsible for the central configuration and monitoring of the entire deployment?",
+    "choices": [
+      "Management plane",
+      "Data plane",
+      "Orchestration plane",
+      "Control plane"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which SD-WAN component behaves similarly to a BGP route reflector, receiving routes from WAN edge routers, applying policy, and re-advertising them to other WAN edge routers?",
+    "choices": [
+      "vSmart controller",
+      "vBond orchestrator",
+      "vManage",
+      "WAN edge router"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which statement best describes Cisco SD-WAN's independence from the underlying transport network?",
+    "choices": [
+      "SD-WAN requires a dedicated leased-line transport to function",
+      "SD-WAN builds a secure overlay over any transport, including MPLS, Internet, and cellular (4G/5G) circuits",
+      "SD-WAN can only operate over MPLS circuits to guarantee end-to-end QoS",
+      "SD-WAN can only operate over public Internet connections"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which Cisco SD-WAN feature automates connectivity to workloads running in a public cloud (IaaS) when accessed from a data center or branch site?",
+    "choices": [
+      "Secure Direct Internet Access (DIA)",
+      "Cloud OnRamp for SaaS",
+      "Cloud OnRamp for Colocation",
+      "Cloud OnRamp for IaaS"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which Cisco SD-WAN feature allows an administrator to choose the specific network path that traffic for a given SaaS application takes across the fabric?",
+    "choices": [
+      "Cloud OnRamp for SaaS",
+      "Cloud OnRamp for Colocation",
+      "Cloud OnRamp for IaaS",
+      "Cloud OnRamp for PaaS"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which Cisco SD-WAN feature automatically deploys WAN edge router instances in a public cloud so they become part of the SD-WAN overlay?",
+    "choices": [
+      "Cloud OnRamp for Colocation",
+      "Cloud OnRamp for PaaS",
+      "Cloud OnRamp for IaaS",
+      "Cloud OnRamp for SaaS"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Why did Cisco choose VXLAN, rather than native LISP encapsulation, for the SD-Access data plane?",
+    "choices": [
+      "VXLAN eliminates the need for any control plane in the fabric",
+      "VXLAN can encapsulate Layer 2 frames, which native LISP encapsulation cannot",
+      "VXLAN provides built-in IPv6 support that native LISP encapsulation lacks",
+      "VXLAN uses a smaller header than LISP, reducing per-packet overhead"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "How does the VXLAN header used by SD-Access differ from the standard VXLAN header defined in RFC 7348?",
+    "choices": [
+      "It removes the VNI field and replaces it with a LISP instance ID",
+      "It is a completely proprietary header unrelated to RFC 7348",
+      "It repurposes reserved header fields to carry a Group Policy ID used for scalable group tags",
+      "It doubles the header length to carry native IPv6 addressing"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which protocol serves as the control plane for the Cisco SD-Access fabric?",
+    "choices": [
+      "PIM multicast",
+      "EVPN MP-BGP",
+      "Locator/ID Separation Protocol (LISP)",
+      "The VXLAN control plane defined in RFC 7348"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "Which field was added to the VXLAN header used by SD-Access to allow it to carry scalable group tags (SGT)?",
+    "choices": [
+      "Group Policy ID",
+      "LISP Instance ID field",
+      "VXLAN Network Identifier extension",
+      "TrustSec Session field"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which types of network environments was Cisco SD-Access primarily designed for?",
+    "choices": [
+      "Service provider WAN environments",
+      "Enterprise campus and branch environments",
+      "Data center environments",
+      "Public cloud provider backbones"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "Which of the following is NOT considered a core physical or controller component of the Cisco SD-Access fabric architecture?",
+    "choices": [
+      "A dedicated next-generation firewall appliance",
+      "Wireless LAN Controllers (WLCs)",
+      "Cisco DNA Center",
+      "Cisco Identity Services Engine (ISE)"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "In SD-Access terminology, what is the name given to the physical network of devices responsible for transporting packets between fabric nodes, independent of any overlay functionality?",
+    "choices": [
+      "Transit network",
+      "Overlay network",
+      "Fusion network",
+      "Underlay network"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which SD-Access architecture component forms part of the Layer 3 network that interconnects border nodes and edge nodes, without itself performing fabric overlay encapsulation?",
+    "choices": [
+      "Intermediate node",
+      "Fusion router",
+      "Extended node",
+      "Control-plane node"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "In a traditional 3-tier campus design, which layer is primarily responsible for high-speed backbone switching between distribution blocks?",
+    "choices": [
+      "Edge layer",
+      "Access layer",
+      "Distribution layer",
+      "Core layer"
+    ],
+    "answers": [
+      3
+    ]
+  },
+  {
+    "question": "Which QoS mechanism actively drops packets before a queue becomes completely full, in order to avoid TCP global synchronization?",
+    "choices": [
+      "Traffic shaping",
+      "Classification and marking",
+      "Weighted Random Early Detection (WRED)",
+      "Low Latency Queuing (LLQ)"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "In a 'collapsed core' (2-tier) design, which two traditional layers are combined into one?",
+    "choices": [
+      "Access and distribution",
+      "Distribution and core",
+      "Core and access",
+      "WAN edge and core"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "When SSO is combined with NSF (Nonstop Forwarding), what capability does this add during a supervisor switchover?",
+    "choices": [
+      "It requires a full reboot of every line card during switchover",
+      "It only applies to Layer 2 switching, never to routed traffic",
+      "The device continues forwarding known routes using the existing FIB while the new active supervisor rebuilds its routing protocol adjacencies, rather than dropping traffic during that period",
+      "It disables all routing protocols until the switchover completes"
+    ],
+    "answers": [
+      2
+    ]
+  },
+  {
+    "question": "In Cisco Catalyst SD-WAN, which controller is responsible for orchestrating the initial secure connection between WAN Edge devices and the rest of the control plane?",
+    "choices": [
+      "vBond",
+      "vManage",
+      "vSmart",
+      "vEdge Cloud"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Which queuing mechanism guarantees a minimum bandwidth allocation to a traffic class while still allowing it to use spare bandwidth when other classes are idle?",
+    "choices": [
+      "Class-Based Weighted Fair Queuing (CBWFQ)",
+      "Strict priority queuing only",
+      "First-In-First-Out (FIFO)",
+      "Weighted Random Early Detection (WRED) alone"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Cisco StackWise connects member switches using which physical topology?",
+    "choices": [
+      "Bidirectional ring, via stack cables",
+      "Point-to-point full mesh",
+      "Star, through a central switch",
+      "Bus, sharing a single cable"
+    ],
+    "answers": [
+      0
+    ]
+  },
+  {
+    "question": "Under congestion, EF-marked traffic competes with AF43 traffic for insufficient bandwidth. What happens?",
+    "choices": [
+      "Neither is dropped; queuing delays both instead",
+      "AF43 is dropped; EF is prioritized",
+      "Both are dropped equally",
+      "EF is dropped to protect AF43"
+    ],
+    "answers": [
+      1
+    ]
+  },
+  {
+    "question": "IP Precedence 4 ('Flash Override') maps to which DSCP Assured Forwarding class?",
+    "choices": [
+      "AF31, AF32, AF33",
+      "AF21, AF22, AF23",
+      "CS4 only, no AF codepoints",
+      "AF41, AF42, AF43"
+    ],
+    "answers": [
+      3
+    ]
+  }
+]

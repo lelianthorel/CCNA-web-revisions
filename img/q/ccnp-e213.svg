@@ -1,0 +1,26 @@
+<svg viewBox="0 0 540 190" xmlns="http://www.w3.org/2000/svg" width="540" height="190" style="font-family:sans-serif;background:#fff">
+  <text x="58" y="18" font-size="7.5" fill="#374151" text-anchor="middle">Lo: 172.16.4.1/32</text>
+  <text x="58" y="29" font-size="7.5" fill="#374151" text-anchor="middle">L1: 172.16.5.1/32</text>
+  <text x="58" y="40" font-size="7.5" fill="#dc2626" font-weight="700" text-anchor="middle">L2: 172.16.6.1/32</text>
+  <text x="58" y="51" font-size="7.5" fill="#374151" text-anchor="middle">L3: 172.16.7.1/32</text>
+  <rect x="18" y="58" width="80" height="38" rx="7" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="58" y="78" font-size="13" font-weight="700" fill="#ea580c" text-anchor="middle">R2</text>
+  <text x="58" y="92" font-size="8" fill="#374151" text-anchor="middle">ASBR</text>
+  <rect x="220" y="58" width="80" height="38" rx="7" fill="#eff3ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="260" y="78" font-size="13" font-weight="700" fill="#4f46e5" text-anchor="middle">R1</text>
+  <text x="260" y="92" font-size="8" fill="#374151" text-anchor="middle">ABR</text>
+  <rect x="420" y="58" width="80" height="38" rx="7" fill="#f0fdf4" stroke="#059669" stroke-width="1.5"/>
+  <text x="460" y="78" font-size="13" font-weight="700" fill="#059669" text-anchor="middle">R3</text>
+  <line x1="98" y1="77" x2="220" y2="77" stroke="#374151" stroke-width="1.5"/>
+  <text x="100" y="68" font-size="7.5" fill="#374151">E0/0 .2</text>
+  <text x="159" y="72" font-size="8" fill="#374151" text-anchor="middle">10.20.124.0/30</text>
+  <text x="203" y="68" font-size="7.5" fill="#374151">E0/0 .1</text>
+  <line x1="300" y1="77" x2="420" y2="77" stroke="#374151" stroke-width="1.5"/>
+  <text x="302" y="68" font-size="7.5" fill="#374151">E0/1 .1</text>
+  <text x="360" y="72" font-size="8" fill="#374151" text-anchor="middle">10.10.10.1/24</text>
+  <text x="403" y="68" font-size="7.5" fill="#374151">E0/0 .2</text>
+  <rect x="8" y="108" width="164" height="8" rx="2" fill="#4f46e5" opacity="0.15"/>
+  <text x="10" y="116" font-size="7" fill="#4f46e5">Area 0</text>
+  <rect x="285" y="108" width="180" height="8" rx="2" fill="#059669" opacity="0.15"/>
+  <text x="287" y="116" font-size="7" fill="#059669">Area 1</text>
+</svg>

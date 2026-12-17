@@ -35,7 +35,6 @@ root.CURRICULUM = {
     title: "Réseaux d’entreprise, sécurité et automatisation",
     desc: "OSPF, sécurité des réseaux et ACL, technologies WAN, supervision, dépannage et automatisation.",
     icon: "route",
-    isNew: true,
     modules: [
       { id: "module1", name: "Modules 1 & 2", topic: "Concepts et configuration d’OSPF", count: 44, icon: "route" },
       { id: "module2", name: "Modules 3 & 5", topic: "Sécurité des réseaux", count: 56, icon: "shield" },
@@ -43,6 +42,24 @@ root.CURRICULUM = {
       { id: "module4", name: "Modules 9 & 12", topic: "Optimisation, surveillance et dépannage des réseaux", count: 53, icon: "chart" },
       { id: "module5", name: "Modules 13 & 14", topic: "Technologies de réseau émergentes", count: 34, icon: "layers" },
       { id: "module6", name: "Examen final", topic: "Examen final du cours CCNA 3 (ENSAv7)", count: 127, icon: "trophy" }
+    ]
+  },
+  ccnp: {
+    label: "CCNP",
+    title: "Entreprise (ENCOR 350-401 et ENARSI 300-410)",
+    desc: "Le tronc commun ENCOR (architecture, virtualisation, infrastructure, assurance, sécurité, automatisation) et l’examen de routage avancé ENARSI.",
+    icon: "layers",
+    isNew: true,
+    warning: "Les questions sont en anglais, comme à l’examen, et proviennent des dépôts communautaires github.com/cristiantorvil/CCNP et github.com/Gidi420/ccnp-quiz. Les réponses ne sont pas garanties exactes. Vérifiez toujours avec des sources fiables.",
+    modules: [
+      { id: "module1", name: "Domaine 1", topic: "Architecture", count: 176, icon: "layers" },
+      { id: "module2", name: "Domaine 2", topic: "Virtualisation", count: 122, icon: "stack" },
+      { id: "module3", name: "Domaine 3", topic: "Infrastructure", count: 304, icon: "route" },
+      { id: "module4", name: "Domaine 4", topic: "Assurance réseau", count: 111, icon: "chart" },
+      { id: "module5", name: "Domaine 5", topic: "Sécurité", count: 152, icon: "shield" },
+      { id: "module6", name: "Domaine 6", topic: "Automatisation et IA", count: 170, icon: "bolt" },
+      { id: "module7", name: "ENCOR", topic: "Questions type examen ENCOR, tous domaines", count: 160, icon: "trophy" },
+      { id: "module8", name: "ENARSI", topic: "Routage avancé : OSPF, EIGRP, BGP, redistribution, MPLS, VPN, sécurité", count: 148, icon: "route" }
     ]
   },
   csna: {
